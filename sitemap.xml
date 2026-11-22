@@ -25,4 +25,28 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://bekdaulet.github.io/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bekdaulet.github.io/"/>
   </url>
+  <url>
+    <loc>https://bekdaulet.github.io/apps/</loc>
+    <lastmod>2026-11-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bekdaulet.github.io/apps/"/>
+    <xhtml:link rel="alternate" hreflang="kk" href="https://bekdaulet.github.io/kk/apps/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bekdaulet.github.io/ru/apps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bekdaulet.github.io/apps/"/>
+  </url>
+  <url>
+    <loc>https://bekdaulet.github.io/kk/apps/</loc>
+    <lastmod>2026-11-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bekdaulet.github.io/apps/"/>
+    <xhtml:link rel="alternate" hreflang="kk" href="https://bekdaulet.github.io/kk/apps/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bekdaulet.github.io/ru/apps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bekdaulet.github.io/apps/"/>
+  </url>
+  <url>
+    <loc>https://bekdaulet.github.io/ru/apps/</loc>
+    <lastmod>2026-11-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bekdaulet.github.io/apps/"/>
+    <xhtml:link rel="alternate" hreflang="kk" href="https://bekdaulet.github.io/kk/apps/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bekdaulet.github.io/ru/apps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bekdaulet.github.io/apps/"/>
+  </url>
 </urlset>

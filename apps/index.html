@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apps · Bekdaulet Shukirgaliyev</title>
+  <meta name="description" content="Small apps by Bekdaulet Shukirgaliyev, mostly for teaching. Jungle Coder: a coding game for children.">
+  <meta property="og:title" content="Jungle Coder · Apps">
+  <meta property="og:description" content="Small apps by Bekdaulet Shukirgaliyev, mostly for teaching. Jungle Coder: a coding game for children.">
+  <meta property="og:image" content="https://bekdaulet.github.io/apps/jungle-coder/screen.jpg">
+  <meta property="og:url" content="https://bekdaulet.github.io/apps/">
+  <link rel="canonical" href="https://bekdaulet.github.io/apps/">
+  <link rel="alternate" hreflang="en" href="https://bekdaulet.github.io/apps/">
+  <link rel="alternate" hreflang="kk" href="https://bekdaulet.github.io/kk/apps/">
+  <link rel="alternate" hreflang="ru" href="https://bekdaulet.github.io/ru/apps/">
+  <link rel="alternate" hreflang="x-default" href="https://bekdaulet.github.io/apps/">
+  <link rel="icon" href="/apps/jungle-coder/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px; align-items: start; }
+    .app-head { display: flex; gap: 16px; align-items: center; margin-bottom: 12px; }
+    .app-head img { width: 72px; height: 72px; border-radius: 16px; }
+    .app-head h2 { margin: 0; }
+    .app-tag { color: var(--muted); margin: 4px 0 0; }
+    .app-shot { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,0.18); }
+    .app-dl { margin: 20px 0 6px; }
+    .app-small { color: var(--muted); font-size: 0.9rem; }
+    .app-sha { font-family: ui-monospace, monospace; font-size: 0.75rem; word-break: break-all; color: var(--muted); }
+    .app ol { padding-left: 1.3em; } .app ol li { margin: 4px 0; }
+    @media (max-width: 760px) { .app { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav container">
+    <a class="brand" href="/">B. Shukirgaliyev</a>
+    <ul class="nav-links"><li><a href="/">← Main page</a></li></ul>
+    <ul class="lang-switch" aria-label="Language"><li><span class="current" lang="en">EN</span></li><li><a href="/kk/apps/" lang="kk" hreflang="kk">ҚАЗ</a></li><li><a href="/ru/apps/" lang="ru" hreflang="ru">РУС</a></li></ul>
+  </nav>
+</header>
+<main id="top">
+  <section class="section">
+    <div class="container">
+      <h1>Apps</h1>
+      <p class="section-intro">Small apps I make, mostly for teaching.</p>
+      <article class="card app" id="jungle-coder">
+        <div>
+          <div class="app-head">
+            <img src="/apps/jungle-coder/icon.png" alt="" width="72" height="72">
+            <div><h2>Jungle Coder</h2><p class="app-tag">Coding game for children aged 8–12 · Android</p></div>
+          </div>
+          <p>A monkey collects bananas and walks to the exit door, and the child writes the program that moves it: steps, turns, loops, if / else, while and their own commands with def.</p>
+          <p>100 levels in Kazakh, Russian and English. Works offline. No ads, no data collected.</p>
+          <p><strong>The free demo has the first 20 levels. The full version is coming to Google Play.</strong></p>
+          <p class="app-dl"><a class="btn btn-primary" href="/apps/jungle-coder/JungleCoder-Demo.apk" download>⬇ Download the demo (APK, 60 KB)</a></p>
+          <p class="app-small">Android 7.0 or newer.</p>
+          <h3>How to install</h3>
+          <ol><li>Download the file on the phone or tablet.</li><li>Open it. If Android asks, allow installing apps from this source.</li><li>Tap <b>Install</b>. If Play Protect warns about an unknown app, tap <b>More details</b> → <b>Install anyway</b>.</li></ol>
+          <p class="app-sha">SHA-256: a519c5cf29827d1a1a19947c23f4d86fe5172110162378f2a7a96b664d14ad80</p>
+        </div>
+        <div><img class="app-shot" src="/apps/jungle-coder/screen.jpg" alt="Jungle Coder screenshot: a monkey on a jungle grid and a program with loops" width="1280" height="720" loading="lazy"></div>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container"><p>© 2026 B. Shukirgaliyev · <a href="/">Main page</a></p></div>
+</footer>
+</body>
+</html>
