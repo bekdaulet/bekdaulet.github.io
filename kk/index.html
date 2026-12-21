@@ -16,25 +16,25 @@
   <meta name="description" content="Доктор Бекдәулет Шүкірғалиев, Назарбаев Университетінің есептеу астрофизигі, Астана. Жұлдыз шоғырларының пайда болуы мен эволюциясы, N-дене модельдеу, GPU есептеулері.">
   <meta property="og:title" content="Бекдәулет Шүкірғалиев — Астрофизик">
   <meta property="og:description" content="Назарбаев Университетінің есептеу астрофизигі. Жұлдыз шоғырлары, N-дене модельдеу, GPU есептеулері.">
-  <meta property="og:image" content="https://bekdaulet.github.io/assets/photo.jpg">
+  <meta property="og:image" content="https://bekdaulet.github.io/assets/studio.jpg">
   <meta property="og:url" content="https://bekdaulet.github.io/kk/">
   <link rel="canonical" href="https://bekdaulet.github.io/kk/">
   <link rel="alternate" hreflang="en" href="https://bekdaulet.github.io/">
   <link rel="alternate" hreflang="kk" href="https://bekdaulet.github.io/kk/">
   <link rel="alternate" hreflang="ru" href="https://bekdaulet.github.io/ru/">
   <link rel="alternate" hreflang="x-default" href="https://bekdaulet.github.io/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b1220'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23f5d76e'/%3E%3Ccircle cx='18' cy='22' r='2' fill='white'/%3E%3Ccircle cx='46' cy='18' r='1.5' fill='white'/%3E%3Ccircle cx='48' cy='44' r='2' fill='white'/%3E%3Ccircle cx='16' cy='46' r='1.5' fill='white'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="icon" href="../assets/monogram.svg">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
 <header class="site-header">
   <nav class="nav container">
-    <a class="brand" href="#top">Б. Шүкірғалиев</a>
-    <ul class="nav-links">
+    <a class="brand" href="#top" aria-label="Б. Шүкірғалиев"><span aria-hidden="true">BS</span></a>
+    <button class="menu-toggle" type="button" aria-label="Мәзір" aria-controls="navigation" aria-expanded="false" hidden>
+      <span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navigation">
       <li><a href="#research">Зерттеу</a></li>
       <li><a href="#publications">Жарияланымдар</a></li>
       <li><a href="#experience">Тәжірибе</a></li>
@@ -46,7 +46,7 @@
     </ul>
     <ul class="lang-switch" aria-label="Тіл">
       <li><a href="/" lang="en" hreflang="en">EN</a></li>
-      <li><span class="current" lang="kk">ҚАЗ</span></li>
+      <li><span class="current" aria-current="page" lang="kk">ҚАЗ</span></li>
       <li><a href="/ru/" lang="ru" hreflang="ru">РУС</a></li>
     </ul>
   </nav>
@@ -55,360 +55,546 @@
 <main id="top">
 
   <section class="hero">
-    <div class="stars" aria-hidden="true"></div>
     <div class="container hero-inner">
       <div class="hero-text">
-        <p class="eyebrow">Астрофизик · Астана, Қазақстан</p>
-        <h1>Бекдәулет<br>Шүкірғалиев</h1>
-        <p class="lead">
-          Мен жұлдыз шоғырларының қалай туып, өмір сүріп, ыдырайтынын GPU-да жүргізілетін
-          жаппай параллель <em>N</em>-дене модельдеу арқылы зерттеймін.
-          <a href="https://nu.edu.kz">Назарбаев Университетінде</a> физика және ғылыми есептеулерден сабақ беремін.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="../assets/Shukirgaliyev_CV.pdf">Түйіндемені жүктеу (CV)</a>
-          <a class="btn btn-ghost" href="#contact">Байланысу</a>
+        <div class="byline">
+          <a class="portrait" href="../assets/studio.jpg" aria-label="Портретті үлкейту" aria-haspopup="dialog">
+            <img src="../assets/studio.jpg" alt="Бекдәулет Шүкірғалиевтің портреті" width="1122" height="1402" fetchpriority="high">
+          </a>
+          <dialog class="portrait-view" aria-label="Бекдәулет Шүкірғалиевтің портреті">
+            <button type="button" aria-label="Портретті жабу">×</button>
+            <img src="../assets/studio.jpg" alt="Бекдәулет Шүкірғалиевтің портреті" width="1122" height="1402">
+          </dialog>
+          <p>Астрофизик<span>Астана, Қазақстан</span></p>
         </div>
-        <ul class="id-links">
-          <li><a href="https://orcid.org/0000-0002-4601-7065" title="ORCID">ORCID</a></li>
-          <li><a href="https://scholar.google.com/citations?user=lLHiWosAAAAJ&hl=en" title="Google Scholar">Scholar</a></li>
-          <li><a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0002-4601-7065&sort=date%20desc" title="NASA ADS">ADS</a></li>
-          <li><a href="https://github.com/BS-astronomer" title="GitHub">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/bekdaulet-shukirgaliyev/" title="LinkedIn">LinkedIn</a></li>
-          <li><a href="https://t.me/gharyshnama" title="Telegram">Telegram</a></li>
-          <li><a href="https://www.instagram.com/dr.shukirgaliyev/" title="Instagram">Instagram</a></li>
-          <li><a href="https://www.facebook.com/Bekdaulet.s" title="Facebook">Facebook</a></li>
-        </ul>
+        <h1>Бекдәулет<br>Шүкірғалиев</h1>
+        <p class="lead">Мен жұлдыз шоғырларының қалай пайда болып, неліктен ыдырайтынын зерттеймін. <a href="https://nu.edu.kz">Назарбаев Университетінде</a> физика және ғылыми есептеулерден сабақ беремін.</p>
+        <div class="hero-actions">
+          <a download href="../assets/Shukirgaliyev_CV.pdf">CV жүктеу <span aria-hidden="true">↓</span></a>
+          <a href="mailto:bekdaulet.shukirgaliyev@nu.edu.kz">Хат жазу <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <figure class="hero-photo">
-        <img src="../assets/photo.jpg" alt="Бекдәулет Шүкірғалиевтің портреті" width="621" height="800">
+      <figure class="feature">
+        <a class="film-cover" aria-label="NGC 2516 моделінің бейнесін көру" aria-haspopup="dialog" href="../assets/ngc2516/ngc2516_bestfit_dual_panel.mp4">
+          <img src="../assets/ngc2516/poster.png" alt="Модельдің бастапқы сәтіндегі NGC 2516 шоғырының көрінісі." width="960" height="680" fetchpriority="high">
+          <span class="play" aria-hidden="true">0:19</span>
+        </a>
+        <figcaption>
+          <h3>NGC 2516 шоғырының 125 млн жылдағы эволюциясы</h3>
+          <p>Мен <em>N</em> дене моделінде 6 600 жұлдыздың қозғалысын бақылап, модельден алынған көріністі Gaia DR3 деректерімен салыстырдым.</p>
+          <button class="epochs-link" type="button" aria-haspopup="dialog" hidden>Эволюцияны көру <span aria-hidden="true">↗</span></button>
+          <button class="compare-link" type="button" aria-haspopup="dialog" hidden>Gaia деректерімен салыстыру <span aria-hidden="true">↗</span></button>
+        </figcaption>
       </figure>
+      <dialog class="lab" aria-label="NGC 2516">
+        <div class="lab-head">
+          <button type="button" aria-controls="film" aria-pressed="true">Бейне</button>
+          <button type="button" aria-controls="evolution" aria-pressed="false">Эволюция</button>
+          <button type="button" aria-controls="comparison" aria-pressed="false">Gaia DR3</button>
+          <button type="button" class="lab-close" aria-label="Жабу">×</button>
+        </div>
+        <div id="film">
+          <video width="1920" height="1080" playsinline controls preload="none" aria-label="NGC 2516 шоғырының 125 млн жылдағы эволюциясы" aria-describedby="film-description">
+            <source media="(max-width: 720px)" src="../assets/ngc2516/ngc2516_bestfit_short.mp4" type="video/mp4">
+            <source src="../assets/ngc2516/ngc2516_bestfit_dual_panel.mp4" type="video/mp4">
+          </video>
+          <div class="lab-notes" id="film-description">
+            <p>Сол жақта шоғырдың телескоппен қарағандағы көрінісі, оң жақта барлық 6 600 жұлдыз көрсетілген. Шоғыр ұлғайған сайын көру өрісі 23 парсектен 258 парсекке дейін кеңейеді.</p>
+            <p>Бірінші бөлікте φ-GRAPE пен SSE қолданылды. 125 млн жылдағы салыстыру үшін PeTar моделінің ең үйлесімді нұсқасы, Құс жолы жұлдыздарының модельдік фоны және Gaia DR3 қателерінің моделі алынды.</p>
+            <a href="../assets/ngc2516/ngc2516_bestfit_dual_panel.mp4">1080p ↗</a> &nbsp; <a href="../assets/ngc2516/ngc2516_bestfit_short.mp4">720p ↗</a>
+          </div>
+        </div>
+        <div id="evolution" hidden>
+          <div class="epoch-frame"></div>
+          <div class="lab-notes">
+            <div class="selection" role="group" aria-label="NGC 2516">
+              <button type="button" aria-pressed="true">Жұлдыз жарығы</button>
+              <button type="button" aria-pressed="false">Барлық 6 600 жұлдыз</button>
+            </div>
+            <div id="epoch-label">Шоғырдың жасы (млн жыл)</div>
+            <div class="ages" role="group" aria-labelledby="epoch-label" data-unit="млн жыл"></div>
+            <p class="field-width">Көру өрісі <output></output> пк</p>
+            <p>Жұлдыздардың жарығы мен орналасуын салыстырыңыз. Жұлдыздар шоғырдан алыстаған сайын көру өрісі кеңейеді. Сондықтан бірдей қашықтық кейінгі кадрларда қысқарақ көрінеді.</p>
+            <p>Бастапқы шарттар<br>King W₀ = 7 · SFE = 17%<br>Жарты масса радиусы = 4 пк</p>
+          </div>
+        </div>
+        <div id="comparison" hidden>
+          <div class="sky">
+            <div data-view="selected">
+              <img src="../assets/ngc2516/selected-gaia.webp" width="960" height="820" alt="NGC 2516 · Gaia DR3" loading="lazy">
+              <img src="../assets/ngc2516/selected-model.webp" width="960" height="820" alt="NGC 2516 · Модель" loading="lazy">
+            </div>
+            <div data-view="field" hidden>
+              <img src="../assets/ngc2516/field-gaia.webp" width="960" height="820" alt="NGC 2516 · Gaia DR3" loading="lazy">
+              <img src="../assets/ngc2516/field-model.webp" width="960" height="820" alt="NGC 2516 · Модель" loading="lazy">
+            </div>
+            <span class="sky-label" aria-hidden="true">Модель</span>
+            <span class="sky-label" aria-hidden="true">Gaia DR3</span>
+            <span class="divider" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="50" aria-label="Көріністегі модель үлесі" aria-describedby="compare-note">
+          </div>
+          <div class="lab-notes">
+            <div class="sample-counts" aria-live="polite">
+              <span>Модель <b>2 191</b></span><span>Gaia DR3 <b>2 061</b></span>
+            </div>
+            <div class="selection" role="group" aria-label="Іріктеу">
+              <button type="button" data-sample="selected" aria-pressed="true">Сүзгіден кейін</button>
+              <button type="button" data-sample="field" aria-pressed="false">Толық өріс</button>
+            </div>
+            <p id="compare-note">Екі үлестірімді салыстыру үшін тік сызықты жылжытыңыз. Кескіндерде NGC 2516 шоғырының ортасы көрсетілген. Сандар орталықтан 3° радиустағы бүкіл іріктемеге қатысты.</p>
+            <p>Екі іріктемеде де 8 &lt; G &lt; 18. Қосымша сүзгі параллаксы 2,0–2,9 mas аралығындағы және меншікті қозғалысы шоғырдікінен 2 mas/жылдан аспайтын шамаға өзгеше жұлдыздарды қалдырады.</p>
+          </div>
+        </div>
+      </dialog>
     </div>
   </section>
 
   <section id="research" class="section">
     <div class="container">
-      <h2>Зерттеу</h2>
-      <p class="section-intro">
-        Менің жұмысым жұлдыздық динамика мен жоғары өнімді есептеулердің тоғысында.
-        Мен GPU кластерлерінде тікелей <em>N</em>-дене модельдерін құрып, жұлдыз шоғырларын
-        газ шығарылған сәттен бастап Галактиканың тыныс өрісінде ыдырағанға дейін бақылаймын.
-      </p>
-      <div class="grid-3">
-        <article class="card">
-          <h3>Жұлдыз шоғырларының пайда болуы мен сақталуы</h3>
-          <p>Орталықта шоғырланған жұлдыз түзілу тиімділігі жас шоғырларға газ шығарылуынан кейін аман қалуға қалай мүмкіндік береді. Шоғырлардың ең ерте кезеңдерін магнитогидродинамика мен <em>N</em>-дене модельдерін біріктіріп зерттеу.</p>
-        </article>
-        <article class="card">
-          <h3>Галактиканың тыныс өрісіндегі шоғырлар</h3>
-          <p>Ашық шоғырлардың ұзақ мерзімді эволюциясы, олардың ыдырау уақыты, тыныс құйрықтары, қара құрдымдардың сақталуы және кең қос жұлдыздардың пайда болуы мен бұзылуы.</p>
-        </article>
-        <article class="card">
-          <h3>Галактика ядроларындағы жұлдыз–диск әрекеттесуі</h3>
-          <p>Аса массивті қара құрдымдар айналасындағы ядролық жұлдыз шоғырларының динамикасы және белсенді галактика ядроларындағы аккрециялық дискілердің басып алынған жұлдыздар орбиталарына әсері.</p>
-        </article>
-        <article class="card">
-          <h3>Астрофизикадағы машиналық оқыту</h3>
-          <p>Gaia деректері бойынша шоғыр мүшелерін бақыланатын оқыту арқылы анықтау және аса жаңа жұлдыздардың гравитациялық толқын сигналдарын жіктеу.</p>
-        </article>
-        <article class="card">
-          <h3>GPU және HPC есептеулері</h3>
-          <p><code>nbody6++gpu</code>, <code>phi-GRAPE</code> және CUDA көмегімен жаппай параллель модельдеу. Numba, CuPy және көп-GPU жұмыс ағындарын ғылыми есептер үшін бенчмарктау.</p>
-        </article>
-        <article class="card">
-          <h3>Қаржыландырылған жобалар</h3>
-          <p>Қазақстан Ғылым және жоғары білім министрлігінің жұлдыз шоғырларының пайда болуы, ыдырауы және ЖИ негізіндегі талдау бойынша үш ғылыми грантының жетекшісі.</p>
-        </article>
+      <div class="section-heading">
+        <h2>Зерттеу</h2>
+        <p class="section-intro">GPU көмегімен <em>N</em> дененің қозғалысын модельдеймін. Шоғырдан газ тараған сәттен бастап, шоғыр Құс жолының тартылыс өрісінде ыдырағанға дейін әр жұлдыздың қозғалысын бақылаймын.</p>
+      </div>
+      <div class="section-body">
+        <div class="topics">
+          <details open>
+            <summary>Жұлдыз шоғырларының пайда болуы мен сақталуы</summary>
+            <p>Кейбір жас шоғырлар газдан арылғаннан кейін де неліктен ыдырамайды? Шоғырдың шетіне қарағанда ортасында газдың көбірек үлесі жұлдыздарға айналса, не болатынын зерттеймін. Ол үшін магнитогидродинамика мен <em>N</em> дене модельдерін біріктіремін.</p>
+            <div class="survival" hidden>
+              <h3>Газ тарағаннан кейін</h3>
+              <div class="settings">
+                <label>Бастапқы масса
+                  <select id="birth-mass"></select>
+                </label>
+                <label>Шама
+                  <select id="measure">
+                    <option value="fraction">Қалған үлес (30 млн жыл)</option>
+                    <option value="lifetime">Ыдырау уақыты</option>
+                  </select>
+                </label>
+              </div>
+              <table class="model-results" aria-live="polite" data-unit="млрд жыл">
+                <thead><tr>
+                  <th scope="col"><abbr title="Жұлдыз түзілуінің жалпы тиімділігі">SFE</abbr></th>
+                  <th scope="col" class="measure-name"></th>
+                  <th scope="col">Есеп саны</th>
+                </tr></thead>
+                <tbody></tbody>
+              </table>
+              <p class="chart-note">SFE — бастапқы газ массасының жұлдыздарға айналған үлесі. <span>Бағандар 30 млн жылдан кейін Якоби радиусы ішінде қалған бастапқы жұлдыз массасының орташа үлесін көрсетеді.</span><span hidden>Екі Якоби радиусы ішіндегі масса 100 M☉ шамасынан азайғанға дейінгі уақыт. Тек толық ыдырауға дейін есептелген модельдер алынды.</span> Көлденең кесінділер мақалада келтірілген бір стандартты ауытқуды көрсетеді.</p>
+              <a href="https://doi.org/10.3847/1538-4357/aad3bf">Shukirgaliyev et al. (2018), ApJ 863, 171 · 1-кесте ↗</a>
+            </div>
+          </details>
+          <details>
+            <summary>Галактиканың тыныс өрісіндегі шоғырлар</summary>
+            <p>Ашық шоғырлардың ұзақ мерзімді эволюциясы, олардың ыдырау уақыты, тыныс құйрықтары, қара құрдымдардың сақталуы және кең қос жұлдыздардың пайда болуы мен бұзылуы.</p>
+          </details>
+          <details>
+            <summary>Галактика ядроларындағы жұлдыз–диск әрекеттесуі</summary>
+            <p>Аса массивті қара құрдымдар айналасындағы ядролық жұлдыз шоғырларының динамикасы және белсенді галактика ядроларындағы аккрециялық дискілердің басып алынған жұлдыздар орбиталарына әсері.</p>
+          </details>
+          <details>
+            <summary>Астрофизикадағы машиналық оқыту</summary>
+            <p>Gaia деректері бойынша шоғыр мүшелерін бақыланатын оқыту арқылы анықтау және аса жаңа жұлдыздардың гравитациялық толқын сигналдарын жіктеу.</p>
+          </details>
+          <details>
+            <summary>GPU және HPC есептеулері</summary>
+            <p><code>nbody6++gpu</code>, <code>phi-GRAPE</code> және CUDA көмегімен жаппай параллель модельдеу. Numba, CuPy және көп-GPU жұмыс ағындарын ғылыми есептер үшін бенчмарктау.</p>
+          </details>
+          <details>
+            <summary>Қаржыландырылған жобалар</summary>
+            <p>Қазақстан Ғылым және жоғары білім министрлігінің жұлдыз шоғырларының пайда болуы, ыдырауы және ЖИ негізіндегі талдау бойынша үш ғылыми грантының жетекшісі.</p>
+          </details>
+          <details>
+            <summary>Бірлескен зерттеулерден суреттер</summary>
+            <div class="atlas" role="group" aria-label="Мақалалардағы суреттер">
+              <div class="plates" aria-live="polite" aria-atomic="true">
+                <figure>
+                  <a class="plot" href="../assets/figures/weis-2025-8.png" aria-label="Суретті үлкейту — Ясли шоғырының тыныс құйрықтары" aria-haspopup="dialog">
+                    <img src="../assets/figures/weis-2025-8.png" alt="Модельдегі Ясли (Praesepe) шоғырының 708 млн жылдан кейінгі екі проекциясы. Құйрықтардағы жұлдыздар көкпен, шоғырдағы жұлдыздар қызылмен белгіленген. Жоғарғы суреттегі жасыл сызық құйрықтардың бағытын көрсетеді. Тік осьтердің масштабтары әртүрлі." width="1542" height="1089" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <strong>Ясли шоғырының тыныс құйрықтары</strong>
+                    <span class="credit">
+                      <a href="https://doi.org/10.1051/0004-6361/202451650">Weis et al. (2025), A&amp;A 703, A47, Сур. 8</a>
+                      <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+                    </span>
+                  </figcaption>
+                </figure>
+                <figure hidden>
+                  <a class="plot" href="../assets/figures/assilkhan-2026-3.png" aria-label="Суретті үлкейту — Шоғыр ішіндегі топтардың түзілуі" aria-haspopup="dialog">
+                    <img src="../assets/figures/assilkhan-2026-3.png" alt="Әр бағанда бір модельдің уақыт бойынша өзгерісі жоғарыдан төмен қарай көрсетілген. Түс газдың тығыздығын көрсетеді. Қара нүктелер жұлдыздарды, қызыл нүктелер массасы үлкен жұлдыздарды, көгілдір сызықтар иондалу шептерін белгілейді." width="1890" height="1494" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <strong>Шоғыр ішіндегі топтардың түзілуі</strong>
+                    <span class="credit">
+                      <a href="https://doi.org/10.1051/0004-6361/202556268">Assilkhan et al. (2026), A&amp;A 705, A79, Сур. 3</a>
+                      <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+                    </span>
+                  </figcaption>
+                </figure>
+                <figure hidden>
+                  <a class="plot" href="../assets/figures/ishchenko-2025-3.png" aria-label="Суретті үлкейту — Ашық шоғырдың бастапқы тығыздығы" aria-haspopup="dialog">
+                    <img src="../assets/figures/ishchenko-2025-3.png" alt="λ₀ = 0,09 болатын модельдегі жұлдыздардың бастапқы таралуы. Түс бір текше парсектегі массаны Күн массасымен көрсетеді. Көк шеңбер шоғыр массасының жартысын қамтитын радиусты белгілейді." width="1575" height="1335" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <strong>Ашық шоғырдың бастапқы тығыздығы</strong>
+                    <span class="credit">
+                      <a href="https://doi.org/10.1051/0004-6361/202452336">Ishchenko et al. (2025), A&amp;A 694, A33, Сур. 3</a>
+                      <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+                    </span>
+                  </figcaption>
+                </figure>
+                <figure hidden>
+                  <a class="plot" href="../assets/figures/weis-2025-11.png" aria-label="Суретті үлкейту — Ясли шоғыры жұлдыздарының меншікті қозғалысы" aria-haspopup="dialog">
+                    <img src="../assets/figures/weis-2025-11.png" alt="Модельде 708 млн жылдан кейін алдыңғы және артқы құйрықтар екі тармақ құрайды. Түс параллаксты көрсетеді. Қызғылт нүктелер шоғыр жұлдыздарын, үшбұрыш шоғыр орталығының бақылаудан анықталған меншікті қозғалысын белгілейді." width="1500" height="1140" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <strong>Ясли шоғыры жұлдыздарының меншікті қозғалысы</strong>
+                    <span class="credit">
+                      <a href="https://doi.org/10.1051/0004-6361/202451650">Weis et al. (2025), A&amp;A 703, A47, Сур. 11</a>
+                      <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+                    </span>
+                  </figcaption>
+                </figure>
+              </div>
+              <div class="controls" hidden>
+                <button type="button" aria-label="Алдыңғы сурет">←</button>
+                <button type="button" aria-label="Келесі сурет">→</button>
+              </div>
+              <dialog class="figure-view" aria-labelledby="plot-title">
+                <div class="plot-heading">
+                  <h3 id="plot-title"></h3>
+                  <button type="button" aria-label="Жабу">×</button>
+                </div>
+                <div class="plot-full"></div>
+                <p class="plot-description"></p>
+                <div class="plot-links">
+                  <div class="plot-source"></div>
+                  <a class="original-plot" target="_blank" rel="noopener">Толық өлшемде ↗</a>
+                </div>
+              </dialog>
+            </div>
+          </details>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="publications" class="section section-alt">
+  <section id="publications" class="section">
     <div class="container">
-      <h2>Таңдаулы жарияланымдар</h2>
-      <p class="section-intro">
-        Толық тізім:
-        <a href="https://scholar.google.com/citations?user=lLHiWosAAAAJ&hl=en">Google Scholar</a>,
-        <a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0002-4601-7065&sort=date%20desc">NASA ADS</a> және
-        <a href="https://orcid.org/0000-0002-4601-7065">ORCID</a>.
-      </p>
-      <ol class="pubs">
-        <li>
-          <span class="pub-title"><a href="https://doi.org/10.3847/2041-8213/ae5819">Formation and Disruption of Wide Binaries in Star Clusters Revealed by N-body Simulations</a></span>
-          <span class="pub-meta">Bissekenov, Pang, Spurzem, <strong>Shukirgaliyev</strong>, Kalambay, Berczik · ApJ Letters 1001, L33 · 2026</span>
-        </li>
-        <li>
-          <span class="pub-title"><a href="https://doi.org/10.1051/0004-6361/202556268">Centrally concentrated star formation in young clusters</a></span>
-          <span class="pub-meta">Assilhan, Mac Low, Polak, Abdikamalov, et al., <strong>Shukirgaliyev</strong> (хат алмасушы автор) · A&amp;A 705, A79 · 2025</span>
-        </li>
-        <li>
-          <span class="pub-title"><a href="https://doi.org/10.1051/0004-6361/202449791">Cluster membership analysis with supervised learning and N-body simulations</a></span>
-          <span class="pub-meta">Bissekenov, Kalambay, Abdikamalov, Pang, Berczik, <strong>Shukirgaliyev</strong> (хат алмасушы автор) · A&amp;A 689, A282 · 2024</span>
-        </li>
-        <li>
-          <span class="pub-title"><a href="https://doi.org/10.1051/0004-6361/202141299">The bound mass of Dehnen models with centrally peaked star formation efficiency</a></span>
-          <span class="pub-meta"><strong>Shukirgaliyev</strong>, Otebay, Sobolenko, et al. · A&amp;A 654, A53 · 2021</span>
-        </li>
-        <li>
-          <span class="pub-title"><a href="https://doi.org/10.1093/mnras/stz876">The star cluster survivability after gas expulsion is independent of the impact of the Galactic tidal field</a></span>
-          <span class="pub-meta"><strong>Shukirgaliyev</strong>, Parmentier, Berczik, Just · MNRAS 486, 1045 · 2019</span>
-        </li>
-        <li>
-          <span class="pub-title"><a href="https://doi.org/10.3847/1538-4357/aad3bf">The long-term evolution of star clusters formed with a centrally-peaked star-formation-efficiency profile</a></span>
-          <span class="pub-meta"><strong>Shukirgaliyev</strong>, Parmentier, Just, Berczik · ApJ 863, 171 · 2018</span>
-        </li>
-        <li>
-          <span class="pub-title"><a href="https://doi.org/10.1093/mnras/sty459">Star-disc interaction in galactic nuclei: formation of a central stellar disc</a></span>
-          <span class="pub-meta">Panamarev, <strong>Shukirgaliyev</strong>, Meiron, et al. · MNRAS 476, 4224 · 2018</span>
-        </li>
-        <li>
-          <span class="pub-title"><a href="https://doi.org/10.1051/0004-6361/201730607">Impact of a star formation efficiency profile on the evolution of open clusters</a></span>
-          <span class="pub-meta"><strong>Shukirgaliyev</strong>, Parmentier, Berczik, Just · A&amp;A 605, A119 · 2017</span>
-        </li>
-      </ol>
+      <div class="section-heading">
+        <h2>Таңдаулы жарияланымдар</h2>
+        <p class="section-intro">
+          Толық тізім:
+          <a href="https://scholar.google.com/citations?user=lLHiWosAAAAJ&hl=en">Google Scholar</a>,
+          <a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0002-4601-7065&sort=date%20desc">NASA ADS</a> және
+          <a href="https://orcid.org/0000-0002-4601-7065">ORCID</a>.
+        </p>
+      </div>
+      <div class="section-body">
+        <ol class="pubs">
+          <li>
+            <span class="pub-title"><a href="https://doi.org/10.3847/2041-8213/ae5819">Formation and Disruption of Wide Binaries in Star Clusters Revealed by N-body Simulations</a></span>
+            <span class="pub-meta">Bissekenov, Pang, Spurzem, <strong>Shukirgaliyev</strong>, Kalambay, Berczik · ApJ Letters 1001, L33</span>
+            <span class="pub-year">2026</span>
+          </li>
+          <li>
+            <span class="pub-title"><a href="https://doi.org/10.1051/0004-6361/202556268">Centrally concentrated star formation in young clusters</a></span>
+            <span class="pub-meta">Assilkhan, Mac Low, Polak, Abdikamalov, et al., <strong>Shukirgaliyev</strong> (хат алмасушы автор) · A&amp;A 705, A79</span>
+            <span class="pub-year">2026</span>
+          </li>
+          <li>
+            <span class="pub-title"><a href="https://doi.org/10.1051/0004-6361/202449791">Cluster membership analysis with supervised learning and N-body simulations</a></span>
+            <span class="pub-meta">Bissekenov, Kalambay, Abdikamalov, Pang, Berczik, <strong>Shukirgaliyev</strong> (хат алмасушы автор) · A&amp;A 689, A282</span>
+            <span class="pub-year">2024</span>
+          </li>
+          <li>
+            <span class="pub-title"><a href="https://doi.org/10.1051/0004-6361/202141299">The bound mass of Dehnen models with centrally peaked star formation efficiency</a></span>
+            <span class="pub-meta"><strong>Shukirgaliyev</strong>, Otebay, Sobolenko, et al. · A&amp;A 654, A53</span>
+            <span class="pub-year">2021</span>
+          </li>
+          <li>
+            <span class="pub-title"><a href="https://doi.org/10.1093/mnras/stz876">The star cluster survivability after gas expulsion is independent of the impact of the Galactic tidal field</a></span>
+            <span class="pub-meta"><strong>Shukirgaliyev</strong>, Parmentier, Berczik, Just · MNRAS 486, 1045</span>
+            <span class="pub-year">2019</span>
+          </li>
+          <li>
+            <span class="pub-title"><a href="https://doi.org/10.3847/1538-4357/aad3bf">The long-term evolution of star clusters formed with a centrally-peaked star-formation-efficiency profile</a></span>
+            <span class="pub-meta"><strong>Shukirgaliyev</strong>, Parmentier, Just, Berczik · ApJ 863, 171</span>
+            <span class="pub-year">2018</span>
+          </li>
+          <li>
+            <span class="pub-title"><a href="https://doi.org/10.1093/mnras/sty459">Star-disc interaction in galactic nuclei: formation of a central stellar disc</a></span>
+            <span class="pub-meta">Panamarev, <strong>Shukirgaliyev</strong>, Meiron, et al. · MNRAS 476, 4224</span>
+            <span class="pub-year">2018</span>
+          </li>
+          <li>
+            <span class="pub-title"><a href="https://doi.org/10.1051/0004-6361/201730607">Impact of a star formation efficiency profile on the evolution of open clusters</a></span>
+            <span class="pub-meta"><strong>Shukirgaliyev</strong>, Parmentier, Berczik, Just · A&amp;A 605, A119</span>
+            <span class="pub-year">2017</span>
+          </li>
+        </ol>
+      </div>
     </div>
   </section>
 
   <section id="experience" class="section">
     <div class="container">
-      <h2>Тәжірибе</h2>
-      <div class="two-col">
-        <div>
-          <h3 class="sub">Лауазымдар</h3>
-          <ul class="timeline">
-            <li><span class="when">2025 –</span><span class="what"><strong>Оқытушы (Instructor)</strong>, Физика кафедрасы, Назарбаев Университеті, Астана</span></li>
-            <li><span class="when">2024 – 2025</span><span class="what"><strong>Қауымдастырылған профессор</strong>, кейін <strong>Декан</strong>, Хериот-Уатт университетінің Ақтөбе кампусы</span></li>
-            <li><span class="when">2023 – 2024</span><span class="what"><strong>Қауымдастырылған профессор</strong>, Astana IT University</span></li>
-            <li><span class="when">2019 – 2024</span><span class="what"><strong>Постдокторант</strong>, Energetic Cosmos зертханасы, Назарбаев Университеті</span></li>
-            <li><span class="when">2019 – 2024</span><span class="what"><strong>Аға ғылыми қызметкер</strong>, Фесенков атындағы Астрофизика институты, Алматы</span></li>
-            <li><span class="when">2015 – 2019</span><span class="what"><strong>Ғылыми қызметкер</strong>, кейін <strong>постдокторант</strong>, Astronomisches Rechen-Institut, Гейдельберг университеті</span></li>
-            <li><span class="when">2013 – 2019</span><span class="what"><strong>Кіші ғылыми қызметкер</strong>, Фесенков атындағы Астрофизика институты, Алматы</span></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="sub">Білім</h3>
-          <ul class="timeline">
-            <li><span class="when">2018</span><span class="what"><strong>Астрономия бойынша Dr. rer. nat. (PhD)</strong>, <em>cum laude</em>, Гейдельберг университеті. IMPRS-HD стипендиаты. Диссертация: <em>The life of star clusters, from birth to dissolution: a new approach</em>. Жетекшілері: G. Parmentier, A. Just</span></li>
-            <li><span class="when">2013</span><span class="what"><strong>Астрономия магистрі</strong>, әл-Фараби атындағы Қазақ ұлттық университеті, Алматы</span></li>
-            <li><span class="when">2010</span><span class="what"><strong>Астрономия бакалавры</strong>, әл-Фараби атындағы Қазақ ұлттық университеті, Алматы</span></li>
-          </ul>
-          <h3 class="sub">Марапаттар мен мүшелік</h3>
-          <ul class="timeline">
-            <li><span class="when">2024</span><span class="what"><strong>«Үздік университет оқытушысы»</strong> мемлекеттік сыйлығы</span></li>
-            <li><span class="when">2021 –</span><span class="what"><a href="https://www.iau.org/">Халықаралық астрономиялық одақтың</a> мүшесі</span></li>
-            <li><span class="when">2019 –</span><span class="what"><a href="https://eas.unige.ch">Еуропалық астрономиялық қоғамның</a> мүшесі</span></li>
-          </ul>
+      <div class="section-heading">
+        <h2>Тәжірибе</h2>
+      </div>
+      <div class="section-body">
+        <div class="history">
+          <div>
+            <h3 class="sub">Лауазымдар</h3>
+            <ul class="timeline">
+              <li><span class="when">2025 –</span><span class="what"><strong>Оқытушы (Instructor)</strong>, Физика кафедрасы, Назарбаев Университеті, Астана</span></li>
+              <li><span class="when">2024 – 2025</span><span class="what"><strong>Қауымдастырылған профессор</strong>, кейін <strong>Декан</strong>, Хериот-Уатт университетінің Ақтөбе кампусы</span></li>
+              <li><span class="when">2023 – 2024</span><span class="what"><strong>Қауымдастырылған профессор</strong>, Astana IT University</span></li>
+              <li><span class="when">2019 – 2024</span><span class="what"><strong>Постдокторант</strong>, Energetic Cosmos зертханасы, Назарбаев Университеті</span></li>
+              <li><span class="when">2019 – 2024</span><span class="what"><strong>Аға ғылыми қызметкер</strong>, Фесенков атындағы Астрофизика институты, Алматы</span></li>
+              <li><span class="when">2015 – 2019</span><span class="what"><strong>Ғылыми қызметкер</strong>, кейін <strong>постдокторант</strong>, Astronomisches Rechen-Institut, Гейдельберг университеті</span></li>
+              <li><span class="when">2013 – 2019</span><span class="what"><strong>Кіші ғылыми қызметкер</strong>, Фесенков атындағы Астрофизика институты, Алматы</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub">Білім</h3>
+            <ul class="timeline">
+              <li><span class="when">2018</span><span class="what"><strong>Астрономия бойынша Dr. rer. nat. (PhD)</strong>, <em>cum laude</em>, Гейдельберг университеті. IMPRS-HD стипендиаты. Диссертация: <em>The life of star clusters, from birth to dissolution: a new approach</em>. Жетекшілері: G. Parmentier, A. Just</span></li>
+              <li><span class="when">2013</span><span class="what"><strong>Астрономия магистрі</strong>, әл-Фараби атындағы Қазақ ұлттық университеті, Алматы</span></li>
+              <li><span class="when">2010</span><span class="what"><strong>Астрономия бакалавры</strong>, әл-Фараби атындағы Қазақ ұлттық университеті, Алматы</span></li>
+            </ul>
+            <h3 class="sub">Марапаттар мен мүшелік</h3>
+            <ul class="timeline">
+              <li><span class="when">2024</span><span class="what"><strong>«Үздік университет оқытушысы»</strong> мемлекеттік сыйлығы</span></li>
+              <li><span class="when">2021 –</span><span class="what"><a href="https://www.iau.org/">Халықаралық астрономиялық одақтың</a> мүшесі</span></li>
+              <li><span class="when">2019 –</span><span class="what"><a href="https://eas.unige.ch">Еуропалық астрономиялық қоғамның</a> мүшесі</span></li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="teaching" class="section section-alt">
+  <section id="teaching" class="section">
     <div class="container">
-      <h2>Оқытушылық қызмет</h2>
-      <p class="section-intro">Мен оқытқан және қазір оқытып жүрген курстар.</p>
-      <div class="grid-3">
-        <article class="card card-compact">
-          <h3>Назарбаев Университеті</h3>
-          <p>Физика I және II, Оптика, Заманауи физика, Оптоэлектроника және Ғылыми параллель есептеулер. Физика зертханалық курстарының жетекшісі.</p>
-        </article>
-        <article class="card card-compact">
-          <h3>Хериот-Уатт университеті, Ақтөбе</h3>
-          <p>Бірінші курс студенттеріне арналған Физика: дәрістер, семинарлар және зертханалық сабақтар.</p>
-        </article>
-        <article class="card card-compact">
-          <h3>Astana IT University</h3>
-          <p>Машиналық оқыту алгоритмдері (бакалавриат) және Жоғары өнімді есептеулер (магистратура).</p>
-        </article>
-        <article class="card card-compact">
-          <h3>Әл-Фараби атындағы ҚазҰУ</h3>
-          <p>Жұлдыздық динамика, Жұлдыздардың құрылымы мен эволюциясы, Ғаламдағы фракталдар, Планеталық жүйелер динамикасы.</p>
-        </article>
-        <article class="card card-compact">
-          <h3>Гейдельберг университеті</h3>
-          <p>Есептеу физикасына кіріспе, семинар сабақтары.</p>
-        </article>
+      <div class="section-heading">
+        <h2>Оқытушылық қызмет</h2>
+        <p class="section-intro">Мен оқытқан және қазір оқытып жүрген курстар.</p>
+      </div>
+      <div class="section-body">
+        <div class="entries">
+          <article>
+            <h3>Назарбаев Университеті</h3>
+            <p>Физика I және II, Оптика, Заманауи физика, Оптоэлектроника және Ғылыми параллель есептеулер. Физика зертханалық курстарының жетекшісі.</p>
+          </article>
+          <article>
+            <h3>Хериот-Уатт университеті, Ақтөбе</h3>
+            <p>Бірінші курс студенттеріне арналған Физика: дәрістер, семинарлар және зертханалық сабақтар.</p>
+          </article>
+          <article>
+            <h3>Astana IT University</h3>
+            <p>Машиналық оқыту алгоритмдері (бакалавриат) және Жоғары өнімді есептеулер (магистратура).</p>
+          </article>
+          <article>
+            <h3>Әл-Фараби атындағы ҚазҰУ</h3>
+            <p>Жұлдыздық динамика, Жұлдыздардың құрылымы мен эволюциясы, Ғаламдағы фракталдар, Планеталық жүйелер динамикасы.</p>
+          </article>
+          <article>
+            <h3>Гейдельберг университеті</h3>
+            <p>Есептеу физикасына кіріспе, семинар сабақтары.</p>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="consulting" class="section">
     <div class="container">
-      <h2>Кеңес беру</h2>
-      <p class="section-intro"><strong>Qazaq Electronics and HPC Solutions</strong> ЖШС компаниям (Астана, БСН 220340041449) арқылы ұйымдарға жоғары өнімді есептеулер (HPC) мен жасанды интеллект инфрақұрылымы бойынша кеңес беремін.</p>
-      <div class="grid-3">
-        <article class="card card-compact">
-          <h3>HPC және GPU инфрақұрылымы</h3>
-          <p>Ғылыми зерттеулер мен ЖИ есептеулеріне арналған GPU серверлері мен кластерлерін жоспарлау, сатып алу, орнату және басқару.</p>
-        </article>
-        <article class="card card-compact">
-          <h3>Кодты GPU-ға бейімдеу</h3>
-          <p>Ғылыми бағдарламаларды CUDA, Numba және CuPy көмегімен GPU-ға көшіру және оңтайландыру, бірнеше GPU-дағы есептеулерді сынау.</p>
-        </article>
-        <article class="card card-compact">
-          <h3>HPC және ЖИ бойынша оқыту</h3>
-          <p>Студенттерге, зерттеушілер мен инженерлерге параллель есептеулер, GPU бағдарламалау және машиналық оқыту бойынша курстар мен семинарлар.</p>
-        </article>
+      <div class="section-heading">
+        <h2>Кеңес беру</h2>
+        <p class="section-intro"><strong>Qazaq Electronics and HPC Solutions</strong> ЖШС компаниям (Астана, БСН 220340041449) арқылы ұйымдарға жоғары өнімді есептеулер (HPC) мен жасанды интеллект инфрақұрылымы бойынша кеңес беремін.</p>
       </div>
-            <h3 class="sub">Таңдаулы жұмыстар</h3>
-      <ul class="work-list">
-        <li>Астанадағы ұлттық жасанды интеллект ғылыми институтының жүйелік инженерлеріне HPC кластері үшін пайдаланушыларды басқару (FreeIPA) және тапсырмаларды жоспарлау (Slurm) бойынша кеңес бердім.</li>
-        <li>Алматыдағы жетекші ұлттық университеттің HPC тобына InfiniBand желісі және Slurm бойынша кеңес бердім.</li>
-        <li>Астанадағы ақылды есепке алу (smart metering) компаниясына ЖИ инфрақұрылымы бойынша кеңес бердім.</li>
-      </ul>
-      <p class="section-intro">Жоба туралы сөйлесу үшін <a href="mailto:bekdaulet.s@gmail.com">bekdaulet.s@gmail.com</a> поштасына жазыңыз.</p>
+      <div class="section-body">
+        <div class="entries">
+          <article>
+            <h3>HPC және GPU инфрақұрылымы</h3>
+            <p>Ғылыми зерттеулер мен ЖИ есептеулеріне арналған GPU серверлері мен кластерлерін жоспарлау, сатып алу, орнату және басқару.</p>
+          </article>
+          <article>
+            <h3>Кодты GPU-ға бейімдеу</h3>
+            <p>Ғылыми бағдарламаларды CUDA, Numba және CuPy көмегімен GPU-ға көшіру және оңтайландыру, бірнеше GPU-дағы есептеулерді сынау.</p>
+          </article>
+          <article>
+            <h3>HPC және ЖИ бойынша оқыту</h3>
+            <p>Студенттерге, зерттеушілер мен инженерлерге параллель есептеулер, GPU бағдарламалау және машиналық оқыту бойынша курстар мен семинарлар.</p>
+          </article>
+        </div>
+        <h3 class="sub">Таңдаулы жұмыстар</h3>
+        <ul class="work-list">
+          <li>Астанадағы ұлттық жасанды интеллект ғылыми институтының жүйелік инженерлеріне HPC кластері үшін пайдаланушыларды басқару (FreeIPA) және тапсырмаларды жоспарлау (Slurm) бойынша кеңес бердім.</li>
+          <li>Алматыдағы жетекші ұлттық университеттің HPC тобына InfiniBand желісі және Slurm бойынша кеңес бердім.</li>
+          <li>Астанадағы ақылды есепке алу (smart metering) компаниясына ЖИ инфрақұрылымы бойынша кеңес бердім.</li>
+        </ul>
+        <p class="section-intro">Жоба туралы сөйлесу үшін <a href="mailto:bekdaulet.s@gmail.com">bekdaulet.s@gmail.com</a> поштасына жазыңыз.</p>
+      </div>
     </div>
   </section>
 
-  <section id="media" class="section section-alt">
+  <section id="media" class="section">
     <div class="container">
-      <h2>Медиадағы сұхбаттар</h2>
-      <p class="section-intro">Астрономия мен ғылым туралы сұхбаттарым, подкастар мен телебағдарламалар, негізінен қазақ тілінде. Толық жинақ <a href="https://www.youtube.com/playlist?list=PLE3gIJFGIhZB9_E_DYJHxtj-MEZU9a9lv">YouTube тізімінде</a>.</p>
-      <div class="videos">
-        <a class="video" href="https://www.youtube.com/watch?v=hqrX5-eXcyQ" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/hqrX5-eXcyQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">Айға қайта ұшу, өзге тіршілік және ғарыш құпиялары | Астрофизик Бекдәулет Шүкірғалиев</span>
-          <span class="video-meta">BAQ KZ · 2026</span>
-        </a>
-        <a class="video" href="https://www.youtube.com/watch?v=5z7uYXFx2M8" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/5z7uYXFx2M8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">«Ашық алаң». Ғарыш және ұлттық мүдде</span>
-          <span class="video-meta">Qazaqstan TV / Қазақстан Ұлттық Арнасы · 2026</span>
-        </a>
-        <a class="video" href="https://www.youtube.com/watch?v=S1X0DtN8OOM" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/S1X0DtN8OOM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">Ғылым жолын таңдағандар</span>
-          <span class="video-meta">BAQ KZ · 2026</span>
-        </a>
-        <a class="video" href="https://www.youtube.com/watch?v=ryJiudLPdmM" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/ryJiudLPdmM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">«Аспан әлемі: астрофизика» 21.09.2024</span>
-          <span class="video-meta">AQTOBE TV / Ақтөбе телеарнасы · 2024</span>
-        </a>
-        <a class="video" href="https://www.youtube.com/watch?v=9IIibbpw25k" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/9IIibbpw25k/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">САНА. Жаһандық университеттің экожүйесі</span>
-          <span class="video-meta">Abai TV / Абай TV · 2024</span>
-        </a>
-        <a class="video" href="https://www.youtube.com/watch?v=JE6xJBalRIQ" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/JE6xJBalRIQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">САНА. Марс зерттеулері</span>
-          <span class="video-meta">Abai TV / Абай TV · 2024</span>
-        </a>
-        <a class="video" href="https://www.youtube.com/watch?v=a1Bo6nN7ttE" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/a1Bo6nN7ttE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">Марсты колония қылуға болады: Астрофизик Бекдәулет Шүкірғалиев | Bizdin Podcast №1</span>
-          <span class="video-meta">BIZ (Біздің арна) · 2024</span>
-        </a>
-        <a class="video" href="https://www.youtube.com/watch?v=eimuU02RRSA" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/eimuU02RRSA/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">«САНА». Жерден тыс тіршілік: Голдилокс аймағы</span>
-          <span class="video-meta">Abai TV / Абай TV · 2023</span>
-        </a>
-        <a class="video" href="https://www.youtube.com/watch?v=V-juKqiTfqU" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/V-juKqiTfqU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">САНА. Ғылыми-фантастикалық кино</span>
-          <span class="video-meta">Abai TV / Абай TV · 2023</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=UEU1t5YdRBE" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/UEU1t5YdRBE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">САНА. Нетуоркиң. Жайнагүл Төлеміспен</span>
-          <span class="video-meta">Abai TV / Абай TV · 2023</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=8Ueb3J-Awz4" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/8Ueb3J-Awz4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">Есть ли жизнь на Юпитере?</span>
-          <span class="video-meta">Телеканал 24kz · 2023</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=hBjQ-otbVXU" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/hBjQ-otbVXU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">Гамма-Сәулелі Жарылыс оқиғаcының ең жаңа бақылауын жасады | Бекдәулет Шүкірғалиев, Нұржан Шаймолдин</span>
-          <span class="video-meta">Таңшолпан бағдарламасы · 2023</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=MLg8_FKx1_Y" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/MLg8_FKx1_Y/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">САНА. Стивен Уильям Хокиң. Молдияр Ергебековпен</span>
-          <span class="video-meta">Abai TV / Абай TV · 2023</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=5NR06TWa46E" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/5NR06TWa46E/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">«Ашық алаң». Ғылым академиясы қалай өзгереді?</span>
-          <span class="video-meta">Qazaqstan TV / Қазақстан Ұлттық Арнасы · 2023</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=ckfclNfhego" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/ckfclNfhego/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">«Ашық алаң» Ғылым мен бизнес біріксе</span>
-          <span class="video-meta">Qazaqstan TV / Қазақстан Ұлттық Арнасы · 2023</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=iQrw2Ogfytg" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/iQrw2Ogfytg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">САНА. Іргелі ғылым - технология көзі</span>
-          <span class="video-meta">Abai TV / Абай TV · 2022</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=qGOa7bMS0zA" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/qGOa7bMS0zA/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">САНА. Астрономия және астрология</span>
-          <span class="video-meta">Abai TV / Абай TV · 2022</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=hDrW3xf4vqQ" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/hDrW3xf4vqQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">Прямая трансляция пользователя YRA Science KZ</span>
-          <span class="video-meta">Gylymtanu · 2023</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=BtlX_pjre54" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/BtlX_pjre54/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">&quot;Дін мен ғылым&quot; Шүкірғалиев Бекдәулет Темірболатұлы, жаратылыстану ғылымдарының докторы</span>
-          <span class="video-meta">Имаммен имани сұхбат · 2020</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=DvP_BBT2hrI" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/DvP_BBT2hrI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">Выпуск новостей 09:00 от 18.07.2019</span>
-          <span class="video-meta">Khabar NEWS · 2019</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=7-nR6c09-JU" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/7-nR6c09-JU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">18 шілде 2019 жыл - 08:00 жаңалықтар топтамасы</span>
-          <span class="video-meta">Khabar NEWS · 2019</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=6cm-Mf5vLgA" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/6cm-Mf5vLgA/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">&quot;Эйнштейн ізімен&quot; - Астрономия (008)</span>
-          <span class="video-meta">Білім және Мәдениет арнасы · 2014</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=WrM1Ap1xVGo" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/WrM1Ap1xVGo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">Clip from Jonathan Newell&#x27;s Steppe Tales at the Tien Shan Observatory</span>
-          <span class="video-meta">SteppeTales · 2011</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=7MKuTlS-Lug" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/7MKuTlS-Lug/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">My first talk at ARI Colloquium (2016)</span>
-          <span class="video-meta">Bekdaulet Shukirgaliyev · 2024</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=LmBu3jaqOIg" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/LmBu3jaqOIg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">Journal Club talk at Heidelberg University during my PhD studies</span>
-          <span class="video-meta">Bekdaulet Shukirgaliyev · 2024</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=riRLUFRSqsE" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/riRLUFRSqsE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">سخنرانی دکتر بک‌دولت شوکورگالیف</span>
-          <span class="video-meta">IASBS Confs · 2023</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=YvacG300t5c" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/YvacG300t5c/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">«Шетелдік жоғары оқу орындары филиалдарының ашылуы»</span>
-          <span class="video-meta">ОРТАЛЫҚ КОММУНИКАЦИЯЛАР ҚЫЗМЕТІ · 2024</span>
-        </a>
+      <div class="section-heading">
+        <h2>Медиадағы сұхбаттар</h2>
+        <p class="section-intro">Астрономия мен ғылым туралы сұхбаттарым, подкастар мен телебағдарламалар, негізінен қазақ тілінде. Толық жинақ <a href="https://www.youtube.com/playlist?list=PLE3gIJFGIhZB9_E_DYJHxtj-MEZU9a9lv">YouTube тізімінде</a>.</p>
       </div>
-      <p class="videos-toggle"><button type="button" id="videos-more" data-more="Барлық 27 бейнені көрсету" data-less="Азырақ көрсету">Барлық 27 бейнені көрсету</button></p>
+      <div class="section-body">
+        <div class="videos" id="videos">
+          <a class="video" href="https://www.youtube.com/watch?v=hqrX5-eXcyQ" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/hqrX5-eXcyQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">Айға қайта ұшу, өзге тіршілік және ғарыш құпиялары | Астрофизик Бекдәулет Шүкірғалиев</span>
+            <span class="video-meta">BAQ KZ · 2026</span>
+          </a>
+          <a class="video" href="https://www.youtube.com/watch?v=5z7uYXFx2M8" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/5z7uYXFx2M8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">«Ашық алаң». Ғарыш және ұлттық мүдде</span>
+            <span class="video-meta">Qazaqstan TV / Қазақстан Ұлттық Арнасы · 2026</span>
+          </a>
+          <a class="video" href="https://www.youtube.com/watch?v=S1X0DtN8OOM" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/S1X0DtN8OOM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">Ғылым жолын таңдағандар</span>
+            <span class="video-meta">BAQ KZ · 2026</span>
+          </a>
+          <a class="video" href="https://www.youtube.com/watch?v=ryJiudLPdmM" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/ryJiudLPdmM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">«Аспан әлемі: астрофизика» 21.09.2024</span>
+            <span class="video-meta">AQTOBE TV / Ақтөбе телеарнасы · 2024</span>
+          </a>
+          <a class="video" href="https://www.youtube.com/watch?v=9IIibbpw25k" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/9IIibbpw25k/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">САНА. Жаһандық университеттің экожүйесі</span>
+            <span class="video-meta">Abai TV / Абай TV · 2024</span>
+          </a>
+          <a class="video" href="https://www.youtube.com/watch?v=JE6xJBalRIQ" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/JE6xJBalRIQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">САНА. Марс зерттеулері</span>
+            <span class="video-meta">Abai TV / Абай TV · 2024</span>
+          </a>
+          <a class="video" href="https://www.youtube.com/watch?v=a1Bo6nN7ttE" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/a1Bo6nN7ttE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">Марсты колония қылуға болады: Астрофизик Бекдәулет Шүкірғалиев | Bizdin Podcast №1</span>
+            <span class="video-meta">BIZ (Біздің арна) · 2024</span>
+          </a>
+          <a class="video" href="https://www.youtube.com/watch?v=eimuU02RRSA" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/eimuU02RRSA/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">«САНА». Жерден тыс тіршілік: Голдилокс аймағы</span>
+            <span class="video-meta">Abai TV / Абай TV · 2023</span>
+          </a>
+          <a class="video" href="https://www.youtube.com/watch?v=V-juKqiTfqU" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/V-juKqiTfqU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">САНА. Ғылыми-фантастикалық кино</span>
+            <span class="video-meta">Abai TV / Абай TV · 2023</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=UEU1t5YdRBE" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/UEU1t5YdRBE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">САНА. Нетуоркиң. Жайнагүл Төлеміспен</span>
+            <span class="video-meta">Abai TV / Абай TV · 2023</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=8Ueb3J-Awz4" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/8Ueb3J-Awz4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">Есть ли жизнь на Юпитере?</span>
+            <span class="video-meta">Телеканал 24kz · 2023</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=hBjQ-otbVXU" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/hBjQ-otbVXU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">Гамма-Сәулелі Жарылыс оқиғаcының ең жаңа бақылауын жасады | Бекдәулет Шүкірғалиев, Нұржан Шаймолдин</span>
+            <span class="video-meta">Таңшолпан бағдарламасы · 2023</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=MLg8_FKx1_Y" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/MLg8_FKx1_Y/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">САНА. Стивен Уильям Хокиң. Молдияр Ергебековпен</span>
+            <span class="video-meta">Abai TV / Абай TV · 2023</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=5NR06TWa46E" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/5NR06TWa46E/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">«Ашық алаң». Ғылым академиясы қалай өзгереді?</span>
+            <span class="video-meta">Qazaqstan TV / Қазақстан Ұлттық Арнасы · 2023</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=ckfclNfhego" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/ckfclNfhego/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">«Ашық алаң» Ғылым мен бизнес біріксе</span>
+            <span class="video-meta">Qazaqstan TV / Қазақстан Ұлттық Арнасы · 2023</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=iQrw2Ogfytg" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/iQrw2Ogfytg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">САНА. Іргелі ғылым - технология көзі</span>
+            <span class="video-meta">Abai TV / Абай TV · 2022</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=qGOa7bMS0zA" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/qGOa7bMS0zA/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">САНА. Астрономия және астрология</span>
+            <span class="video-meta">Abai TV / Абай TV · 2022</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=hDrW3xf4vqQ" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/hDrW3xf4vqQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">Прямая трансляция пользователя YRA Science KZ</span>
+            <span class="video-meta">Gylymtanu · 2023</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=BtlX_pjre54" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/BtlX_pjre54/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">&quot;Дін мен ғылым&quot; Шүкірғалиев Бекдәулет Темірболатұлы, жаратылыстану ғылымдарының докторы</span>
+            <span class="video-meta">Имаммен имани сұхбат · 2020</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=DvP_BBT2hrI" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/DvP_BBT2hrI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">Выпуск новостей 09:00 от 18.07.2019</span>
+            <span class="video-meta">Khabar NEWS · 2019</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=7-nR6c09-JU" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/7-nR6c09-JU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">18 шілде 2019 жыл - 08:00 жаңалықтар топтамасы</span>
+            <span class="video-meta">Khabar NEWS · 2019</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=6cm-Mf5vLgA" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/6cm-Mf5vLgA/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">&quot;Эйнштейн ізімен&quot; - Астрономия (008)</span>
+            <span class="video-meta">Білім және Мәдениет арнасы · 2014</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=WrM1Ap1xVGo" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/WrM1Ap1xVGo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">Clip from Jonathan Newell&#x27;s Steppe Tales at the Tien Shan Observatory</span>
+            <span class="video-meta">SteppeTales · 2011</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=7MKuTlS-Lug" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/7MKuTlS-Lug/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">My first talk at ARI Colloquium (2016)</span>
+            <span class="video-meta">Bekdaulet Shukirgaliyev · 2024</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=LmBu3jaqOIg" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/LmBu3jaqOIg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">Journal Club talk at Heidelberg University during my PhD studies</span>
+            <span class="video-meta">Bekdaulet Shukirgaliyev · 2024</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=riRLUFRSqsE" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/riRLUFRSqsE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">سخنرانی دکتر بک‌دولت شوکورگالیف</span>
+            <span class="video-meta">IASBS Confs · 2023</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=YvacG300t5c" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/YvacG300t5c/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">«Шетелдік жоғары оқу орындары филиалдарының ашылуы»</span>
+            <span class="video-meta">ОРТАЛЫҚ КОММУНИКАЦИЯЛАР ҚЫЗМЕТІ · 2024</span>
+          </a>
+        </div>
+        <p class="videos-toggle"><button type="button" id="videos-more" aria-expanded="false" aria-controls="videos" data-more="Барлық 27 бейнені көрсету" data-less="Азырақ көрсету">Барлық 27 бейнені көрсету</button></p>
+      </div>
     </div>
   </section>
 
   <section id="contact" class="section">
     <div class="container">
       <h2>Байланыс</h2>
-      <div class="two-col">
+      <div class="contact-info">
         <div>
           <p>
             <strong>Доктор Бекдәулет Шүкірғалиев</strong><br>
@@ -431,6 +617,8 @@
             <li><a href="https://www.webofscience.com/wos/author/record/1194333">Web of Science</a></li>
             <li><a href="https://github.com/BS-astronomer">GitHub</a></li>
           </ul>
+        </div>
+        <div>
           <h3 class="sub">Әлеуметтік желілер</h3>
           <ul class="profile-list">
             <li><a href="https://www.linkedin.com/in/bekdaulet-shukirgaliyev/">LinkedIn</a> <span class="note">кәсіби профиль</span></li>
@@ -448,22 +636,10 @@
 <footer class="site-footer">
   <div class="container">
     <p>© <span id="year">2026</span> Бекдәулет Шүкірғалиев · <a href="../assets/Shukirgaliyev_CV.pdf">Түйіндеме (PDF)</a></p>
+    <a class="to-top" href="#top">Жоғары ↑</a>
   </div>
 </footer>
 
-<script>
-document.getElementById('year').textContent = new Date().getFullYear();
-(function () {
-  var btn = document.getElementById('videos-more');
-  if (!btn) return;
-  var open = false;
-  btn.addEventListener('click', function () {
-    open = !open;
-    document.querySelectorAll('.video.more').forEach(function (el) { el.hidden = !open; });
-    btn.textContent = open ? btn.dataset.less : btn.dataset.more;
-    if (!open) document.getElementById('media').scrollIntoView({ behavior: 'smooth' });
-  });
-})();
-</script>
+<script src="../site.js"></script>
 </body>
 </html>

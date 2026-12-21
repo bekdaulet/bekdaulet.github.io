@@ -16,17 +16,14 @@
   <meta name="description" content="Dr Bekdaulet Shukirgaliyev, computational astrophysicist at Nazarbayev University, Astana. Star cluster formation and evolution, N-body simulations, GPU computing.">
   <meta property="og:title" content="Bekdaulet Shukirgaliyev — Astrophysicist">
   <meta property="og:description" content="Computational astrophysicist at Nazarbayev University. Star clusters, N-body simulations, GPU computing.">
-  <meta property="og:image" content="https://bekdaulet.github.io/assets/photo.jpg">
+  <meta property="og:image" content="https://bekdaulet.github.io/assets/studio.jpg">
   <meta property="og:url" content="https://bekdaulet.github.io/">
   <link rel="canonical" href="https://bekdaulet.github.io/">
   <link rel="alternate" hreflang="en" href="https://bekdaulet.github.io/">
   <link rel="alternate" hreflang="kk" href="https://bekdaulet.github.io/kk/">
   <link rel="alternate" hreflang="ru" href="https://bekdaulet.github.io/ru/">
   <link rel="alternate" hreflang="x-default" href="https://bekdaulet.github.io/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b1220'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23f5d76e'/%3E%3Ccircle cx='18' cy='22' r='2' fill='white'/%3E%3Ccircle cx='46' cy='18' r='1.5' fill='white'/%3E%3Ccircle cx='48' cy='44' r='2' fill='white'/%3E%3Ccircle cx='16' cy='46' r='1.5' fill='white'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/monogram.svg">
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
   {
@@ -37,7 +34,7 @@
     "jobTitle": "Instructor, Physics Department",
     "worksFor": { "@type": "Organization", "name": "Nazarbayev University" },
     "url": "https://bekdaulet.github.io/",
-    "image": "https://bekdaulet.github.io/assets/photo.jpg",
+    "image": "https://bekdaulet.github.io/assets/studio.jpg",
     "email": "mailto:bekdaulet.shukirgaliyev@nu.edu.kz",
     "sameAs": [
       "https://orcid.org/0000-0002-4601-7065",
@@ -53,8 +50,11 @@
 
 <header class="site-header">
   <nav class="nav container">
-    <a class="brand" href="#top">B. Shukirgaliyev</a>
-    <ul class="nav-links">
+    <a class="brand" href="#top" aria-label="B. Shukirgaliyev"><span aria-hidden="true">BS</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-controls="navigation" aria-expanded="false" hidden>
+      <span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navigation">
       <li><a href="#research">Research</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#experience">Experience</a></li>
@@ -65,7 +65,7 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
     <ul class="lang-switch" aria-label="Language">
-      <li><span class="current" lang="en">EN</span></li>
+      <li><span class="current" aria-current="page" lang="en">EN</span></li>
       <li><a href="/kk/" lang="kk" hreflang="kk">ҚАЗ</a></li>
       <li><a href="/ru/" lang="ru" hreflang="ru">РУС</a></li>
     </ul>
@@ -75,360 +75,546 @@
 <main id="top">
 
   <section class="hero">
-    <div class="stars" aria-hidden="true"></div>
     <div class="container hero-inner">
       <div class="hero-text">
-        <p class="eyebrow">Astrophysicist · Astana, Kazakhstan</p>
-        <h1>Bekdaulet<br>Shukirgaliyev</h1>
-        <p class="lead">
-          I study how star clusters are born, live, and dissolve, using massively parallel
-          <em>N</em>-body simulations on GPUs. I teach physics and scientific computing at
-          <a href="https://nu.edu.kz">Nazarbayev University</a>.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="assets/Shukirgaliyev_CV.pdf">Download CV</a>
-          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        <div class="byline">
+          <a class="portrait" href="assets/studio.jpg" aria-label="View larger portrait" aria-haspopup="dialog">
+            <img src="assets/studio.jpg" alt="Portrait of Bekdaulet Shukirgaliyev" width="1122" height="1402" fetchpriority="high">
+          </a>
+          <dialog class="portrait-view" aria-label="Portrait of Bekdaulet Shukirgaliyev">
+            <button type="button" aria-label="Close portrait">×</button>
+            <img src="assets/studio.jpg" alt="Portrait of Bekdaulet Shukirgaliyev" width="1122" height="1402">
+          </dialog>
+          <p>Astrophysicist<span>Astana, Kazakhstan</span></p>
         </div>
-        <ul class="id-links">
-          <li><a href="https://orcid.org/0000-0002-4601-7065" title="ORCID">ORCID</a></li>
-          <li><a href="https://scholar.google.com/citations?user=lLHiWosAAAAJ&hl=en" title="Google Scholar">Scholar</a></li>
-          <li><a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0002-4601-7065&sort=date%20desc" title="NASA ADS">ADS</a></li>
-          <li><a href="https://github.com/BS-astronomer" title="GitHub">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/bekdaulet-shukirgaliyev/" title="LinkedIn">LinkedIn</a></li>
-          <li><a href="https://t.me/gharyshnama" title="Telegram">Telegram</a></li>
-          <li><a href="https://www.instagram.com/dr.shukirgaliyev/" title="Instagram">Instagram</a></li>
-          <li><a href="https://www.facebook.com/Bekdaulet.s" title="Facebook">Facebook</a></li>
-        </ul>
+        <h1>Bekdaulet<br>Shukirgaliyev</h1>
+        <p class="lead">I study how star clusters form and why they break apart. I teach physics and scientific computing at <a href="https://nu.edu.kz">Nazarbayev University</a>.</p>
+        <div class="hero-actions">
+          <a download href="assets/Shukirgaliyev_CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
+          <a href="mailto:bekdaulet.shukirgaliyev@nu.edu.kz">Email me <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <figure class="hero-photo">
-        <img src="assets/photo.jpg" alt="Portrait of Bekdaulet Shukirgaliyev" width="621" height="800">
+      <figure class="feature">
+        <a class="film-cover" aria-label="Play the NGC 2516 simulation" aria-haspopup="dialog" href="assets/ngc2516/ngc2516_bestfit_dual_panel.mp4">
+          <img src="assets/ngc2516/poster.png" alt="Simulated light from NGC 2516 at the start of the model." width="960" height="680" fetchpriority="high">
+          <span class="play" aria-hidden="true">0:19</span>
+        </a>
+        <figcaption>
+          <h3>NGC 2516 over 125 million years</h3>
+          <p>I followed 6,600 stars in an <em>N</em>-body model, then compared a mock observation with Gaia DR3.</p>
+          <button class="epochs-link" type="button" aria-haspopup="dialog" hidden>Explore evolution <span aria-hidden="true">↗</span></button>
+          <button class="compare-link" type="button" aria-haspopup="dialog" hidden>Compare with Gaia <span aria-hidden="true">↗</span></button>
+        </figcaption>
       </figure>
+      <dialog class="lab" aria-label="NGC 2516">
+        <div class="lab-head">
+          <button type="button" aria-controls="film" aria-pressed="true">Film</button>
+          <button type="button" aria-controls="evolution" aria-pressed="false">Evolution</button>
+          <button type="button" aria-controls="comparison" aria-pressed="false">Gaia DR3</button>
+          <button type="button" class="lab-close" aria-label="Close">×</button>
+        </div>
+        <div id="film">
+          <video width="1920" height="1080" playsinline controls preload="none" aria-label="NGC 2516 over 125 million years" aria-describedby="film-description">
+            <source media="(max-width: 720px)" src="assets/ngc2516/ngc2516_bestfit_short.mp4" type="video/mp4">
+            <source src="assets/ngc2516/ngc2516_bestfit_dual_panel.mp4" type="video/mp4">
+          </video>
+          <div class="lab-notes" id="film-description">
+            <p>The left panel shows how the cluster would look through a telescope. The right tracks all 6,600 stars. The field of view widens from 23 to 258 pc as the cluster expands.</p>
+            <p>The first sequence uses φ-GRAPE and SSE. The comparison at 125 Myr uses the best-fit PeTar run, with a simulated Milky Way background and the Gaia DR3 error model.</p>
+            <a href="assets/ngc2516/ngc2516_bestfit_dual_panel.mp4">1080p ↗</a> &nbsp; <a href="assets/ngc2516/ngc2516_bestfit_short.mp4">720p ↗</a>
+          </div>
+        </div>
+        <div id="evolution" hidden>
+          <div class="epoch-frame"></div>
+          <div class="lab-notes">
+            <div class="selection" role="group" aria-label="NGC 2516">
+              <button type="button" aria-pressed="true">Starlight</button>
+              <button type="button" aria-pressed="false">All 6,600 stars</button>
+            </div>
+            <div id="epoch-label">Cluster age (Myr)</div>
+            <div class="ages" role="group" aria-labelledby="epoch-label" data-unit="Myr"></div>
+            <p class="field-width">Field of view <output></output> pc</p>
+            <p>Switch between the simulated light and the positions of the stars. The view widens as stars escape, so the same distance takes up less space in later frames.</p>
+            <p>Initial conditions<br>King W₀ = 7 · SFE = 17%<br>Half-mass radius = 4 pc</p>
+          </div>
+        </div>
+        <div id="comparison" hidden>
+          <div class="sky">
+            <div data-view="selected">
+              <img src="assets/ngc2516/selected-gaia.webp" width="960" height="820" alt="NGC 2516 · Gaia DR3" loading="lazy">
+              <img src="assets/ngc2516/selected-model.webp" width="960" height="820" alt="NGC 2516 · Model" loading="lazy">
+            </div>
+            <div data-view="field" hidden>
+              <img src="assets/ngc2516/field-gaia.webp" width="960" height="820" alt="NGC 2516 · Gaia DR3" loading="lazy">
+              <img src="assets/ngc2516/field-model.webp" width="960" height="820" alt="NGC 2516 · Model" loading="lazy">
+            </div>
+            <span class="sky-label" aria-hidden="true">Model</span>
+            <span class="sky-label" aria-hidden="true">Gaia DR3</span>
+            <span class="divider" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="50" aria-label="Share of the image showing the model" aria-describedby="compare-note">
+          </div>
+          <div class="lab-notes">
+            <div class="sample-counts" aria-live="polite">
+              <span>Model <b>2 191</b></span><span>Gaia DR3 <b>2 061</b></span>
+            </div>
+            <div class="selection" role="group" aria-label="Selection">
+              <button type="button" data-sample="selected" aria-pressed="true">After filtering</button>
+              <button type="button" data-sample="field" aria-pressed="false">Full field</button>
+            </div>
+            <p id="compare-note">Drag the divider to compare the two distributions. The images show the centre of NGC 2516. The counts cover the entire sample within 3° of the centre.</p>
+            <p>Both samples use 8 &lt; G &lt; 18. The filter also requires a parallax of 2.0–2.9 mas and proper motion within 2 mas/yr of the cluster.</p>
+          </div>
+        </div>
+      </dialog>
     </div>
   </section>
 
   <section id="research" class="section">
     <div class="container">
-      <h2>Research</h2>
-      <p class="section-intro">
-        My work sits at the meeting point of stellar dynamics and high-performance computing.
-        I build and run direct <em>N</em>-body models on GPU clusters to follow star clusters
-        from the moment gas is expelled until they dissolve in the Galactic tidal field.
-      </p>
-      <div class="grid-3">
-        <article class="card">
-          <h3>Star cluster formation and survival</h3>
-          <p>How a centrally peaked star-formation efficiency lets young clusters survive gas expulsion. Combining magnetohydrodynamics with <em>N</em>-body models of the earliest cluster phases.</p>
-        </article>
-        <article class="card">
-          <h3>Clusters in the Galactic tidal field</h3>
-          <p>Long-term evolution of open clusters, their dissolution timescales, tidal tails, black-hole retention, and wide binary formation and disruption.</p>
-        </article>
-        <article class="card">
-          <h3>Star–disc interactions in galactic nuclei</h3>
-          <p>Dynamics of nuclear star clusters around supermassive black holes, and how accretion discs shape the orbits of captured stars in active galactic nuclei.</p>
-        </article>
-        <article class="card">
-          <h3>Machine learning in astrophysics</h3>
-          <p>Cluster membership from Gaia data with supervised learning, and classification of supernova gravitational-wave signals.</p>
-        </article>
-        <article class="card">
-          <h3>GPU and HPC computing</h3>
-          <p>Massively parallel simulations with <code>nbody6++gpu</code>, <code>phi-GRAPE</code>, and CUDA. Benchmarking Numba, CuPy, and multi-GPU workflows for science.</p>
-        </article>
-        <article class="card">
-          <h3>Funded projects</h3>
-          <p>Principal investigator of three research grants from the Ministry of Science and Higher Education of Kazakhstan on star cluster formation, dissolution, and AI-driven analysis.</p>
-        </article>
+      <div class="section-heading">
+        <h2>Research</h2>
+        <p class="section-intro">I use GPUs to run direct <em>N</em>-body simulations. They let me follow individual stars from the time a young cluster loses its gas until the cluster dissolves in the Milky Way’s tidal field.</p>
+      </div>
+      <div class="section-body">
+        <div class="topics">
+          <details open>
+            <summary>Star cluster formation and survival</summary>
+            <p>Why do some young clusters hold together after losing their gas? I combine magnetohydrodynamics with <em>N</em>-body models to study what happens when gas turns into stars more efficiently near the centre of a cluster.</p>
+            <div class="survival" hidden>
+              <h3>After gas expulsion</h3>
+              <div class="settings">
+                <label>Birth mass
+                  <select id="birth-mass"></select>
+                </label>
+                <label>Quantity
+                  <select id="measure">
+                    <option value="fraction">Bound fraction at 30 Myr</option>
+                    <option value="lifetime">Dissolution time</option>
+                  </select>
+                </label>
+              </div>
+              <table class="model-results" aria-live="polite" data-unit="Gyr">
+                <thead><tr>
+                  <th scope="col"><abbr title="Global star formation efficiency">SFE</abbr></th>
+                  <th scope="col" class="measure-name"></th>
+                  <th scope="col">Runs</th>
+                </tr></thead>
+                <tbody></tbody>
+              </table>
+              <p class="chart-note">SFE is the fraction of the original gas mass converted into stars. <span>The bars show the mean fraction of the initial stellar mass within one Jacobi radius after 30 Myr.</span><span hidden>Time until less than 100 M☉ remains within two Jacobi radii. Only runs followed to dissolution count here.</span> Whiskers show one standard deviation where reported.</p>
+              <a href="https://doi.org/10.3847/1538-4357/aad3bf">Shukirgaliyev et al. (2018), ApJ 863, 171 · Table 1 ↗</a>
+            </div>
+          </details>
+          <details>
+            <summary>Clusters in the Galactic tidal field</summary>
+            <p>Long-term evolution of open clusters, their dissolution timescales, tidal tails, black-hole retention, and wide binary formation and disruption.</p>
+          </details>
+          <details>
+            <summary>Star–disc interactions in galactic nuclei</summary>
+            <p>Dynamics of nuclear star clusters around supermassive black holes, and how accretion discs shape the orbits of captured stars in active galactic nuclei.</p>
+          </details>
+          <details>
+            <summary>Machine learning in astrophysics</summary>
+            <p>Cluster membership from Gaia data with supervised learning, and classification of supernova gravitational-wave signals.</p>
+          </details>
+          <details>
+            <summary>GPU and HPC computing</summary>
+            <p>Massively parallel simulations with <code>nbody6++gpu</code>, <code>phi-GRAPE</code>, and CUDA. Benchmarking Numba, CuPy, and multi-GPU workflows for science.</p>
+          </details>
+          <details>
+            <summary>Funded projects</summary>
+            <p>Principal investigator of three research grants from the Ministry of Science and Higher Education of Kazakhstan on star cluster formation, dissolution, and AI-driven analysis.</p>
+          </details>
+          <details>
+            <summary>Figures from collaborative work</summary>
+            <div class="atlas" role="group" aria-label="Published figures">
+              <div class="plates" aria-live="polite" aria-atomic="true">
+                <figure>
+                  <a class="plot" href="assets/figures/weis-2025-8.png" aria-label="Enlarge figure — Praesepe’s tidal tails at 708 Myr" aria-haspopup="dialog">
+                    <img src="assets/figures/weis-2025-8.png" alt="Two projections of the simulated Praesepe cluster. Stars in the tails appear in blue and cluster stars in red. The green line traces the tails in the upper panel. The vertical scales differ." width="1542" height="1089" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <strong>Praesepe’s tidal tails at 708 Myr</strong>
+                    <span class="credit">
+                      <a href="https://doi.org/10.1051/0004-6361/202451650">Weis et al. (2025), A&amp;A 703, A47, Fig. 8</a>
+                      <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+                    </span>
+                  </figcaption>
+                </figure>
+                <figure hidden>
+                  <a class="plot" href="assets/figures/assilkhan-2026-3.png" aria-label="Enlarge figure — How subclusters form" aria-haspopup="dialog">
+                    <img src="assets/figures/assilkhan-2026-3.png" alt="Three simulations, one per column, progress from top to bottom. Colour shows gas density. Black dots mark stars, red dots mark massive stars, and cyan contours trace ionization fronts." width="1890" height="1494" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <strong>How subclusters form</strong>
+                    <span class="credit">
+                      <a href="https://doi.org/10.1051/0004-6361/202556268">Assilkhan et al. (2026), A&amp;A 705, A79, Fig. 3</a>
+                      <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+                    </span>
+                  </figcaption>
+                </figure>
+                <figure hidden>
+                  <a class="plot" href="assets/figures/ishchenko-2025-3.png" aria-label="Enlarge figure — Inside a model open cluster" aria-haspopup="dialog">
+                    <img src="assets/figures/ishchenko-2025-3.png" alt="The initial stellar distribution of an open cluster with λ₀ = 0.09. Colour indicates mass density in solar masses per cubic parsec. The blue circle marks the half-mass radius." width="1575" height="1335" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <strong>Inside a model open cluster</strong>
+                    <span class="credit">
+                      <a href="https://doi.org/10.1051/0004-6361/202452336">Ishchenko et al. (2025), A&amp;A 694, A33, Fig. 3</a>
+                      <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+                    </span>
+                  </figcaption>
+                </figure>
+                <figure hidden>
+                  <a class="plot" href="assets/figures/weis-2025-11.png" aria-label="Enlarge figure — Praesepe in proper motion space" aria-haspopup="dialog">
+                    <img src="assets/figures/weis-2025-11.png" alt="The two arms show the leading and trailing tails in a simulation at 708 Myr. Colour encodes parallax. The pink points are cluster stars and the triangle marks the observed proper motion of the cluster centre." width="1500" height="1140" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <strong>Praesepe in proper motion space</strong>
+                    <span class="credit">
+                      <a href="https://doi.org/10.1051/0004-6361/202451650">Weis et al. (2025), A&amp;A 703, A47, Fig. 11</a>
+                      <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+                    </span>
+                  </figcaption>
+                </figure>
+              </div>
+              <div class="controls" hidden>
+                <button type="button" aria-label="Previous figure">←</button>
+                <button type="button" aria-label="Next figure">→</button>
+              </div>
+              <dialog class="figure-view" aria-labelledby="plot-title">
+                <div class="plot-heading">
+                  <h3 id="plot-title"></h3>
+                  <button type="button" aria-label="Close">×</button>
+                </div>
+                <div class="plot-full"></div>
+                <p class="plot-description"></p>
+                <div class="plot-links">
+                  <div class="plot-source"></div>
+                  <a class="original-plot" target="_blank" rel="noopener">Full resolution ↗</a>
+                </div>
+              </dialog>
+            </div>
+          </details>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="publications" class="section section-alt">
+  <section id="publications" class="section">
     <div class="container">
-      <h2>Selected publications</h2>
-      <p class="section-intro">
-        Full list on
-        <a href="https://scholar.google.com/citations?user=lLHiWosAAAAJ&hl=en">Google Scholar</a>,
-        <a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0002-4601-7065&sort=date%20desc">NASA ADS</a>, and
-        <a href="https://orcid.org/0000-0002-4601-7065">ORCID</a>.
-      </p>
-      <ol class="pubs">
-        <li>
-          <span class="pub-title"><a href="https://doi.org/10.3847/2041-8213/ae5819">Formation and Disruption of Wide Binaries in Star Clusters Revealed by N-body Simulations</a></span>
-          <span class="pub-meta">Bissekenov, Pang, Spurzem, <strong>Shukirgaliyev</strong>, Kalambay, Berczik · ApJ Letters 1001, L33 · 2026</span>
-        </li>
-        <li>
-          <span class="pub-title"><a href="https://doi.org/10.1051/0004-6361/202556268">Centrally concentrated star formation in young clusters</a></span>
-          <span class="pub-meta">Assilhan, Mac Low, Polak, Abdikamalov, et al., <strong>Shukirgaliyev</strong> (corresponding) · A&amp;A 705, A79 · 2025</span>
-        </li>
-        <li>
-          <span class="pub-title"><a href="https://doi.org/10.1051/0004-6361/202449791">Cluster membership analysis with supervised learning and N-body simulations</a></span>
-          <span class="pub-meta">Bissekenov, Kalambay, Abdikamalov, Pang, Berczik, <strong>Shukirgaliyev</strong> (corresponding) · A&amp;A 689, A282 · 2024</span>
-        </li>
-        <li>
-          <span class="pub-title"><a href="https://doi.org/10.1051/0004-6361/202141299">The bound mass of Dehnen models with centrally peaked star formation efficiency</a></span>
-          <span class="pub-meta"><strong>Shukirgaliyev</strong>, Otebay, Sobolenko, et al. · A&amp;A 654, A53 · 2021</span>
-        </li>
-        <li>
-          <span class="pub-title"><a href="https://doi.org/10.1093/mnras/stz876">The star cluster survivability after gas expulsion is independent of the impact of the Galactic tidal field</a></span>
-          <span class="pub-meta"><strong>Shukirgaliyev</strong>, Parmentier, Berczik, Just · MNRAS 486, 1045 · 2019</span>
-        </li>
-        <li>
-          <span class="pub-title"><a href="https://doi.org/10.3847/1538-4357/aad3bf">The long-term evolution of star clusters formed with a centrally-peaked star-formation-efficiency profile</a></span>
-          <span class="pub-meta"><strong>Shukirgaliyev</strong>, Parmentier, Just, Berczik · ApJ 863, 171 · 2018</span>
-        </li>
-        <li>
-          <span class="pub-title"><a href="https://doi.org/10.1093/mnras/sty459">Star-disc interaction in galactic nuclei: formation of a central stellar disc</a></span>
-          <span class="pub-meta">Panamarev, <strong>Shukirgaliyev</strong>, Meiron, et al. · MNRAS 476, 4224 · 2018</span>
-        </li>
-        <li>
-          <span class="pub-title"><a href="https://doi.org/10.1051/0004-6361/201730607">Impact of a star formation efficiency profile on the evolution of open clusters</a></span>
-          <span class="pub-meta"><strong>Shukirgaliyev</strong>, Parmentier, Berczik, Just · A&amp;A 605, A119 · 2017</span>
-        </li>
-      </ol>
+      <div class="section-heading">
+        <h2>Selected publications</h2>
+        <p class="section-intro">
+          Full list on
+          <a href="https://scholar.google.com/citations?user=lLHiWosAAAAJ&hl=en">Google Scholar</a>,
+          <a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0002-4601-7065&sort=date%20desc">NASA ADS</a>, and
+          <a href="https://orcid.org/0000-0002-4601-7065">ORCID</a>.
+        </p>
+      </div>
+      <div class="section-body">
+        <ol class="pubs">
+          <li>
+            <span class="pub-title"><a href="https://doi.org/10.3847/2041-8213/ae5819">Formation and Disruption of Wide Binaries in Star Clusters Revealed by N-body Simulations</a></span>
+            <span class="pub-meta">Bissekenov, Pang, Spurzem, <strong>Shukirgaliyev</strong>, Kalambay, Berczik · ApJ Letters 1001, L33</span>
+            <span class="pub-year">2026</span>
+          </li>
+          <li>
+            <span class="pub-title"><a href="https://doi.org/10.1051/0004-6361/202556268">Centrally concentrated star formation in young clusters</a></span>
+            <span class="pub-meta">Assilkhan, Mac Low, Polak, Abdikamalov, et al., <strong>Shukirgaliyev</strong> (corresponding) · A&amp;A 705, A79</span>
+            <span class="pub-year">2026</span>
+          </li>
+          <li>
+            <span class="pub-title"><a href="https://doi.org/10.1051/0004-6361/202449791">Cluster membership analysis with supervised learning and N-body simulations</a></span>
+            <span class="pub-meta">Bissekenov, Kalambay, Abdikamalov, Pang, Berczik, <strong>Shukirgaliyev</strong> (corresponding) · A&amp;A 689, A282</span>
+            <span class="pub-year">2024</span>
+          </li>
+          <li>
+            <span class="pub-title"><a href="https://doi.org/10.1051/0004-6361/202141299">The bound mass of Dehnen models with centrally peaked star formation efficiency</a></span>
+            <span class="pub-meta"><strong>Shukirgaliyev</strong>, Otebay, Sobolenko, et al. · A&amp;A 654, A53</span>
+            <span class="pub-year">2021</span>
+          </li>
+          <li>
+            <span class="pub-title"><a href="https://doi.org/10.1093/mnras/stz876">The star cluster survivability after gas expulsion is independent of the impact of the Galactic tidal field</a></span>
+            <span class="pub-meta"><strong>Shukirgaliyev</strong>, Parmentier, Berczik, Just · MNRAS 486, 1045</span>
+            <span class="pub-year">2019</span>
+          </li>
+          <li>
+            <span class="pub-title"><a href="https://doi.org/10.3847/1538-4357/aad3bf">The long-term evolution of star clusters formed with a centrally-peaked star-formation-efficiency profile</a></span>
+            <span class="pub-meta"><strong>Shukirgaliyev</strong>, Parmentier, Just, Berczik · ApJ 863, 171</span>
+            <span class="pub-year">2018</span>
+          </li>
+          <li>
+            <span class="pub-title"><a href="https://doi.org/10.1093/mnras/sty459">Star-disc interaction in galactic nuclei: formation of a central stellar disc</a></span>
+            <span class="pub-meta">Panamarev, <strong>Shukirgaliyev</strong>, Meiron, et al. · MNRAS 476, 4224</span>
+            <span class="pub-year">2018</span>
+          </li>
+          <li>
+            <span class="pub-title"><a href="https://doi.org/10.1051/0004-6361/201730607">Impact of a star formation efficiency profile on the evolution of open clusters</a></span>
+            <span class="pub-meta"><strong>Shukirgaliyev</strong>, Parmentier, Berczik, Just · A&amp;A 605, A119</span>
+            <span class="pub-year">2017</span>
+          </li>
+        </ol>
+      </div>
     </div>
   </section>
 
   <section id="experience" class="section">
     <div class="container">
-      <h2>Experience</h2>
-      <div class="two-col">
-        <div>
-          <h3 class="sub">Positions</h3>
-          <ul class="timeline">
-            <li><span class="when">2025 –</span><span class="what"><strong>Instructor</strong>, Physics Department, Nazarbayev University, Astana</span></li>
-            <li><span class="when">2024 – 2025</span><span class="what"><strong>Associate Professor</strong>, then <strong>Dean</strong>, Heriot-Watt University Aktobe Campus</span></li>
-            <li><span class="when">2023 – 2024</span><span class="what"><strong>Associate Professor</strong>, Astana IT University</span></li>
-            <li><span class="when">2019 – 2024</span><span class="what"><strong>Postdoctoral Scholar</strong>, Energetic Cosmos Laboratory, Nazarbayev University</span></li>
-            <li><span class="when">2019 – 2024</span><span class="what"><strong>Senior Researcher</strong>, Fesenkov Astrophysical Institute, Almaty</span></li>
-            <li><span class="when">2015 – 2019</span><span class="what"><strong>Researcher</strong>, then <strong>Postdoc</strong>, Astronomisches Rechen-Institut, Heidelberg University</span></li>
-            <li><span class="when">2013 – 2019</span><span class="what"><strong>Junior Researcher</strong>, Fesenkov Astrophysical Institute, Almaty</span></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="sub">Education</h3>
-          <ul class="timeline">
-            <li><span class="when">2018</span><span class="what"><strong>Dr. rer. nat. in Astronomy</strong>, <em>cum laude</em>, Heidelberg University. IMPRS-HD fellow. Thesis: <em>The life of star clusters, from birth to dissolution: a new approach</em>. Advisors: G. Parmentier, A. Just</span></li>
-            <li><span class="when">2013</span><span class="what"><strong>MSc in Astronomy</strong>, Al-Farabi Kazakh National University, Almaty</span></li>
-            <li><span class="when">2010</span><span class="what"><strong>BSc in Astronomy</strong>, Al-Farabi Kazakh National University, Almaty</span></li>
-          </ul>
-          <h3 class="sub">Recognition</h3>
-          <ul class="timeline">
-            <li><span class="when">2024</span><span class="what"><strong>Best University Teacher</strong>, State prize of the Republic of Kazakhstan</span></li>
-            <li><span class="when">2021 –</span><span class="what">Member, <a href="https://www.iau.org/">International Astronomical Union</a></span></li>
-            <li><span class="when">2019 –</span><span class="what">Member, <a href="https://eas.unige.ch">European Astronomical Society</a></span></li>
-          </ul>
+      <div class="section-heading">
+        <h2>Experience</h2>
+      </div>
+      <div class="section-body">
+        <div class="history">
+          <div>
+            <h3 class="sub">Positions</h3>
+            <ul class="timeline">
+              <li><span class="when">2025 –</span><span class="what"><strong>Instructor</strong>, Physics Department, Nazarbayev University, Astana</span></li>
+              <li><span class="when">2024 – 2025</span><span class="what"><strong>Associate Professor</strong>, then <strong>Dean</strong>, Heriot-Watt University Aktobe Campus</span></li>
+              <li><span class="when">2023 – 2024</span><span class="what"><strong>Associate Professor</strong>, Astana IT University</span></li>
+              <li><span class="when">2019 – 2024</span><span class="what"><strong>Postdoctoral Scholar</strong>, Energetic Cosmos Laboratory, Nazarbayev University</span></li>
+              <li><span class="when">2019 – 2024</span><span class="what"><strong>Senior Researcher</strong>, Fesenkov Astrophysical Institute, Almaty</span></li>
+              <li><span class="when">2015 – 2019</span><span class="what"><strong>Researcher</strong>, then <strong>Postdoc</strong>, Astronomisches Rechen-Institut, Heidelberg University</span></li>
+              <li><span class="when">2013 – 2019</span><span class="what"><strong>Junior Researcher</strong>, Fesenkov Astrophysical Institute, Almaty</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub">Education</h3>
+            <ul class="timeline">
+              <li><span class="when">2018</span><span class="what"><strong>Dr. rer. nat. in Astronomy</strong>, <em>cum laude</em>, Heidelberg University. IMPRS-HD fellow. Thesis: <em>The life of star clusters, from birth to dissolution: a new approach</em>. Advisors: G. Parmentier, A. Just</span></li>
+              <li><span class="when">2013</span><span class="what"><strong>MSc in Astronomy</strong>, Al-Farabi Kazakh National University, Almaty</span></li>
+              <li><span class="when">2010</span><span class="what"><strong>BSc in Astronomy</strong>, Al-Farabi Kazakh National University, Almaty</span></li>
+            </ul>
+            <h3 class="sub">Recognition</h3>
+            <ul class="timeline">
+              <li><span class="when">2024</span><span class="what"><strong>Best University Teacher</strong>, State prize of the Republic of Kazakhstan</span></li>
+              <li><span class="when">2021 –</span><span class="what">Member, <a href="https://www.iau.org/">International Astronomical Union</a></span></li>
+              <li><span class="when">2019 –</span><span class="what">Member, <a href="https://eas.unige.ch">European Astronomical Society</a></span></li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="teaching" class="section section-alt">
+  <section id="teaching" class="section">
     <div class="container">
-      <h2>Teaching</h2>
-      <p class="section-intro">Courses I have taught or currently teach.</p>
-      <div class="grid-3">
-        <article class="card card-compact">
-          <h3>Nazarbayev University</h3>
-          <p>Physics I &amp; II, Optics, Modern Physics, Optoelectronics, and Scientific Parallel Computing. Laboratory supervisor for physics lab courses.</p>
-        </article>
-        <article class="card card-compact">
-          <h3>Heriot-Watt University Aktobe</h3>
-          <p>First-year Physics, lectures, tutorials, and laboratory.</p>
-        </article>
-        <article class="card card-compact">
-          <h3>Astana IT University</h3>
-          <p>Machine Learning Algorithms (undergraduate) and High-Performance Computing (graduate).</p>
-        </article>
-        <article class="card card-compact">
-          <h3>Al-Farabi Kazakh National University</h3>
-          <p>Stellar Dynamics, Stellar Structure and Evolution, Fractals in the Universe, Dynamics of Planetary Systems.</p>
-        </article>
-        <article class="card card-compact">
-          <h3>Heidelberg University</h3>
-          <p>Introduction to Computational Physics, tutorials.</p>
-        </article>
+      <div class="section-heading">
+        <h2>Teaching</h2>
+        <p class="section-intro">Courses I have taught or currently teach.</p>
+      </div>
+      <div class="section-body">
+        <div class="entries">
+          <article>
+            <h3>Nazarbayev University</h3>
+            <p>Physics I &amp; II, Optics, Modern Physics, Optoelectronics, and Scientific Parallel Computing. Laboratory supervisor for physics lab courses.</p>
+          </article>
+          <article>
+            <h3>Heriot-Watt University Aktobe</h3>
+            <p>First-year Physics, lectures, tutorials, and laboratory.</p>
+          </article>
+          <article>
+            <h3>Astana IT University</h3>
+            <p>Machine Learning Algorithms (undergraduate) and High-Performance Computing (graduate).</p>
+          </article>
+          <article>
+            <h3>Al-Farabi Kazakh National University</h3>
+            <p>Stellar Dynamics, Stellar Structure and Evolution, Fractals in the Universe, Dynamics of Planetary Systems.</p>
+          </article>
+          <article>
+            <h3>Heidelberg University</h3>
+            <p>Introduction to Computational Physics, tutorials.</p>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="consulting" class="section">
     <div class="container">
-      <h2>Consulting</h2>
-      <p class="section-intro">Through my company <strong>Qazaq Electronics and HPC Solutions LTD</strong> (Astana, BIN 220340041449) I advise organisations on high-performance computing and AI infrastructure.</p>
-      <div class="grid-3">
-        <article class="card card-compact">
-          <h3>HPC and GPU infrastructure</h3>
-          <p>Planning, purchasing, setting up and administering GPU servers and clusters for research and AI workloads.</p>
-        </article>
-        <article class="card card-compact">
-          <h3>GPU code acceleration</h3>
-          <p>Porting and optimising scientific code for GPUs with CUDA, Numba and CuPy, and benchmarking multi-GPU workflows.</p>
-        </article>
-        <article class="card card-compact">
-          <h3>HPC and AI training</h3>
-          <p>Courses and workshops on parallel computing, GPU programming and machine learning for students, researchers and engineers.</p>
-        </article>
+      <div class="section-heading">
+        <h2>Consulting</h2>
+        <p class="section-intro">Through my company <strong>Qazaq Electronics and HPC Solutions LTD</strong> (Astana, BIN 220340041449) I advise organisations on high-performance computing and AI infrastructure.</p>
       </div>
-            <h3 class="sub">Selected work</h3>
-      <ul class="work-list">
-        <li>Advised the system engineers of a national AI research institute in Astana on identity management (FreeIPA) and job scheduling (Slurm) for its HPC cluster.</li>
-        <li>Advised the HPC team of a leading national university in Almaty on InfiniBand networking and Slurm.</li>
-        <li>Advised an Astana-based smart-metering company on AI infrastructure.</li>
-      </ul>
-      <p class="section-intro">To discuss a project, write to <a href="mailto:bekdaulet.s@gmail.com">bekdaulet.s@gmail.com</a>.</p>
+      <div class="section-body">
+        <div class="entries">
+          <article>
+            <h3>HPC and GPU infrastructure</h3>
+            <p>Planning, purchasing, setting up and administering GPU servers and clusters for research and AI workloads.</p>
+          </article>
+          <article>
+            <h3>GPU code acceleration</h3>
+            <p>Porting and optimising scientific code for GPUs with CUDA, Numba and CuPy, and benchmarking multi-GPU workflows.</p>
+          </article>
+          <article>
+            <h3>HPC and AI training</h3>
+            <p>Courses and workshops on parallel computing, GPU programming and machine learning for students, researchers and engineers.</p>
+          </article>
+        </div>
+        <h3 class="sub">Selected work</h3>
+        <ul class="work-list">
+          <li>Advised the system engineers of a national AI research institute in Astana on identity management (FreeIPA) and job scheduling (Slurm) for its HPC cluster.</li>
+          <li>Advised the HPC team of a leading national university in Almaty on InfiniBand networking and Slurm.</li>
+          <li>Advised an Astana-based smart-metering company on AI infrastructure.</li>
+        </ul>
+        <p class="section-intro">To discuss a project, write to <a href="mailto:bekdaulet.s@gmail.com">bekdaulet.s@gmail.com</a>.</p>
+      </div>
     </div>
   </section>
 
-  <section id="media" class="section section-alt">
+  <section id="media" class="section">
     <div class="container">
-      <h2>Media appearances</h2>
-      <p class="section-intro">Interviews, podcasts, and TV programmes where I talk about astronomy and science, mostly in Kazakh. The full collection is a <a href="https://www.youtube.com/playlist?list=PLE3gIJFGIhZB9_E_DYJHxtj-MEZU9a9lv">YouTube playlist</a>.</p>
-      <div class="videos">
-        <a class="video" href="https://www.youtube.com/watch?v=hqrX5-eXcyQ" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/hqrX5-eXcyQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">Айға қайта ұшу, өзге тіршілік және ғарыш құпиялары | Астрофизик Бекдәулет Шүкірғалиев</span>
-          <span class="video-meta">BAQ KZ · 2026</span>
-        </a>
-        <a class="video" href="https://www.youtube.com/watch?v=5z7uYXFx2M8" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/5z7uYXFx2M8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">«Ашық алаң». Ғарыш және ұлттық мүдде</span>
-          <span class="video-meta">Qazaqstan TV / Қазақстан Ұлттық Арнасы · 2026</span>
-        </a>
-        <a class="video" href="https://www.youtube.com/watch?v=S1X0DtN8OOM" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/S1X0DtN8OOM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">Ғылым жолын таңдағандар</span>
-          <span class="video-meta">BAQ KZ · 2026</span>
-        </a>
-        <a class="video" href="https://www.youtube.com/watch?v=ryJiudLPdmM" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/ryJiudLPdmM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">«Аспан әлемі: астрофизика» 21.09.2024</span>
-          <span class="video-meta">AQTOBE TV / Ақтөбе телеарнасы · 2024</span>
-        </a>
-        <a class="video" href="https://www.youtube.com/watch?v=9IIibbpw25k" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/9IIibbpw25k/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">САНА. Жаһандық университеттің экожүйесі</span>
-          <span class="video-meta">Abai TV / Абай TV · 2024</span>
-        </a>
-        <a class="video" href="https://www.youtube.com/watch?v=JE6xJBalRIQ" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/JE6xJBalRIQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">САНА. Марс зерттеулері</span>
-          <span class="video-meta">Abai TV / Абай TV · 2024</span>
-        </a>
-        <a class="video" href="https://www.youtube.com/watch?v=a1Bo6nN7ttE" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/a1Bo6nN7ttE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">Марсты колония қылуға болады: Астрофизик Бекдәулет Шүкірғалиев | Bizdin Podcast №1</span>
-          <span class="video-meta">BIZ (Біздің арна) · 2024</span>
-        </a>
-        <a class="video" href="https://www.youtube.com/watch?v=eimuU02RRSA" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/eimuU02RRSA/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">«САНА». Жерден тыс тіршілік: Голдилокс аймағы</span>
-          <span class="video-meta">Abai TV / Абай TV · 2023</span>
-        </a>
-        <a class="video" href="https://www.youtube.com/watch?v=V-juKqiTfqU" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/V-juKqiTfqU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">САНА. Ғылыми-фантастикалық кино</span>
-          <span class="video-meta">Abai TV / Абай TV · 2023</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=UEU1t5YdRBE" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/UEU1t5YdRBE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">САНА. Нетуоркиң. Жайнагүл Төлеміспен</span>
-          <span class="video-meta">Abai TV / Абай TV · 2023</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=8Ueb3J-Awz4" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/8Ueb3J-Awz4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">Есть ли жизнь на Юпитере?</span>
-          <span class="video-meta">Телеканал 24kz · 2023</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=hBjQ-otbVXU" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/hBjQ-otbVXU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">Гамма-Сәулелі Жарылыс оқиғаcының ең жаңа бақылауын жасады | Бекдәулет Шүкірғалиев, Нұржан Шаймолдин</span>
-          <span class="video-meta">Таңшолпан бағдарламасы · 2023</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=MLg8_FKx1_Y" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/MLg8_FKx1_Y/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">САНА. Стивен Уильям Хокиң. Молдияр Ергебековпен</span>
-          <span class="video-meta">Abai TV / Абай TV · 2023</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=5NR06TWa46E" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/5NR06TWa46E/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">«Ашық алаң». Ғылым академиясы қалай өзгереді?</span>
-          <span class="video-meta">Qazaqstan TV / Қазақстан Ұлттық Арнасы · 2023</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=ckfclNfhego" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/ckfclNfhego/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">«Ашық алаң» Ғылым мен бизнес біріксе</span>
-          <span class="video-meta">Qazaqstan TV / Қазақстан Ұлттық Арнасы · 2023</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=iQrw2Ogfytg" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/iQrw2Ogfytg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">САНА. Іргелі ғылым - технология көзі</span>
-          <span class="video-meta">Abai TV / Абай TV · 2022</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=qGOa7bMS0zA" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/qGOa7bMS0zA/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">САНА. Астрономия және астрология</span>
-          <span class="video-meta">Abai TV / Абай TV · 2022</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=hDrW3xf4vqQ" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/hDrW3xf4vqQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">Прямая трансляция пользователя YRA Science KZ</span>
-          <span class="video-meta">Gylymtanu · 2023</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=BtlX_pjre54" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/BtlX_pjre54/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">&quot;Дін мен ғылым&quot; Шүкірғалиев Бекдәулет Темірболатұлы, жаратылыстану ғылымдарының докторы</span>
-          <span class="video-meta">Имаммен имани сұхбат · 2020</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=DvP_BBT2hrI" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/DvP_BBT2hrI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">Выпуск новостей 09:00 от 18.07.2019</span>
-          <span class="video-meta">Khabar NEWS · 2019</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=7-nR6c09-JU" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/7-nR6c09-JU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">18 шілде 2019 жыл - 08:00 жаңалықтар топтамасы</span>
-          <span class="video-meta">Khabar NEWS · 2019</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=6cm-Mf5vLgA" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/6cm-Mf5vLgA/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">&quot;Эйнштейн ізімен&quot; - Астрономия (008)</span>
-          <span class="video-meta">Білім және Мәдениет арнасы · 2014</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=WrM1Ap1xVGo" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/WrM1Ap1xVGo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">Clip from Jonathan Newell&#x27;s Steppe Tales at the Tien Shan Observatory</span>
-          <span class="video-meta">SteppeTales · 2011</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=7MKuTlS-Lug" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/7MKuTlS-Lug/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">My first talk at ARI Colloquium (2016)</span>
-          <span class="video-meta">Bekdaulet Shukirgaliyev · 2024</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=LmBu3jaqOIg" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/LmBu3jaqOIg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">Journal Club talk at Heidelberg University during my PhD studies</span>
-          <span class="video-meta">Bekdaulet Shukirgaliyev · 2024</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=riRLUFRSqsE" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/riRLUFRSqsE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">سخنرانی دکتر بک‌دولت شوکورگالیف</span>
-          <span class="video-meta">IASBS Confs · 2023</span>
-        </a>
-        <a class="video more" hidden href="https://www.youtube.com/watch?v=YvacG300t5c" target="_blank" rel="noopener">
-          <span class="video-thumb"><img src="https://i.ytimg.com/vi/YvacG300t5c/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
-          <span class="video-title">«Шетелдік жоғары оқу орындары филиалдарының ашылуы»</span>
-          <span class="video-meta">ОРТАЛЫҚ КОММУНИКАЦИЯЛАР ҚЫЗМЕТІ · 2024</span>
-        </a>
+      <div class="section-heading">
+        <h2>Media appearances</h2>
+        <p class="section-intro">Interviews, podcasts, and TV programmes where I talk about astronomy and science, mostly in Kazakh. The full collection is a <a href="https://www.youtube.com/playlist?list=PLE3gIJFGIhZB9_E_DYJHxtj-MEZU9a9lv">YouTube playlist</a>.</p>
       </div>
-      <p class="videos-toggle"><button type="button" id="videos-more" data-more="Show all 27 videos" data-less="Show fewer">Show all 27 videos</button></p>
+      <div class="section-body">
+        <div class="videos" id="videos">
+          <a class="video" href="https://www.youtube.com/watch?v=hqrX5-eXcyQ" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/hqrX5-eXcyQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">Айға қайта ұшу, өзге тіршілік және ғарыш құпиялары | Астрофизик Бекдәулет Шүкірғалиев</span>
+            <span class="video-meta">BAQ KZ · 2026</span>
+          </a>
+          <a class="video" href="https://www.youtube.com/watch?v=5z7uYXFx2M8" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/5z7uYXFx2M8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">«Ашық алаң». Ғарыш және ұлттық мүдде</span>
+            <span class="video-meta">Qazaqstan TV / Қазақстан Ұлттық Арнасы · 2026</span>
+          </a>
+          <a class="video" href="https://www.youtube.com/watch?v=S1X0DtN8OOM" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/S1X0DtN8OOM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">Ғылым жолын таңдағандар</span>
+            <span class="video-meta">BAQ KZ · 2026</span>
+          </a>
+          <a class="video" href="https://www.youtube.com/watch?v=ryJiudLPdmM" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/ryJiudLPdmM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">«Аспан әлемі: астрофизика» 21.09.2024</span>
+            <span class="video-meta">AQTOBE TV / Ақтөбе телеарнасы · 2024</span>
+          </a>
+          <a class="video" href="https://www.youtube.com/watch?v=9IIibbpw25k" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/9IIibbpw25k/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">САНА. Жаһандық университеттің экожүйесі</span>
+            <span class="video-meta">Abai TV / Абай TV · 2024</span>
+          </a>
+          <a class="video" href="https://www.youtube.com/watch?v=JE6xJBalRIQ" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/JE6xJBalRIQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">САНА. Марс зерттеулері</span>
+            <span class="video-meta">Abai TV / Абай TV · 2024</span>
+          </a>
+          <a class="video" href="https://www.youtube.com/watch?v=a1Bo6nN7ttE" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/a1Bo6nN7ttE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">Марсты колония қылуға болады: Астрофизик Бекдәулет Шүкірғалиев | Bizdin Podcast №1</span>
+            <span class="video-meta">BIZ (Біздің арна) · 2024</span>
+          </a>
+          <a class="video" href="https://www.youtube.com/watch?v=eimuU02RRSA" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/eimuU02RRSA/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">«САНА». Жерден тыс тіршілік: Голдилокс аймағы</span>
+            <span class="video-meta">Abai TV / Абай TV · 2023</span>
+          </a>
+          <a class="video" href="https://www.youtube.com/watch?v=V-juKqiTfqU" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/V-juKqiTfqU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">САНА. Ғылыми-фантастикалық кино</span>
+            <span class="video-meta">Abai TV / Абай TV · 2023</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=UEU1t5YdRBE" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/UEU1t5YdRBE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">САНА. Нетуоркиң. Жайнагүл Төлеміспен</span>
+            <span class="video-meta">Abai TV / Абай TV · 2023</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=8Ueb3J-Awz4" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/8Ueb3J-Awz4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">Есть ли жизнь на Юпитере?</span>
+            <span class="video-meta">Телеканал 24kz · 2023</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=hBjQ-otbVXU" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/hBjQ-otbVXU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">Гамма-Сәулелі Жарылыс оқиғаcының ең жаңа бақылауын жасады | Бекдәулет Шүкірғалиев, Нұржан Шаймолдин</span>
+            <span class="video-meta">Таңшолпан бағдарламасы · 2023</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=MLg8_FKx1_Y" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/MLg8_FKx1_Y/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">САНА. Стивен Уильям Хокиң. Молдияр Ергебековпен</span>
+            <span class="video-meta">Abai TV / Абай TV · 2023</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=5NR06TWa46E" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/5NR06TWa46E/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">«Ашық алаң». Ғылым академиясы қалай өзгереді?</span>
+            <span class="video-meta">Qazaqstan TV / Қазақстан Ұлттық Арнасы · 2023</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=ckfclNfhego" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/ckfclNfhego/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">«Ашық алаң» Ғылым мен бизнес біріксе</span>
+            <span class="video-meta">Qazaqstan TV / Қазақстан Ұлттық Арнасы · 2023</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=iQrw2Ogfytg" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/iQrw2Ogfytg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">САНА. Іргелі ғылым - технология көзі</span>
+            <span class="video-meta">Abai TV / Абай TV · 2022</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=qGOa7bMS0zA" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/qGOa7bMS0zA/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">САНА. Астрономия және астрология</span>
+            <span class="video-meta">Abai TV / Абай TV · 2022</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=hDrW3xf4vqQ" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/hDrW3xf4vqQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">Прямая трансляция пользователя YRA Science KZ</span>
+            <span class="video-meta">Gylymtanu · 2023</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=BtlX_pjre54" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/BtlX_pjre54/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">&quot;Дін мен ғылым&quot; Шүкірғалиев Бекдәулет Темірболатұлы, жаратылыстану ғылымдарының докторы</span>
+            <span class="video-meta">Имаммен имани сұхбат · 2020</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=DvP_BBT2hrI" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/DvP_BBT2hrI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">Выпуск новостей 09:00 от 18.07.2019</span>
+            <span class="video-meta">Khabar NEWS · 2019</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=7-nR6c09-JU" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/7-nR6c09-JU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">18 шілде 2019 жыл - 08:00 жаңалықтар топтамасы</span>
+            <span class="video-meta">Khabar NEWS · 2019</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=6cm-Mf5vLgA" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/6cm-Mf5vLgA/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">&quot;Эйнштейн ізімен&quot; - Астрономия (008)</span>
+            <span class="video-meta">Білім және Мәдениет арнасы · 2014</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=WrM1Ap1xVGo" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/WrM1Ap1xVGo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">Clip from Jonathan Newell&#x27;s Steppe Tales at the Tien Shan Observatory</span>
+            <span class="video-meta">SteppeTales · 2011</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=7MKuTlS-Lug" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/7MKuTlS-Lug/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">My first talk at ARI Colloquium (2016)</span>
+            <span class="video-meta">Bekdaulet Shukirgaliyev · 2024</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=LmBu3jaqOIg" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/LmBu3jaqOIg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">Journal Club talk at Heidelberg University during my PhD studies</span>
+            <span class="video-meta">Bekdaulet Shukirgaliyev · 2024</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=riRLUFRSqsE" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/riRLUFRSqsE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">سخنرانی دکتر بک‌دولت شوکورگالیف</span>
+            <span class="video-meta">IASBS Confs · 2023</span>
+          </a>
+          <a class="video more" hidden href="https://www.youtube.com/watch?v=YvacG300t5c" target="_blank" rel="noopener">
+            <span class="video-thumb"><img src="https://i.ytimg.com/vi/YvacG300t5c/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>
+            <span class="video-title">«Шетелдік жоғары оқу орындары филиалдарының ашылуы»</span>
+            <span class="video-meta">ОРТАЛЫҚ КОММУНИКАЦИЯЛАР ҚЫЗМЕТІ · 2024</span>
+          </a>
+        </div>
+        <p class="videos-toggle"><button type="button" id="videos-more" aria-expanded="false" aria-controls="videos" data-more="Show all 27 videos" data-less="Show fewer">Show all 27 videos</button></p>
+      </div>
     </div>
   </section>
 
   <section id="contact" class="section">
     <div class="container">
       <h2>Contact</h2>
-      <div class="two-col">
+      <div class="contact-info">
         <div>
           <p>
             <strong>Dr Bekdaulet Shukirgaliyev</strong><br>
@@ -451,6 +637,8 @@
             <li><a href="https://www.webofscience.com/wos/author/record/1194333">Web of Science</a></li>
             <li><a href="https://github.com/BS-astronomer">GitHub</a></li>
           </ul>
+        </div>
+        <div>
           <h3 class="sub">Social media</h3>
           <ul class="profile-list">
             <li><a href="https://www.linkedin.com/in/bekdaulet-shukirgaliyev/">LinkedIn</a> <span class="note">professional profile</span></li>
@@ -468,22 +656,10 @@
 <footer class="site-footer">
   <div class="container">
     <p>© <span id="year">2026</span> Bekdaulet Shukirgaliyev · <a href="assets/Shukirgaliyev_CV.pdf">CV (PDF)</a></p>
+    <a class="to-top" href="#top">Back to top ↑</a>
   </div>
 </footer>
 
-<script>
-document.getElementById('year').textContent = new Date().getFullYear();
-(function () {
-  var btn = document.getElementById('videos-more');
-  if (!btn) return;
-  var open = false;
-  btn.addEventListener('click', function () {
-    open = !open;
-    document.querySelectorAll('.video.more').forEach(function (el) { el.hidden = !open; });
-    btn.textContent = open ? btn.dataset.less : btn.dataset.more;
-    if (!open) document.getElementById('media').scrollIntoView({ behavior: 'smooth' });
-  });
-})();
-</script>
+<script src="site.js"></script>
 </body>
 </html>
