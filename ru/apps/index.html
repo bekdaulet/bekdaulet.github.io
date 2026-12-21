@@ -3,71 +3,119 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Приложения · Бекдаулет Шукиргалиев</title>
-  <meta name="description" content="Небольшие приложения Бекдаулета Шукиргалиева. Jungle Coder: игра для обучения детей программированию.">
-  <meta property="og:title" content="Jungle Coder · Приложения">
-  <meta property="og:description" content="Небольшие приложения Бекдаулета Шукиргалиева. Jungle Coder: игра для обучения детей программированию.">
-  <meta property="og:image" content="https://bekdaulet.github.io/apps/jungle-coder/screen.jpg">
+  <title>Приложения и игры · Bekdaulet Shukirgaliyev</title>
+  <meta name="description" content="Бесплатные приложения и игры для детей от Бекдаулета Шукиргалиева: авиасимулятор над Казахстаном, две игры по программированию и два помощника для Android.">
+  <meta property="og:title" content="Приложения и игры · Bekdaulet Shukirgaliyev">
+  <meta property="og:description" content="Бесплатные приложения и игры для детей от Бекдаулета Шукиргалиева: авиасимулятор над Казахстаном, две игры по программированию и два помощника для Android.">
+  <meta property="og:image" content="https://bekdaulet.github.io/apps/qyran/screen.jpg">
   <meta property="og:url" content="https://bekdaulet.github.io/ru/apps/">
   <link rel="canonical" href="https://bekdaulet.github.io/ru/apps/">
   <link rel="alternate" hreflang="en" href="https://bekdaulet.github.io/apps/">
   <link rel="alternate" hreflang="kk" href="https://bekdaulet.github.io/kk/apps/">
   <link rel="alternate" hreflang="ru" href="https://bekdaulet.github.io/ru/apps/">
   <link rel="alternate" hreflang="x-default" href="https://bekdaulet.github.io/apps/">
-  <link rel="icon" href="/apps/jungle-coder/icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="/assets/monogram.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <style>
-    .app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px; align-items: start; }
-    .app-head { display: flex; gap: 16px; align-items: center; margin-bottom: 12px; }
-    .app-head img { width: 72px; height: 72px; border-radius: 16px; }
-    .app-head h2 { margin: 0; }
-    .app-tag { color: var(--muted); margin: 4px 0 0; }
-    .app-shot { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,0.18); }
-    .app-dl { margin: 20px 0 6px; }
-    .app-small { color: var(--muted); font-size: 0.9rem; }
-    .app-sha { font-family: ui-monospace, monospace; font-size: 0.75rem; word-break: break-all; color: var(--muted); }
-    .app ol { padding-left: 1.3em; } .app ol li { margin: 4px 0; }
-    @media (max-width: 760px) { .app { grid-template-columns: 1fr; } }
+    .apps-intro { max-width: 42em; margin-top: 20px; color: var(--muted); font-size: 1.12rem; }
+    .apps-toc { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 28px 0 0; padding: 0; list-style: none; }
+    .app-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: start;
+                border-top: 1px solid var(--line); padding: 44px 0; }
+    .app-head { display: flex; gap: 16px; align-items: center; margin-bottom: 18px; }
+    .app-head img, .app-emoji { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; flex: none; }
+    .app-emoji { display: grid; place-items: center; font-size: 2.2rem; background: var(--ink); }
+    .app-head h2 { font-size: 2.25rem; }
+    .app-tag { color: var(--muted); margin-top: 6px !important; font-size: .95rem; }
+    .app-card p { margin: 1rem 0; }
+    .app-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 8px; }
+    .app-small { color: var(--muted); font-size: .88rem; margin: 4px 0 !important; }
+    .app-sha { font-family: var(--mono); font-size: .72rem; word-break: break-all; color: var(--muted); margin: 4px 0 !important; }
+    .app-shot { width: 100%; height: auto; border: 1px solid var(--line); }
+    .howto { border-top: 1px solid var(--text); padding: 40px 0 64px; }
+    .howto ol { padding-left: 1.3em; max-width: 40em; } .howto li { margin: 6px 0; }
+    .page-head { padding: 56px 0 36px; }
+    @media (max-width: 760px) { .app-card { grid-template-columns: 1fr; gap: 20px; } .app-head h2 { font-size: 1.9rem; } }
   </style>
 </head>
 <body>
 <header class="site-header">
   <nav class="nav container">
-    <a class="brand" href="/ru/">Б. Шукиргалиев</a>
+    <a class="brand" href="/ru/" aria-label="B. Shukirgaliyev"><span aria-hidden="true">BS</span></a>
     <ul class="nav-links"><li><a href="/ru/">← Главная</a></li></ul>
-    <ul class="lang-switch" aria-label="Language"><li><a href="/apps/" lang="en" hreflang="en">EN</a></li><li><a href="/kk/apps/" lang="kk" hreflang="kk">ҚАЗ</a></li><li><span class="current" lang="ru">РУС</span></li></ul>
+    <ul class="lang-switch" aria-label="Language"><li><a href="/apps/" lang="en" hreflang="en">EN</a></li><li><a href="/kk/apps/" lang="kk" hreflang="kk">ҚАЗ</a></li><li><span class="current" aria-current="page" lang="ru">РУС</span></li></ul>
   </nav>
 </header>
 <main id="top">
   <section class="section">
     <div class="container">
-      <h1>Приложения</h1>
-      <p class="section-intro">Небольшие приложения, которые я делаю, в основном для обучения.</p>
-      <article class="card app" id="jungle-coder">
+      <div class="page-head">
+        <h1>Приложения и игры</h1>
+        <p class="apps-intro">Небольшие приложения и игры, которые я делаю для детей, в основном чтобы чему-то научить. Все бесплатные, без рекламы и не собирают никаких данных.</p>
+        <ul class="apps-toc"><li><a href="#qyran">Qyran</a></li><li><a href="#jungle-coder">Jungle Coder</a></li><li><a href="#code-caravan">Code Caravan</a></li><li><a href="#tooth-bravery">Tooth Bravery</a></li><li><a href="#pooply">Pooply</a></li></ul>
+      </div>
+      <article class="app-card" id="qyran">
         <div>
-          <div class="app-head">
-            <img src="/apps/jungle-coder/icon.png" alt="" width="72" height="72">
-            <div><h2>Jungle Coder</h2><p class="app-tag">Игра-программирование для детей 8–12 лет · Android</p></div>
-          </div>
-          <p>Обезьянка собирает бананы и идёт к двери выхода, а ведёт её программа, которую пишет ребёнок: шаги, повороты, циклы, if / else, while и свои команды через def.</p>
-          <p>100 уровней на казахском, русском и английском. Работает без интернета. Без рекламы, никакие данные не собираются.</p>
-          <p><strong>В бесплатной демо-версии первые 20 уровней. Полная версия скоро появится в Google Play.</strong></p>
-          <p class="app-dl"><a class="btn btn-primary" href="/apps/jungle-coder/JungleCoder-Demo.apk" download>⬇ Скачать демо (APK, 60 КБ)</a></p>
-          <p class="app-small">Android 7.0 или новее.</p>
-          <h3>Как установить</h3>
-          <ol><li>Скачайте файл на телефон или планшет.</li><li>Откройте его. Если Android спросит, разрешите установку приложений из этого источника.</li><li>Нажмите <b>Установить</b>. Если Play Protect предупредит о неизвестном приложении, нажмите <b>Подробнее</b> → <b>Всё равно установить</b>.</li></ol>
-          <p class="app-sha">SHA-256: a519c5cf29827d1a1a19947c23f4d86fe5172110162378f2a7a96b664d14ad80</p>
+          <div class="app-head"><span class="app-emoji" aria-hidden="true">✈️</span><div><h2>Qyran</h2><p class="app-tag">Авиасимулятор · в браузере · казахский и английский</p></div></div>
+          <p>Авиасимулятор над Казахстаном в масштабе 1:10: настоящие аэропорты, горы, озёра и погода. Начинаете на двухместном учебном самолёте и постепенно доходите до лайнеров вроде Boeing 787.</p>
+          <p>Модель полёта настроена по Cessna 172, автоматических помощников нет: на полосе самолёт держите рулём сами. Лётная школа учит взлёту, полёту по кругу и посадке. Работает в браузере на компьютере, с клавиатурой или сенсором.</p>
+          <div class="app-actions"><a class="btn" href="https://claude.ai/artifact/GVBcKt46kt7LwfP2WC3BnC" target="_blank" rel="noopener">▶ Играть в браузере</a></div>
+          
         </div>
-        <div><img class="app-shot" src="/apps/jungle-coder/screen.jpg" alt="Скриншот Jungle Coder: обезьянка на поле джунглей и программа с циклами" width="1280" height="720" loading="lazy"></div>
+        <div><img class="app-shot" src="/apps/qyran/screen.jpg" alt="Скриншот Qyran: меню выбора самолёта над степью" width="1280" height="720" loading="lazy"></div>
       </article>
+      <article class="app-card" id="jungle-coder">
+        <div>
+          <div class="app-head"><img src="/apps/jungle-coder/icon.png" alt="" width="64" height="64"><div><h2>Jungle Coder</h2><p class="app-tag">Игра по программированию для детей 8–12 лет · Android и браузер · казахский, русский, английский</p></div></div>
+          <p>Обезьянка собирает бананы и идёт к двери, а ребёнок пишет программу, которая её ведёт: шаги, повороты, циклы, if / else, while и свои команды через def.</p>
+          <p>100 уровней в 10 мирах, все бесплатные. Три звезды даются, только если решение использует идею мира, а дверь каждый раз появляется в новом месте, так что ответы не заучить. Работает без интернета.</p>
+          <div class="app-actions"><a class="btn" href="/apps/jungle-coder/JungleCoder.apk" download>⬇ Скачать APK (61 KB)</a><a class="btn" href="/apps/jungle-coder/play/">▶ Играть в браузере</a><a class="btn" href="https://github.com/bekdaulet/jungle-coder" target="_blank" rel="noopener">Исходный код ↗</a></div>
+          <p class="app-small">Android 7.0 или новее</p><p class="app-sha">SHA-256: f122e54edd116c721c2218fbc6fe57e3090004d6e80dd7c2b45b8b28aeeb2b0a</p>
+        </div>
+        <div><img class="app-shot" src="/apps/jungle-coder/screen.jpg" alt="Скриншот Jungle Coder: обезьянка в джунглях и программа с циклами" width="1280" height="720" loading="lazy"></div>
+      </article>
+      <article class="app-card" id="code-caravan">
+        <div>
+          <div class="app-head"><img src="/apps/code-caravan/icon.png" alt="" width="64" height="64"><div><h2>Code Caravan</h2><p class="app-tag">Python для детей от 6 лет · Android и браузер · казахский, русский, английский</p></div></div>
+          <p>Ребёнок ведёт караван по Великому шёлковому пути из Отрара в Тараз и Сайрам и по дороге учит настоящий Python: print, переменные и цикл for. Код собирается нажатием кнопок, печатать почти не нужно.</p>
+          <p>Каждый уровень проверяется на нескольких скрытых случаях, поэтому ответ, вписанный в код напрямую, не проходит. <strong>Ранняя версия 0.1:</strong> пока 3 города и 45 уровней.</p>
+          <div class="app-actions"><a class="btn" href="/apps/code-caravan/CodeCaravan.apk" download>⬇ Скачать APK (65 KB)</a><a class="btn" href="/apps/code-caravan/play/">▶ Играть в браузере</a></div>
+          <p class="app-small">Android 7.0 или новее</p><p class="app-sha">SHA-256: 95ee6ef28d4ff0729879d65721ed429e6acef51d3a6ba49d4de37fde6b120840</p>
+        </div>
+        <div><img class="app-shot" src="/apps/code-caravan/screen.jpg" alt="Скриншот Code Caravan: карта Шёлкового пути с Отраром, Таразом и Сайрамом" width="1280" height="800" loading="lazy"></div>
+      </article>
+      <article class="app-card" id="tooth-bravery">
+        <div>
+          <div class="app-head"><img src="/apps/tooth-bravery/icon.png" alt="" width="64" height="64"><div><h2>Tooth Bravery</h2><p class="app-tag">Для детей, которые боятся шатающихся зубов · Android · на английском</p></div></div>
+          <p>Добрая зубная фея Twinkle помогает ребёнку пережить шатающиеся и выпавшие молочные зубы: фотодневник улыбки, девять коротких озвученных уроков с тестом, дыхательное упражнение и подушка, под которой она оставляет монетку.</p>
+          <p>Идея пришла от 7-летнего мальчика, который боялся своих шатающихся зубов. Приложение никогда не говорит ребёнку вырывать зуб. Полностью офлайн, фото остаются на устройстве. Это не медицинский совет.</p>
+          <div class="app-actions"><a class="btn" href="/apps/tooth-bravery/ToothBravery.apk" download>⬇ Скачать APK (1.9 MB)</a><a class="btn" href="https://github.com/bekdaulet/tooth-bravery" target="_blank" rel="noopener">Исходный код ↗</a></div>
+          <p class="app-small">Android 8.0 или новее</p><p class="app-sha">SHA-256: 7ca43662a6696471beee5bc15f729e2f1c8e695a0d7d770d7f71eb5caf63644b</p>
+        </div>
+        <div><img class="app-shot" src="/apps/tooth-bravery/screen.jpg" alt="Скриншот Tooth Bravery: зубная фея Twinkle здоровается с ребёнком" width="1280" height="800" loading="lazy"></div>
+      </article>
+      <article class="app-card" id="pooply">
+        <div>
+          <div class="app-head"><img src="/apps/pooply/icon.png" alt="" width="64" height="64"><div><h2>Pooply</h2><p class="app-tag">Дневник горшка для детей · Android · на английском</p></div></div>
+          <p>Превращает поход на горшок в игру: говорящий робот-таймер, звёзды, 21 наклейка, календарь и простая статистика здоровья, чтобы ребёнок и родители видели, что в норме.</p>
+          <p>Красный, чёрный или очень светлый цвет, а также боль в животе вызывают подсказку «Покажи взрослому». Без интернета и аккаунтов, все данные остаются на устройстве.</p>
+          <div class="app-actions"><a class="btn" href="/apps/pooply/Pooply.apk" download>⬇ Скачать APK (33 KB)</a><a class="btn" href="https://github.com/bekdaulet/pooply" target="_blank" rel="noopener">Исходный код ↗</a></div>
+          <p class="app-small">Android 8.0 или новее</p><p class="app-sha">SHA-256: 4ec3529abca1db7f0a8ab5ec0e0cc172cb09692046d86d9831658fea56b47a6a</p>
+        </div>
+        <div><img class="app-shot" src="/apps/pooply/screen.jpg" alt="Скриншот Pooply: улыбающийся Pooply спрашивает имя ребёнка" width="1280" height="800" loading="lazy"></div>
+      </article>
+      <div class="howto" id="install">
+        <h3>Как установить APK</h3>
+        <ol><li>Скачайте файл на телефон или планшет.</li><li>Откройте его. Если Android спросит, разрешите установку приложений из этого источника.</li><li>Нажмите <b>Установить</b>. Если Play Protect предупредит о неизвестном приложении, нажмите <b>Подробнее</b> → <b>Всё равно установить</b>.</li></ol>
+        <p class="app-small">Контрольная сумма SHA-256 каждого файла указана под его кнопкой.</p>
+      </div>
     </div>
   </section>
 </main>
 <footer class="site-footer">
-  <div class="container"><p>© 2026 Б. Шукиргалиев · <a href="/ru/">Главная</a></p></div>
+  <div class="container">
+    <p>© 2026 Bekdaulet Shukirgaliyev · <a href="/ru/">Главная</a></p>
+    <a class="to-top" href="#top">↑</a>
+  </div>
 </footer>
 </body>
 </html>

@@ -1,0 +1,3661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#c95d36" />
+  <title>Code Caravan — Silk Road Python</title>
+  <style>
+    /* =========================================================================
+       1. WARM SILK ROAD DESIGN TOKENS & BASE RESET (ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================= */
+    :root {
+      --sand-bg: #f6e7c8;
+      --sand-card: #fff9ed;
+      --sand-border: #e5c68f;
+      --terracotta: #c95d36;
+      --terracotta-dark: #9e3f1f;
+      --saffron: #f2a922;
+      --saffron-soft: #fde7b0;
+      --turquoise: #14919b;
+      --turquoise-dark: #0e6b73;
+      --espresso: #3e2518;
+      --espresso-muted: #7a5640;
+
+      /* High-contrast Dark Slate Code Editor Palette */
+      --editor-bg: #0f172a;
+      --editor-gutter: #1e293b;
+      --editor-border: #334155;
+      --syn-kw: #fbbf24;     /* keywords: for, in, if, else */
+      --syn-fn: #38bdf8;     /* builtins: print, range */
+      --syn-str: #4ade80;    /* strings: "Salam" */
+      --syn-num: #fb7185;    /* numbers: 0-9 */
+      --syn-op: #22d3ee;     /* operators: =, +, -, *, :, (, ) */
+      --syn-var: #f8fafc;    /* variables */
+      --syn-com: #64748b;    /* comments */
+
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --shadow-card: 0 8px 22px rgba(62, 37, 24, 0.14);
+      --font-ui: 'Trebuchet MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-code: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: var(--font-ui);
+      background: linear-gradient(160deg, #f9edd3 0%, #f1d7a4 55%, #e8c383 100%);
+      color: var(--espresso);
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, filter 0.12s ease, box-shadow 0.12s ease;
+    }
+    button:active:not(:disabled) {
+      transform: translateY(2px) scale(0.97);
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* =========================================================================
+       2. APP SHELL & TOP NAVIGATION BAR
+       ========================================================================= */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      background: linear-gradient(90deg, #5b2e19 0%, #7d3e21 50%, #5b2e19 100%);
+      color: #fff9ed;
+      border-bottom: 3px solid var(--saffron);
+      box-shadow: 0 4px 12px rgba(62, 37, 24, 0.25);
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #fde7b0;
+      white-space: nowrap;
+    }
+
+    .nav-btn {
+      background: rgba(255, 249, 237, 0.16);
+      color: #fff9ed;
+      border: 2px solid rgba(253, 231, 176, 0.45);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+    }
+    .nav-btn:hover {
+      background: rgba(255, 249, 237, 0.26);
+    }
+
+    .level-header-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff9ed;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .pill-stat {
+      background: rgba(15, 23, 42, 0.35);
+      border: 2px solid rgba(242, 169, 34, 0.65);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fde7b0;
+      white-space: nowrap;
+    }
+    .pill-stat.warn {
+      background: #c95d36;
+      border-color: #fde7b0;
+      color: #ffffff;
+      animation: gentlePulse 1.1s infinite alternate;
+    }
+
+    @keyframes gentlePulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.05); }
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.4);
+      border: 2px solid rgba(253, 231, 176, 0.45);
+      border-radius: 12px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      background: transparent;
+      color: #fde7b0;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 6px 10px;
+      border-radius: 9px;
+      min-width: 44px;
+    }
+    .lang-btn.active {
+      background: var(--saffron);
+      color: var(--espresso);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    /* =========================================================================
+       3. SCREEN 1: SILK ROAD CITY MAP
+       ========================================================================= */
+    .screen {
+      flex: 1;
+      min-height: 0;
+      display: none;
+      overflow: hidden;
+    }
+    .screen.active {
+      display: flex;
+    }
+
+    #mapScreen {
+      flex-direction: column;
+      padding: 14px 18px 18px;
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 86% 14%, rgba(255, 224, 130, 0.65) 0%, rgba(255, 224, 130, 0) 24%),
+        linear-gradient(180deg, #8fd3dc 0%, #f6dfad 42%, #e9be78 100%);
+      position: relative;
+    }
+
+    .map-hero {
+      text-align: center;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 2;
+    }
+    .map-hero h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      color: var(--espresso);
+      text-shadow: 0 2px 0 rgba(255, 249, 237, 0.7);
+    }
+    .map-hero p {
+      margin: 4px 0 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #6b3e23;
+    }
+
+    .silk-road-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 10px 0;
+    }
+
+    /* Winding dotted caravan path behind the 3 city cards */
+    .road-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cities-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+      align-items: stretch;
+    }
+
+    .city-card {
+      background: var(--sand-card);
+      border: 3px solid var(--sand-border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+    .city-card:nth-child(2) {
+      transform: translateY(-10px);
+      border-color: #14919b;
+    }
+    .city-card:nth-child(3) {
+      border-color: #c95d36;
+    }
+
+    .city-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .city-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .city-icon {
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+    .city-name {
+      font-size: 1.28rem;
+      font-weight: 900;
+      color: var(--espresso);
+      margin: 0;
+    }
+    .city-concept {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--turquoise-dark);
+      margin: 2px 0 0;
+    }
+    .city-stars {
+      background: var(--saffron-soft);
+      border: 2px solid var(--saffron);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--espresso);
+      white-space: nowrap;
+    }
+
+    .city-levels {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .lvl-node {
+      aspect-ratio: 1 / 1.12;
+      border-radius: 16px;
+      background: #f5e6c8;
+      border: 3px solid #d6b278;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px;
+      color: var(--espresso);
+      position: relative;
+    }
+    .lvl-node:hover {
+      background: #fdecc8;
+      border-color: var(--terracotta);
+    }
+    .lvl-node.locked {
+      opacity: 0.45;
+      cursor: not-allowed;
+      animation: none;
+    }
+    .lvl-node.locked:hover {
+      background: #f5e6c8;
+      border-color: #d6b278;
+    }
+    .lvl-node.done {
+      background: #e2f6f0;
+      border-color: var(--turquoise);
+    }
+    .lvl-node.next-up {
+      background: #fff3c4;
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 4px rgba(201, 93, 54, 0.25);
+      animation: nextBounce 1.8s ease-in-out infinite;
+    }
+    @keyframes nextBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .lvl-num {
+      font-size: 1.15rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .lvl-stars-mini {
+      font-size: 0.7rem;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+
+    .map-footer-note {
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #6b3e23;
+      margin-top: 6px;
+    }
+
+    /* =========================================================================
+       4. SCREEN 2: LEVEL WORKSPACE (LANDSCAPE 2-COLUMN SPLIT)
+       ========================================================================= */
+    #levelScreen {
+      display: none;
+      grid-template-columns: 1.02fr 1fr;
+      gap: 12px;
+      padding: 10px 12px;
+      width: 100%;
+      height: 100%;
+    }
+    #levelScreen.active {
+      display: grid;
+    }
+
+    .left-col, .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Task & Story Card */
+    .task-card {
+      background: var(--sand-card);
+      border: 2.5px solid var(--sand-border);
+      border-radius: var(--radius-lg);
+      padding: 10px 12px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .task-text-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+    .story-line {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--espresso-muted);
+      margin: 0 0 3px;
+    }
+    .task-line {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--espresso);
+      margin: 0;
+      line-height: 1.25;
+    }
+    .speak-btn {
+      background: linear-gradient(180deg, #1aa3ae 0%, #14919b 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 10px 14px;
+      min-width: 54px;
+      min-height: 50px;
+      font-size: 1.35rem;
+      box-shadow: 0 4px 0 var(--turquoise-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .speak-btn.speaking {
+      background: var(--saffron);
+      color: var(--espresso);
+      box-shadow: 0 4px 0 #b87a0f;
+      animation: gentlePulse 0.6s infinite alternate;
+    }
+
+    /* Animated Silk Road Desert Stage */
+    .stage-box {
+      position: relative;
+      flex: 1;
+      min-height: 175px;
+      border-radius: var(--radius-lg);
+      border: 3px solid #d7a866;
+      overflow: hidden;
+      background: linear-gradient(180deg, #6dc4cf 0%, #c6e6dc 38%, #f8dca0 66%, #e8b668 100%);
+      box-shadow: inset 0 -10px 24px rgba(158, 63, 31, 0.18), var(--shadow-card);
+    }
+
+    /* Sun & Clouds */
+    .desert-sun {
+      position: absolute;
+      top: 10px;
+      right: 16px;
+      font-size: 2.3rem;
+      filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.85));
+      animation: sunGlow 4s ease-in-out infinite;
+    }
+    @keyframes sunGlow {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.08) rotate(8deg); }
+    }
+
+    .cloud {
+      position: absolute;
+      top: 16px;
+      width: 56px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 999px;
+      animation: cloudDrift 22s linear infinite;
+    }
+    .cloud::before {
+      content: '';
+      position: absolute;
+      width: 26px;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 50%;
+      top: -9px;
+      left: 12px;
+    }
+    .cloud.c2 {
+      top: 32px;
+      left: 35%;
+      transform: scale(0.75);
+      animation-duration: 30s;
+    }
+    @keyframes cloudDrift {
+      0% { left: -70px; }
+      100% { left: 108%; }
+    }
+
+    /* Layered Sand Dunes */
+    .dune-back {
+      position: absolute;
+      bottom: 28%;
+      left: -12%;
+      width: 72%;
+      height: 56%;
+      background: linear-gradient(180deg, #ecc277 0%, #dfab5c 100%);
+      border-radius: 50% 55% 0 0;
+    }
+    .dune-back-2 {
+      position: absolute;
+      bottom: 26%;
+      right: -14%;
+      width: 70%;
+      height: 52%;
+      background: linear-gradient(180deg, #e5b365 0%, #d49a4c 100%);
+      border-radius: 55% 50% 0 0;
+    }
+    .desert-road {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 38%;
+      background: linear-gradient(180deg, #dfab5d 0%, #c88d42 100%);
+      border-top: 3px dashed rgba(255, 249, 237, 0.45);
+    }
+
+    /* Landmarks: Palms & City Gate */
+    .palm-left {
+      position: absolute;
+      bottom: 34%;
+      left: 8px;
+      font-size: 2rem;
+      z-index: 2;
+    }
+    .city-gate {
+      position: absolute;
+      bottom: 31%;
+      right: 14px;
+      font-size: 2.7rem;
+      z-index: 2;
+      filter: drop-shadow(0 4px 4px rgba(62, 37, 24, 0.3));
+    }
+
+    /* Caravan Leader & Speech Bubble */
+    .leader-group {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      z-index: 5;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      max-width: 58%;
+    }
+    .leader-avatar {
+      font-size: 2.5rem;
+      line-height: 1;
+      filter: drop-shadow(0 3px 3px rgba(62, 37, 24, 0.3));
+      flex-shrink: 0;
+    }
+    .speech-bubble {
+      background: #fffdf8;
+      border: 2.5px solid var(--espresso);
+      border-radius: 16px;
+      padding: 6px 11px;
+      min-width: 78px;
+      max-width: 190px;
+      max-height: 86px;
+      overflow-y: auto;
+      box-shadow: 0 5px 12px rgba(62, 37, 24, 0.2);
+      position: relative;
+      display: none;
+    }
+    .speech-bubble.visible {
+      display: block;
+      animation: bubblePop 0.22s ease-out;
+    }
+    @keyframes bubblePop {
+      from { transform: scale(0.75); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .bubble-line {
+      font-family: var(--font-code);
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--espresso);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    /* Animated Caravan Camels */
+    .caravan-track {
+      position: absolute;
+      bottom: 14px;
+      left: 36%;
+      z-index: 4;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      transition: left 0.55s cubic-bezier(0.34, 1.2, 0.64, 1);
+    }
+    .camel-unit {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: camelIdle 2.4s ease-in-out infinite;
+    }
+    .camel-unit.walking {
+      animation: camelWalk 0.38s ease-in-out infinite;
+    }
+    .camel-unit.shaking {
+      animation: camelShake 0.45s ease-in-out 2;
+    }
+    @keyframes camelIdle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+    @keyframes camelWalk {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(-4deg); }
+    }
+    @keyframes camelShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-6px) rotate(-7deg); }
+      75% { transform: translateX(6px) rotate(7deg); }
+    }
+    .camel-cargo {
+      font-size: 1.05rem;
+      min-height: 1.15rem;
+      margin-bottom: -8px;
+      z-index: 2;
+      transition: transform 0.2s ease;
+    }
+    .camel-emoji {
+      font-size: 2.55rem;
+      line-height: 1;
+      transform: scaleX(-1); /* Face right toward city gate */
+      filter: drop-shadow(0 3px 3px rgba(62, 37, 24, 0.32));
+    }
+
+    /* Floating FX (Coins, Sparkles, Thinking) */
+    .fx-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 8;
+    }
+    .fx-pop {
+      position: absolute;
+      font-size: 1.45rem;
+      animation: fxFloat 0.9s ease-out forwards;
+    }
+    @keyframes fxFloat {
+      0% { transform: translateY(0) scale(0.5); opacity: 1; }
+      60% { transform: translateY(-34px) scale(1.2); opacity: 1; }
+      100% { transform: translateY(-56px) scale(0.95); opacity: 0; }
+    }
+
+    /* Cargo (Preset Variables) & Test Case Gems Strip */
+    .info-strip {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+      background: var(--sand-card);
+      border: 2px solid var(--sand-border);
+      border-radius: var(--radius-md);
+      padding: 7px 11px;
+      flex-shrink: 0;
+    }
+    .cargo-vars {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .cargo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fdf0d5;
+      border: 2px solid #e4ba70;
+      border-radius: 10px;
+      padding: 4px 9px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--espresso);
+    }
+    .cargo-pill code {
+      font-family: var(--font-code);
+      color: #9e3f1f;
+      font-size: 0.9rem;
+    }
+    .cargo-icons {
+      font-size: 0.82rem;
+      letter-spacing: -2px;
+      max-width: 115px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .test-gems {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .gem {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: #efe0c1;
+      border: 2px solid #d1b484;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .gem.pass {
+      background: #dcfce7;
+      border-color: #16a34a;
+      transform: scale(1.1);
+    }
+    .gem.fail {
+      background: #ffedd5;
+      border-color: #ea580c;
+    }
+
+    /* Friendly Feedback & 3-Step Hint Bar */
+    .feedback-hint-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .feedback-box {
+      flex: 1;
+      background: var(--sand-card);
+      border: 2px solid var(--sand-border);
+      border-radius: var(--radius-md);
+      padding: 8px 11px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--espresso);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+    }
+    .feedback-box.friendly-warn {
+      background: #fff4e5;
+      border-color: #e68a2e;
+      color: #7c3513;
+    }
+    .feedback-box.friendly-ok {
+      background: #e6f9f0;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .hint-btn {
+      background: linear-gradient(180deg, #f7be42 0%, #e59a16 100%);
+      color: var(--espresso);
+      border-radius: var(--radius-md);
+      padding: 8px 13px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      box-shadow: 0 3px 0 #ab6d08;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .hint-drawer {
+      display: none;
+      background: #fffbeb;
+      border: 2px solid #f2a922;
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--espresso);
+      flex-shrink: 0;
+    }
+    .hint-drawer.open {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .hint-code-snip {
+      display: inline-block;
+      margin-top: 4px;
+      background: #1e293b;
+      color: #4ade80;
+      font-family: var(--font-code);
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 0.84rem;
+      white-space: pre;
+    }
+
+    /* =========================================================================
+       5. RIGHT COLUMN: NO-KEYBOARD PYTHON EDITOR & TAP-TO-BUILD CHIPS
+       ========================================================================= */
+    .editor-panel {
+      background: var(--editor-bg);
+      border: 3px solid #334155;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 120px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .editor-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      background: var(--editor-gutter);
+      border-bottom: 1px solid var(--editor-border);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #94a3b8;
+    }
+    .editor-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .cursor-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .mini-move-btn {
+      background: #334155;
+      color: #f8fafc;
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    /* Non-editable interactive code viewer (never opens Android soft keyboard) */
+    .code-viewer {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: auto;
+      padding: 8px 0;
+      font-family: var(--font-code);
+      font-size: 1.08rem;
+      line-height: 1.72;
+      cursor: text;
+    }
+
+    .code-line {
+      display: flex;
+      align-items: stretch;
+      padding: 0 12px 0 0;
+      min-height: 1.85rem;
+      transition: background 0.14s ease;
+    }
+    .code-line.active-exec {
+      background: rgba(250, 204, 21, 0.24);
+      box-shadow: inset 4px 0 0 #facc15;
+    }
+    .line-num {
+      width: 36px;
+      text-align: right;
+      padding-right: 10px;
+      color: #64748b;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      border-right: 1px solid #1e293b;
+      margin-right: 10px;
+    }
+    .code-line.active-exec .line-num {
+      color: #facc15;
+      font-weight: 900;
+    }
+    .line-content {
+      flex: 1;
+      white-space: pre;
+      color: var(--syn-var);
+    }
+
+    .tok-kw { color: var(--syn-kw); font-weight: 700; }
+    .tok-fn { color: var(--syn-fn); font-weight: 700; }
+    .tok-str { color: var(--syn-str); }
+    .tok-num { color: var(--syn-num); font-weight: 700; }
+    .tok-op { color: var(--syn-op); font-weight: 700; }
+    .tok-var { color: var(--syn-var); }
+    .tok-com { color: var(--syn-com); font-style: italic; }
+
+    .char-slot {
+      display: inline;
+      padding: 1px 0;
+    }
+    .caret {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.2em;
+      background: #facc15;
+      vertical-align: -0.18em;
+      margin: 0 -1px;
+      animation: caretBlink 0.9s steps(1) infinite;
+    }
+    @keyframes caretBlink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* Action Buttons Row (Run / Stop / Reset) */
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-run {
+      flex: 1.4;
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      box-shadow: 0 4px 0 #15803d;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 46px;
+    }
+    .btn-stop {
+      flex: 0.9;
+      background: linear-gradient(180deg, #f97316 0%, #d95d1e 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      box-shadow: 0 4px 0 #9a3412;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+    }
+    .btn-reset {
+      flex: 0.9;
+      background: linear-gradient(180deg, #64748b 0%, #475569 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      box-shadow: 0 4px 0 #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+    }
+
+    /* Tap-to-Build Chip Deck (3 Colour-Coded Rows) */
+    .chip-deck {
+      background: var(--sand-card);
+      border: 2.5px solid var(--sand-border);
+      border-radius: var(--radius-lg);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-card);
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .chip {
+      font-family: var(--font-code);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 8px 10px;
+      min-height: 40px;
+      min-width: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+    }
+    .chip.fn {
+      background: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #075985;
+    }
+    .chip.kw {
+      background: #d97706;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #92400e;
+    }
+    .chip.str {
+      background: #15803d;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #14532d;
+    }
+    .chip.var {
+      background: #7c3aed;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #5b21b6;
+    }
+    .chip.op {
+      background: #0f766e;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #115e59;
+    }
+    .chip.num {
+      background: #be123c;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #881337;
+      min-width: 36px;
+      padding: 8px 8px;
+    }
+    .chip.edit {
+      background: #334155;
+      color: #f8fafc;
+      box-shadow: 0 3px 0 #0f172a;
+      font-family: var(--font-ui);
+    }
+
+    /* =========================================================================
+       6. VICTORY CELEBRATION MODAL
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 19, 11, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      background: var(--sand-card);
+      border: 4px solid var(--saffron);
+      border-radius: 26px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+      animation: bubblePop 0.28s ease-out;
+    }
+    .modal-title {
+      margin: 4px 0 6px;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--terracotta-dark);
+    }
+    .modal-stars {
+      font-size: 3rem;
+      letter-spacing: 6px;
+      margin: 8px 0;
+    }
+    .modal-reason {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--espresso);
+      margin: 6px 0 18px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================================
+       7. RESPONSIVE ADJUSTMENTS (PORTRAIT / COMPACT TABLETS)
+       ========================================================================= */
+    @media (max-width: 900px) {
+      .cities-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .city-card:nth-child(2) {
+        transform: none;
+      }
+      .road-svg {
+        display: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      html, body {
+        overflow: auto;
+      }
+      .app-shell {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+      }
+      #levelScreen.active {
+        grid-template-columns: 1fr;
+        overflow: visible;
+      }
+      .left-col, .right-col {
+        overflow: visible;
+      }
+      .stage-box {
+        min-height: 210px;
+      }
+      .editor-panel {
+        min-height: 155px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ================= TOP BAR ================= -->
+    <header class="top-bar">
+      <div class="top-left">
+        <button id="backMapBtn" class="nav-btn" style="display:none;" aria-label="City Map">
+          🗺️ <span id="backMapLabel">Map</span>
+        </button>
+        <div id="brandTitle" class="brand-title">🐪 Code Caravan</div>
+        <div id="levelHeaderTitle" class="level-header-title" style="display:none;"></div>
+      </div>
+
+      <div class="top-right">
+        <div id="totalStarsPill" class="pill-stat">⭐ 0 / 45</div>
+        <div id="lineLimitPill" class="pill-stat" style="display:none;">0 / 2</div>
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn" data-lang="kk">ҚАЗ</button>
+          <button type="button" class="lang-btn" data-lang="ru">РУС</button>
+          <button type="button" class="lang-btn" data-lang="en">ENG</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= SCREEN 1: SILK ROAD CITY MAP ================= -->
+    <section id="mapScreen" class="screen active" aria-label="Silk Road City Map">
+      <div class="map-hero">
+        <h1 id="mapHeading">🐪 Silk Road Python Adventure</h1>
+        <p id="mapSubtitle">Pick a city and lead your caravan!</p>
+      </div>
+
+      <div class="silk-road-wrap">
+        <!-- Winding dotted caravan path linking Otrar -> Taraz -> Sayram -->
+        <svg class="road-svg" viewBox="0 0 1000 320" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 120 185 Q 340 40, 500 140 T 880 175"
+                fill="none" stroke="#8a4b24" stroke-width="10" stroke-linecap="round"
+                stroke-dasharray="16 16" opacity="0.55" />
+        </svg>
+        <div id="citiesRow" class="cities-row"></div>
+      </div>
+
+      <div id="mapFooterNote" class="map-footer-note">✨ Tap any level circle to start!</div>
+    </section>
+
+    <!-- ================= SCREEN 2: LEVEL PLAYGROUND ================= -->
+    <section id="levelScreen" class="screen" aria-label="Level Screen">
+      <!-- LEFT COLUMN: Story, Task, Desert Scene, Cargo, Gems, Hints -->
+      <div class="left-col">
+        <div class="task-card">
+          <div class="task-text-wrap">
+            <p id="storyText" class="story-line"></p>
+            <p id="taskText" class="task-line"></p>
+          </div>
+          <button id="speakBtn" type="button" class="speak-btn" title="Speak task" aria-label="Read aloud">🔊</button>
+        </div>
+
+        <!-- Animated Silk Road Stage -->
+        <div class="stage-box" id="stageBox">
+          <div class="desert-sun">☀️</div>
+          <div class="cloud"></div>
+          <div class="cloud c2"></div>
+          <div class="dune-back"></div>
+          <div class="dune-back-2"></div>
+          <div class="palm-left">🌴</div>
+          <div id="cityGateEmoji" class="city-gate">🏛️</div>
+          <div class="desert-road"></div>
+
+          <!-- Caravan Leader & Output Speech Bubble -->
+          <div class="leader-group">
+            <div class="leader-avatar" id="leaderAvatar">🧕</div>
+            <div class="speech-bubble" id="speechBubble" aria-live="polite"></div>
+          </div>
+
+          <!-- Caravan Camels -->
+          <div class="caravan-track" id="caravanTrack">
+            <div class="camel-unit" id="camel1">
+              <div class="camel-cargo" id="cargo1"></div>
+              <div class="camel-emoji">🐪</div>
+            </div>
+            <div class="camel-unit" id="camel2">
+              <div class="camel-cargo" id="cargo2"></div>
+              <div class="camel-emoji">🐪</div>
+            </div>
+          </div>
+
+          <div class="fx-layer" id="fxLayer"></div>
+        </div>
+
+        <!-- Preset Random Variables & Test Case Gems -->
+        <div class="info-strip">
+          <div class="cargo-vars" id="cargoVars"></div>
+          <div class="test-gems" id="testGems" title="Hidden Test Cases"></div>
+        </div>
+
+        <!-- Friendly Status Feedback + 3-Step Hint Button -->
+        <div class="feedback-hint-row">
+          <div id="feedbackBox" class="feedback-box">
+            <span id="feedbackIcon">🐪</span>
+            <span id="feedbackText"></span>
+          </div>
+          <button id="hintBtn" type="button" class="hint-btn">💡 <span id="hintBtnLabel">Hint</span></button>
+        </div>
+
+        <!-- 3-Step Hint Drawer -->
+        <div id="hintDrawer" class="hint-drawer">
+          <div>
+            <div id="hintStepLabel" style="font-size:0.78rem; color:#9e3f1f; text-transform:uppercase;"></div>
+            <div id="hintContent"></div>
+          </div>
+          <button id="closeHintBtn" type="button" class="mini-move-btn" style="background:#d97706;">✕</button>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Syntax-Highlighted Python Editor, Controls, Tap-to-Build Chips -->
+      <div class="right-col">
+        <div class="editor-panel">
+          <div class="editor-top">
+            <div class="editor-dots">
+              <span class="dot" style="background:#ef4444;"></span>
+              <span class="dot" style="background:#f59e0b;"></span>
+              <span class="dot" style="background:#22c55e;"></span>
+              <span style="margin-left:4px; color:#cbd5e1;">python.py</span>
+            </div>
+            <div class="cursor-controls">
+              <button id="cursorLeftBtn" type="button" class="mini-move-btn" aria-label="Cursor Left">◀</button>
+              <button id="cursorRightBtn" type="button" class="mini-move-btn" aria-label="Cursor Right">▶</button>
+            </div>
+          </div>
+          <!-- Non-editable interactive viewer (NO soft keyboard!) -->
+          <div id="codeViewer" class="code-viewer" role="region" aria-label="Python Code"></div>
+        </div>
+
+        <!-- Run / Stop / Reset Buttons -->
+        <div class="action-row">
+          <button id="runBtn" type="button" class="btn-run">▶ <span id="runLabel">Run</span></button>
+          <button id="stopBtn" type="button" class="btn-stop" disabled>⏹ <span id="stopLabel">Stop</span></button>
+          <button id="resetBtn" type="button" class="btn-reset">↺ <span id="resetLabel">Reset</span></button>
+        </div>
+
+        <!-- 3-Row Tap-to-Build Chip Deck -->
+        <div class="chip-deck" aria-label="Code Chips">
+          <div id="chipRow1" class="chip-row"></div>
+          <div id="chipRow2" class="chip-row"></div>
+          <div id="chipRow3" class="chip-row"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= VICTORY MODAL ================= -->
+  <div id="winModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="font-size:2.4rem;">🐪✨🏛️</div>
+      <h2 id="winTitle" class="modal-title">Caravan Arrived!</h2>
+      <div id="winStars" class="modal-stars">⭐⭐⭐</div>
+      <p id="winReason" class="modal-reason"></p>
+      <div class="modal-actions">
+        <button id="winMapBtn" type="button" class="btn-reset" style="flex:0 1 auto; padding:10px 18px;">🗺️ <span id="winMapLabel">City Map</span></button>
+        <button id="winNextBtn" type="button" class="btn-run" style="flex:0 1 auto; padding:10px 22px;"><span id="winNextLabel">Next Level</span> ➡</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* =========================================================================
+       1. SINGLE STRUCTURED TRANSLATION TABLE (I18N: Kazakh, Russian, English)
+          Age 6+ Rule: Short, warm sentences (<= 8 words per sentence).
+       ========================================================================= */
+    const I18N = {
+      en: {
+        ttsLang: 'en-US',
+        brand: 'Code Caravan',
+        backMap: 'Map',
+        mapHeading: 'Silk Road Python Adventure',
+        mapSubtitle: 'Pick a city and lead your caravan!',
+        mapFooter: 'Tap any level circle to start!',
+        run: 'Run',
+        stop: 'Stop',
+        reset: 'Reset',
+        hint: 'Hint',
+        hintStep: (n) => `Hint ${n} of 3`,
+        linesLabel: (cur, max) => `${cur} / ${max} lines`,
+        linesUsed: (cur) => `${cur} lines`,
+        readyMsg: 'Tap chips to build Python. Press Run!',
+        runningMsg: 'Caravan is moving...',
+        testingHidden: (i, tot) => `Checking trip ${i} of ${tot}...`,
+        stoppedMsg: 'Caravan stopped. Ready to edit!',
+        resetMsg: 'Code reset. Try again!',
+        noCargo: 'No secret cargo. Ready to go!',
+        emptyCode: 'Add some Python code first!',
+        tooManyLines: (max) => `Too many lines! Use at most ${max}.`,
+        mismatchFirst: (exp, got) => `Expected ${exp}, got ${got}. Try again!`,
+        mismatchHidden: (idx, vars, exp, got) => `Trip ${idx} (${vars}): need ${exp}, got ${got}.`,
+        nothingPrinted: 'nothing',
+        winTitle: 'Caravan Arrived!',
+        winTitleAll: 'Silk Road Champion!',
+        winMap: 'City Map',
+        winNext: 'Next Level',
+        star3Reason: 'Amazing! You used the key Python skill!',
+        star2Reason: 'Solved! Try the city skill for 3 stars.',
+        star1Reason: 'Great finish! Try without answer hint next.',
+        errors: {
+          missingParen: (ln) => `Line ${ln}: Check your ( and ) brackets.`,
+          unclosedQuote: (ln) => `Line ${ln}: Close the " quote mark.`,
+          missingColon: (ln) => `Line ${ln}: Add : at the end.`,
+          badIndent: (ln) => `Line ${ln}: Check the 4-space indent.`,
+          unknownVar: (ln, v) => `Line ${ln}: Unknown word "${v}".`,
+          badSyntax: (ln) => `Line ${ln}: Check the Python spelling.`,
+          tooManyOps: (ln) => `Line ${ln}: Loop ran too long!`,
+          badType: (ln) => `Line ${ln}: Cannot mix text and numbers.`,
+          badRange: (ln) => `Line ${ln}: range() needs a number.`
+        },
+        cities: {
+          otrar: { name: 'Otrar', concept: 'print() text & numbers' },
+          taraz: { name: 'Taraz', concept: 'Variables & cargo' },
+          sayram: { name: 'Sayram', concept: 'for _ in range() loops' }
+        },
+        levels: {
+          1: {
+            title: 'Otrar Gate',
+            story: 'Arrive at Otrar gate.',
+            task: 'Print "Salam" to enter.',
+            hints: [
+              'Use print with "Salam" inside brackets.',
+              'Example: print("Hi")',
+              'Answer:\nprint("Salam")'
+            ]
+          },
+          2: {
+            title: 'Count Camels',
+            story: 'Count our five camels.',
+            task: 'Print the number 5.',
+            hints: [
+              'Put 5 inside print( ).',
+              'Example: print(3)',
+              'Answer:\nprint(5)'
+            ]
+          },
+          3: {
+            title: 'Pack Sacks',
+            story: 'Three sacks plus four sacks.',
+            task: 'Print 3 + 4.',
+            hints: [
+              'Use + inside print( ).',
+              'Example: print(2 + 5)',
+              'Answer:\nprint(3 + 4)'
+            ]
+          },
+          4: {
+            title: 'Gold Coins',
+            story: 'Three bags of four coins.',
+            task: 'Print 3 * 4.',
+            hints: [
+              'Use * inside print( ).',
+              'Example: print(2 * 3)',
+              'Answer:\nprint(3 * 4)'
+            ]
+          },
+          5: {
+            title: 'Market Order',
+            story: 'Order tea and eight sacks.',
+            task: 'Print "Tea", then print 8.',
+            hints: [
+              'Use ↵ for a second print line.',
+              'Example:\nprint("Hi")\nprint(4)',
+              'Answer:\nprint("Tea")\nprint(8)'
+            ]
+          },
+          6: {
+            title: 'Secret Sacks',
+            story: 'Sacks change every trip.',
+            task: 'Print the sacks variable.',
+            hints: [
+              'Put sacks inside print( ) without quotes.',
+              'Example: print(camels)',
+              'Answer:\nprint(sacks)'
+            ]
+          },
+          7: {
+            title: 'Two More Sacks',
+            story: 'A merchant gives 2 more sacks.',
+            task: 'How many sacks now? Print it.',
+            hints: [
+              'Add 2 to sacks inside print( ).',
+              'Example: print(sacks + 1)',
+              'Answer:\nprint(sacks + 2)'
+            ]
+          },
+          8: {
+            title: 'Sell Two Sacks',
+            story: 'We sell 2 sacks in Taraz.',
+            task: 'How many sacks are left? Print it.',
+            hints: [
+              'Subtract 2 from sacks inside print( ).',
+              'Example: print(sacks - 1)',
+              'Answer:\nprint(sacks - 2)'
+            ]
+          },
+          9: {
+            title: 'Load Camels',
+            story: 'Every camel carries the same sacks.',
+            task: 'How many sacks in all? Print it.',
+            hints: [
+              'Multiply camels and sacks with *.',
+              'Example: print(camels * 2)',
+              'Answer:\nprint(camels * sacks)'
+            ]
+          },
+          10: {
+            title: 'Save Total',
+            story: 'Count sacks and coins together.',
+            task: 'Save sacks and coins together in total. Print total.',
+            hints: [
+              'First write total = sacks + coins.',
+              'Example:\ntotal = sacks + 1\nprint(total)',
+              'Answer:\ntotal = sacks + coins\nprint(total)'
+            ]
+          },
+          11: {
+            title: 'Call Caravan',
+            story: 'Wake up each camel.',
+            task: 'Print "Go!" n times. Max 2 lines.',
+            hints: [
+              'Use for _ in range(n): then indent.',
+              'Example:\nfor _ in range(n):\n    print("Hi")',
+              'Answer:\nfor _ in range(n):\n    print("Go!")'
+            ]
+          },
+          12: {
+            title: 'Load Tea',
+            story: 'Give tea to every camel.',
+            task: 'Print "Tea" once for each camel. Max 2 lines.',
+            hints: [
+              'Put camels inside range( ).',
+              'Example:\nfor _ in range(camels):\n    print("Hi")',
+              'Answer:\nfor _ in range(camels):\n    print("Tea")'
+            ]
+          },
+          13: {
+            title: 'Drum and Bell',
+            story: 'March with step and bell.',
+            task: 'Repeat n times: print "Step", then "Bell".',
+            hints: [
+              'Indent both print lines inside the loop.',
+              'Example:\nfor _ in range(n):\n    print("Hi")\n    print("Go!")',
+              'Answer:\nfor _ in range(n):\n    print("Step")\n    print("Bell")'
+            ]
+          },
+          14: {
+            title: 'Open Bazaar',
+            story: 'Open gate, then drop gold.',
+            task: 'Print "Open" once, then "Gold" n times.',
+            hints: [
+              'Put print("Open") before the for loop.',
+              'Example:\nprint("Hi")\nfor _ in range(n):\n    print("Tea")',
+              'Answer:\nprint("Open")\nfor _ in range(n):\n    print("Gold")'
+            ]
+          },
+          15: {
+            title: 'Count Treasure',
+            story: 'Collect coins at each tent.',
+            task: 'Visit n tents with a loop. How many coins in total?',
+            hints: [
+              'Inside the loop: total = total + coins.',
+              'Example:\ntotal = 0\nfor _ in range(n):\n    total = total + 2\nprint(total)',
+              'Answer:\ntotal = 0\nfor _ in range(n):\n    total = total + coins\nprint(total)'
+            ]
+          }
+        }
+      },
+
+      kk: {
+        ttsLang: 'kk-KZ',
+        brand: 'Код Керуені',
+        backMap: 'Карта',
+        mapHeading: 'Жібек жолы Python саяхаты',
+        mapSubtitle: 'Қаланы таңдап, керуенді баста!',
+        mapFooter: 'Бастау үшін кез келген деңгейді бас!',
+        run: 'Іске қос',
+        stop: 'Тоқтат',
+        reset: 'Қайта',
+        hint: 'Кеңес',
+        hintStep: (n) => `Кеңес ${n} / 3`,
+        linesLabel: (cur, max) => `${cur} / ${max} жол`,
+        linesUsed: (cur) => `${cur} жол`,
+        readyMsg: 'Код жинау үшін батырмаларды бас!',
+        runningMsg: 'Керуен жолға шықты...',
+        testingHidden: (i, tot) => `${i}/${tot} сапар тексерілуде...`,
+        stoppedMsg: 'Керуен тоқтады. Өзгертуге болады!',
+        resetMsg: 'Код тазарды. Қайта байқап көр!',
+        noCargo: 'Құпия жүк жоқ. Алға!',
+        emptyCode: 'Алдымен Python кодын жаз!',
+        tooManyLines: (max) => `Жол тым көп! Ең көбі ${max} жол.`,
+        mismatchFirst: (exp, got) => `Керегі ${exp}, шыққаны ${got}. Қайта көр!`,
+        mismatchHidden: (idx, vars, exp, got) => `Сапар ${idx} (${vars}): керегі ${exp}, шыққаны ${got}.`,
+        nothingPrinted: 'ештеңе',
+        winTitle: 'Керуен жетті!',
+        winTitleAll: 'Жібек жолы чемпионы!',
+        winMap: 'Қала картасы',
+        winNext: 'Келесі деңгей',
+        star3Reason: 'Керемет! Негізгі Python әдісін қолдандың!',
+        star2Reason: 'Дұрыс! 3 жұлдыз үшін қала әдісін қолдан.',
+        star1Reason: 'Жарайсың! Келесіде жауапсыз шешіп көр.',
+        errors: {
+          missingParen: (ln) => `${ln}-жол: ( және ) жақшаны тексер.`,
+          unclosedQuote: (ln) => `${ln}-жол: " тырнақшаны жап.`,
+          missingColon: (ln) => `${ln}-жол: соңына : қос.`,
+          badIndent: (ln) => `${ln}-жол: 4 бос орынды тексер.`,
+          unknownVar: (ln, v) => `${ln}-жол: "${v}" сөзі белгісіз.`,
+          badSyntax: (ln) => `${ln}-жол: Python жазылуын тексер.`,
+          tooManyOps: (ln) => `${ln}-жол: Цикл тым ұзақ жүрді!`,
+          badType: (ln) => `${ln}-жол: Мәтін мен санды қосуға болмайды.`,
+          badRange: (ln) => `${ln}-жол: range() ішіне сан керек.`
+        },
+        cities: {
+          otrar: { name: 'Отырар', concept: 'print() мәтін мен сандар' },
+          taraz: { name: 'Тараз', concept: 'Айнымалылар мен жүк' },
+          sayram: { name: 'Сайрам', concept: 'for _ in range() циклі' }
+        },
+        levels: {
+          1: {
+            title: 'Отырар қақпасы',
+            story: 'Отырар қақпасына келдік.',
+            task: 'Кіру үшін "Salam" шығар.',
+            hints: [
+              'print ішіне "Salam" сөзін жаз.',
+              'Мысал: print("Hi")',
+              'Жауап:\nprint("Salam")'
+            ]
+          },
+          2: {
+            title: 'Түйелерді сана',
+            story: 'Бес түйемізді санап шық.',
+            task: '5 санын экранға шығар.',
+            hints: [
+              'print( ) ішіне 5 санын қой.',
+              'Мысал: print(3)',
+              'Жауап:\nprint(5)'
+            ]
+          },
+          3: {
+            title: 'Қаптарды жина',
+            story: 'Үш қап және төрт қап.',
+            task: '3 + 4 мәнін шығар.',
+            hints: [
+              'print( ) ішінде + белгісін қолдан.',
+              'Мысал: print(2 + 5)',
+              'Жауап:\nprint(3 + 4)'
+            ]
+          },
+          4: {
+            title: 'Алтын тиындар',
+            story: 'Үш дорбада төрт тиыннан.',
+            task: '3 * 4 мәнін шығар.',
+            hints: [
+              'print( ) ішінде * белгісін қолдан.',
+              'Мысал: print(2 * 3)',
+              'Жауап:\nprint(3 * 4)'
+            ]
+          },
+          5: {
+            title: 'Базар тапсырысы',
+            story: 'Шай мен сегіз қап ал.',
+            task: '"Tea" шығар, сосын 8 шығар.',
+            hints: [
+              'Екінші жол үшін ↵ батырмасын бас.',
+              'Мысал:\nprint("Hi")\nprint(4)',
+              'Жауап:\nprint("Tea")\nprint(8)'
+            ]
+          },
+          6: {
+            title: 'Құпия қаптар',
+            story: 'Қап саны әр сапарда өзгереді.',
+            task: 'sacks айнымалысын шығар.',
+            hints: [
+              'print( ) ішіне тырнақшасыз sacks жаз.',
+              'Мысал: print(camels)',
+              'Жауап:\nprint(sacks)'
+            ]
+          },
+          7: {
+            title: 'Тағы екі қап',
+            story: 'Саудагер тағы 2 қап берді.',
+            task: 'Енді неше қап? Шығар.',
+            hints: [
+              'print( ) ішінде sacks санына 2 қос.',
+              'Мысал: print(sacks + 1)',
+              'Жауап:\nprint(sacks + 2)'
+            ]
+          },
+          8: {
+            title: 'Екі қап сат',
+            story: 'Таразда 2 қап саттық.',
+            task: 'Неше қап қалды? Шығар.',
+            hints: [
+              'print( ) ішінде sacks санынан 2 ал.',
+              'Мысал: print(sacks - 1)',
+              'Жауап:\nprint(sacks - 2)'
+            ]
+          },
+          9: {
+            title: 'Түйелерге арт',
+            story: 'Әр түйе бірдей қап тасиды.',
+            task: 'Барлығы неше қап? Шығар.',
+            hints: [
+              'camels пен sacks сандарын * арқылы көбейт.',
+              'Мысал: print(camels * 2)',
+              'Жауап:\nprint(camels * sacks)'
+            ]
+          },
+          10: {
+            title: 'Жалпы саны',
+            story: 'Қап пен тиынды бірге сана.',
+            task: 'Қап пен тиынды total-ға сақта. total шығар.',
+            hints: [
+              'Алдымен total = sacks + coins деп жаз.',
+              'Мысал:\ntotal = sacks + 1\nprint(total)',
+              'Жауап:\ntotal = sacks + coins\nprint(total)'
+            ]
+          },
+          11: {
+            title: 'Керуенді оят',
+            story: 'Әр түйені оятып шық.',
+            task: '"Go!" сөзін n рет шығар. Макс 2 жол.',
+            hints: [
+              'for _ in range(n): жазып, шегініс қой.',
+              'Мысал:\nfor _ in range(n):\n    print("Hi")',
+              'Жауап:\nfor _ in range(n):\n    print("Go!")'
+            ]
+          },
+          12: {
+            title: 'Шай тиеу',
+            story: 'Әр түйеге шай арт.',
+            task: 'Әр түйеге бір "Tea" шығар. Макс 2 жол.',
+            hints: [
+              'range( ) ішіне camels сөзін қой.',
+              'Мысал:\nfor _ in range(camels):\n    print("Hi")',
+              'Жауап:\nfor _ in range(camels):\n    print("Tea")'
+            ]
+          },
+          13: {
+            title: 'Дабыл мен қоңырау',
+            story: 'Қадам мен қоңырау үнімен жүр.',
+            task: 'n рет қайтала: "Step", сосын "Bell" шығар.',
+            hints: [
+              'Цикл ішіндегі екі print жолын да жылжыт.',
+              'Мысал:\nfor _ in range(n):\n    print("Hi")\n    print("Go!")',
+              'Жауап:\nfor _ in range(n):\n    print("Step")\n    print("Bell")'
+            ]
+          },
+          14: {
+            title: 'Базарды аш',
+            story: 'Қақпаны аш, сосын алтын шаш.',
+            task: '"Open" бір рет, сосын "Gold" n рет.',
+            hints: [
+              'print("Open") жолын циклден бұрын жаз.',
+              'Мысал:\nprint("Hi")\nfor _ in range(n):\n    print("Tea")',
+              'Жауап:\nprint("Open")\nfor _ in range(n):\n    print("Gold")'
+            ]
+          },
+          15: {
+            title: 'Қазынаны сана',
+            story: 'Әр шатырдан тиын жина.',
+            task: 'Циклмен n шатырды арала. Барлығы неше тиын?',
+            hints: [
+              'Цикл ішіне total = total + coins жаз.',
+              'Мысал:\ntotal = 0\nfor _ in range(n):\n    total = total + 2\nprint(total)',
+              'Жауап:\ntotal = 0\nfor _ in range(n):\n    total = total + coins\nprint(total)'
+            ]
+          }
+        }
+      },
+
+      ru: {
+        ttsLang: 'ru-RU',
+        brand: 'Код Караван',
+        backMap: 'Карта',
+        mapHeading: 'Шёлковый путь: Python',
+        mapSubtitle: 'Выбери город и веди караван!',
+        mapFooter: 'Нажми на любой уровень, чтобы начать!',
+        run: 'Старт',
+        stop: 'Стоп',
+        reset: 'Сброс',
+        hint: 'Подсказка',
+        hintStep: (n) => `Подсказка ${n} из 3`,
+        linesLabel: (cur, max) => `${cur} / ${max} строк`,
+        linesUsed: (cur) => `${cur} строк`,
+        readyMsg: 'Нажимай кнопки и собери код!',
+        runningMsg: 'Караван идёт...',
+        testingHidden: (i, tot) => `Проверка пути ${i} из ${tot}...`,
+        stoppedMsg: 'Караван остановился. Меняй код!',
+        resetMsg: 'Код сброшен. Попробуй снова!',
+        noCargo: 'Нет тайного груза. Вперёд!',
+        emptyCode: 'Сначала собери код Python!',
+        tooManyLines: (max) => `Слишком много строк! Максимум ${max}.`,
+        mismatchFirst: (exp, got) => `Нужно ${exp}, вышло ${got}. Попробуй снова!`,
+        mismatchHidden: (idx, vars, exp, got) => `Путь ${idx} (${vars}): нужно ${exp}, вышло ${got}.`,
+        nothingPrinted: 'пусто',
+        winTitle: 'Караван прибыл!',
+        winTitleAll: 'Чемпион Шёлкового пути!',
+        winMap: 'Карта городов',
+        winNext: 'Дальше',
+        star3Reason: 'Супер! Ты применил навык Python!',
+        star2Reason: 'Верно! Используй приём города для 3 звёзд.',
+        star1Reason: 'Отлично! В следующий раз без ответа.',
+        errors: {
+          missingParen: (ln) => `Строка ${ln}: Проверь скобки ( и ).`,
+          unclosedQuote: (ln) => `Строка ${ln}: Закрой кавычку ".`,
+          missingColon: (ln) => `Строка ${ln}: Добавь : в конце.`,
+          badIndent: (ln) => `Строка ${ln}: Проверь отступ в 4 пробела.`,
+          unknownVar: (ln, v) => `Строка ${ln}: Незнакомое слово "${v}".`,
+          badSyntax: (ln) => `Строка ${ln}: Проверь запись Python.`,
+          tooManyOps: (ln) => `Строка ${ln}: Цикл идёт слишком долго!`,
+          badType: (ln) => `Строка ${ln}: Нельзя смешивать текст и числа.`,
+          badRange: (ln) => `Строка ${ln}: В range() нужно число.`
+        },
+        cities: {
+          otrar: { name: 'Отрар', concept: 'print() текст и числа' },
+          taraz: { name: 'Тараз', concept: 'Переменные и груз' },
+          sayram: { name: 'Сайрам', concept: 'Циклы for _ in range()' }
+        },
+        levels: {
+          1: {
+            title: 'Ворота Отрара',
+            story: 'Караван у ворот Отрара.',
+            task: 'Выведи "Salam", чтобы войти.',
+            hints: [
+              'Напиши print и "Salam" в скобках.',
+              'Пример: print("Hi")',
+              'Ответ:\nprint("Salam")'
+            ]
+          },
+          2: {
+            title: 'Сосчитай верблюдов',
+            story: 'Сосчитай пять наших верблюдов.',
+            task: 'Выведи число 5.',
+            hints: [
+              'Поставь 5 внутри print( ).',
+              'Пример: print(3)',
+              'Ответ:\nprint(5)'
+            ]
+          },
+          3: {
+            title: 'Собери мешки',
+            story: 'Три мешка плюс четыре мешка.',
+            task: 'Выведи 3 + 4.',
+            hints: [
+              'Используй + внутри print( ).',
+              'Пример: print(2 + 5)',
+              'Ответ:\nprint(3 + 4)'
+            ]
+          },
+          4: {
+            title: 'Золотые монеты',
+            story: 'Три сумки по четыре монеты.',
+            task: 'Выведи 3 * 4.',
+            hints: [
+              'Используй * внутри print( ).',
+              'Пример: print(2 * 3)',
+              'Ответ:\nprint(3 * 4)'
+            ]
+          },
+          5: {
+            title: 'Заказ на базаре',
+            story: 'Закажи чай и восемь мешков.',
+            task: 'Выведи "Tea", затем выведи 8.',
+            hints: [
+              'Нажми ↵ для второй строки print.',
+              'Пример:\nprint("Hi")\nprint(4)',
+              'Ответ:\nprint("Tea")\nprint(8)'
+            ]
+          },
+          6: {
+            title: 'Тайные мешки',
+            story: 'Мешков всегда разное число.',
+            task: 'Выведи переменную sacks.',
+            hints: [
+              'Напиши sacks в print( ) без кавычек.',
+              'Пример: print(camels)',
+              'Ответ:\nprint(sacks)'
+            ]
+          },
+          7: {
+            title: 'Ещё два мешка',
+            story: 'Купец даёт ещё 2 мешка.',
+            task: 'Сколько теперь мешков? Выведи.',
+            hints: [
+              'Прибавь 2 к sacks внутри print( ).',
+              'Пример: print(sacks + 1)',
+              'Ответ:\nprint(sacks + 2)'
+            ]
+          },
+          8: {
+            title: 'Продай два мешка',
+            story: 'Мы продали 2 мешка в Таразе.',
+            task: 'Сколько мешков осталось? Выведи.',
+            hints: [
+              'Вычти 2 из sacks внутри print( ).',
+              'Пример: print(sacks - 1)',
+              'Ответ:\nprint(sacks - 2)'
+            ]
+          },
+          9: {
+            title: 'Нагрузи верблюдов',
+            story: 'Каждый верблюд несёт поровну мешков.',
+            task: 'Сколько всего мешков? Выведи.',
+            hints: [
+              'Умножь camels на sacks знаком *.',
+              'Пример: print(camels * 2)',
+              'Ответ:\nprint(camels * sacks)'
+            ]
+          },
+          10: {
+            title: 'Сохрани сумму',
+            story: 'Сложи мешки и монеты вместе.',
+            task: 'Сохрани мешки и монеты в total. Выведи total.',
+            hints: [
+              'Сначала напиши total = sacks + coins.',
+              'Пример:\ntotal = sacks + 1\nprint(total)',
+              'Ответ:\ntotal = sacks + coins\nprint(total)'
+            ]
+          },
+          11: {
+            title: 'Позови караван',
+            story: 'Разбуди каждого верблюда.',
+            task: 'Выведи "Go!" n раз. Макс 2 строки.',
+            hints: [
+              'Напиши for _ in range(n): и отступ.',
+              'Пример:\nfor _ in range(n):\n    print("Hi")',
+              'Ответ:\nfor _ in range(n):\n    print("Go!")'
+            ]
+          },
+          12: {
+            title: 'Раздай чай',
+            story: 'Дай чай каждому верблюду.',
+            task: 'Выведи "Tea" для каждого верблюда. Макс 2 строки.',
+            hints: [
+              'Поставь camels внутрь range( ).',
+              'Пример:\nfor _ in range(camels):\n    print("Hi")',
+              'Ответ:\nfor _ in range(camels):\n    print("Tea")'
+            ]
+          },
+          13: {
+            title: 'Шаг и звонок',
+            story: 'Идём под шаг и колокольчик.',
+            task: 'Повтори n раз: "Step", затем "Bell".',
+            hints: [
+              'Сделай отступ для обеих строк print.',
+              'Пример:\nfor _ in range(n):\n    print("Hi")\n    print("Go!")',
+              'Ответ:\nfor _ in range(n):\n    print("Step")\n    print("Bell")'
+            ]
+          },
+          14: {
+            title: 'Открой базар',
+            story: 'Открой ворота, затем раздай золото.',
+            task: 'Выведи "Open" раз, затем "Gold" n раз.',
+            hints: [
+              'Поставь print("Open") до цикла for.',
+              'Пример:\nprint("Hi")\nfor _ in range(n):\n    print("Tea")',
+              'Ответ:\nprint("Open")\nfor _ in range(n):\n    print("Gold")'
+            ]
+          },
+          15: {
+            title: 'Считай сокровища',
+            story: 'Собирай монеты у каждого шатра.',
+            task: 'Обойди n шатров циклом. Сколько всего монет?',
+            hints: [
+              'Внутри цикла: total = total + coins.',
+              'Пример:\ntotal = 0\nfor _ in range(n):\n    total = total + 2\nprint(total)',
+              'Ответ:\ntotal = 0\nfor _ in range(n):\n    total = total + coins\nprint(total)'
+            ]
+          }
+        }
+      }
+    };
+
+    /* =========================================================================
+       2. CITIES & 15 LEVEL DEFINITIONS (3 Cities × 5 Levels)
+       ========================================================================= */
+    const CITIES = [
+      { id: 'otrar', icon: '🏛️', gate: '🏛️', levelIds: [1, 2, 3, 4, 5] },
+      { id: 'taraz', icon: '🕌', gate: '⛺', levelIds: [6, 7, 8, 9, 10] },
+      { id: 'sayram', icon: '🏰', gate: '🏰', levelIds: [11, 12, 13, 14, 15] }
+    ];
+
+    const VAR_EMOJI = {
+      sacks: '🎒',
+      camels: '🐪',
+      coins: '🪙',
+      n: '⛺',
+      total: '✨'
+    };
+
+    const LEVELS = [
+      // ---------------- CITY 1: OTRAR (print text & numbers) ----------------
+      {
+        id: 1, city: 'otrar', startingCode: '', presetVars: {}, maxLines: null,
+        stringChips: ['"Salam"', '"Hi"'],
+        referenceSolution: 'print("Salam")',
+        expected: () => ['Salam'],
+        checker: (outputs) => outputs.length === 1 && outputs[0] === 'Salam',
+        conceptCheck: (code) => /\bprint\s*\(\s*["']Salam["']\s*\)/.test(code)
+      },
+      {
+        id: 2, city: 'otrar', startingCode: '', presetVars: {}, maxLines: null,
+        stringChips: ['"Hi"'],
+        referenceSolution: 'print(5)',
+        expected: () => ['5'],
+        checker: (outputs) => outputs.length === 1 && outputs[0] === '5',
+        conceptCheck: (code) => /\bprint\s*\(\s*[^"']*\d/.test(code)
+      },
+      {
+        id: 3, city: 'otrar', startingCode: '', presetVars: {}, maxLines: null,
+        stringChips: ['"Hi"'],
+        referenceSolution: 'print(3 + 4)',
+        expected: () => ['7'],
+        checker: (outputs) => outputs.length === 1 && outputs[0] === '7',
+        conceptCheck: (code) => code.includes('+')
+      },
+      {
+        id: 4, city: 'otrar', startingCode: '', presetVars: {}, maxLines: null,
+        stringChips: ['"Hi"'],
+        referenceSolution: 'print(3 * 4)',
+        expected: () => ['12'],
+        checker: (outputs) => outputs.length === 1 && outputs[0] === '12',
+        conceptCheck: (code) => code.includes('*')
+      },
+      {
+        id: 5, city: 'otrar', startingCode: '', presetVars: {}, maxLines: null,
+        stringChips: ['"Tea"', '"Hi"'],
+        referenceSolution: 'print("Tea")\nprint(8)',
+        expected: () => ['Tea', '8'],
+        checker: (outputs) => outputs.length === 2 && outputs[0] === 'Tea' && outputs[1] === '8',
+        conceptCheck: (code) => (code.match(/\bprint\s*\(/g) || []).length >= 2
+      },
+
+      // ---------------- CITY 2: TARAZ (Random pre-set variables) ----------------
+      {
+        id: 6, city: 'taraz', startingCode: '', presetVars: { sacks: [2, 9] }, maxLines: null,
+        stringChips: ['"Hi"'],
+        referenceSolution: 'print(sacks)',
+        expected: (v) => [String(v.sacks)],
+        checker: (outputs, env, _lines, preset) => outputs.length === 1 && outputs[0] === String(preset.sacks),
+        conceptCheck: (code) => /\bsacks\b/.test(code)
+      },
+      {
+        id: 7, city: 'taraz', startingCode: '', presetVars: { sacks: [2, 9] }, maxLines: null,
+        stringChips: ['"Hi"'],
+        referenceSolution: 'print(sacks + 2)',
+        expected: (v) => [String(v.sacks + 2)],
+        checker: (outputs, env, _lines, preset) => outputs.length === 1 && outputs[0] === String(preset.sacks + 2),
+        conceptCheck: (code) => /\bsacks\b/.test(code) && code.includes('+')
+      },
+      {
+        id: 8, city: 'taraz', startingCode: '', presetVars: { sacks: [4, 12] }, maxLines: null,
+        stringChips: ['"Hi"'],
+        referenceSolution: 'print(sacks - 2)',
+        expected: (v) => [String(v.sacks - 2)],
+        checker: (outputs, env, _lines, preset) => outputs.length === 1 && outputs[0] === String(preset.sacks - 2),
+        conceptCheck: (code) => /\bsacks\b/.test(code) && code.includes('-')
+      },
+      {
+        id: 9, city: 'taraz', startingCode: '', presetVars: { camels: [2, 5], sacks: [2, 4] }, maxLines: null,
+        stringChips: ['"Hi"'],
+        referenceSolution: 'print(camels * sacks)',
+        expected: (v) => [String(v.camels * v.sacks)],
+        checker: (outputs, env, _lines, preset) => outputs.length === 1 && outputs[0] === String(preset.camels * preset.sacks),
+        conceptCheck: (code) => /\bcamels\b/.test(code) && /\bsacks\b/.test(code) && code.includes('*')
+      },
+      {
+        id: 10, city: 'taraz', startingCode: '', presetVars: { sacks: [2, 9], coins: [2, 9] }, maxLines: null,
+        stringChips: ['"Hi"'],
+        referenceSolution: 'total = sacks + coins\nprint(total)',
+        expected: (v) => [String(v.sacks + v.coins)],
+        checker: (outputs, env, _lines, preset) => outputs.length === 1 && outputs[0] === String(preset.sacks + preset.coins),
+        conceptCheck: (code) => /\btotal\s*=/.test(code)
+      },
+
+      // ---------------- CITY 3: SAYRAM (for _ in range(n) loops) ----------------
+      {
+        id: 11, city: 'sayram', startingCode: '', presetVars: { n: [2, 5] }, maxLines: 2,
+        stringChips: ['"Go!"', '"Hi"'],
+        referenceSolution: 'for _ in range(n):\n    print("Go!")',
+        expected: (v) => Array(v.n).fill('Go!'),
+        checker: (outputs, env, _lines, preset) =>
+          outputs.length === preset.n && outputs.every((o) => o === 'Go!'),
+        conceptCheck: (code) => /\bfor\b/.test(code) && /\brange\b/.test(code)
+      },
+      {
+        id: 12, city: 'sayram', startingCode: '', presetVars: { camels: [2, 5] }, maxLines: 2,
+        stringChips: ['"Tea"', '"Hi"'],
+        referenceSolution: 'for _ in range(camels):\n    print("Tea")',
+        expected: (v) => Array(v.camels).fill('Tea'),
+        checker: (outputs, env, _lines, preset) =>
+          outputs.length === preset.camels && outputs.every((o) => o === 'Tea'),
+        conceptCheck: (code) => /\bfor\b/.test(code) && /\brange\b/.test(code)
+      },
+      {
+        id: 13, city: 'sayram', startingCode: '', presetVars: { n: [2, 4] }, maxLines: 3,
+        stringChips: ['"Step"', '"Bell"', '"Hi"'],
+        referenceSolution: 'for _ in range(n):\n    print("Step")\n    print("Bell")',
+        expected: (v) => {
+          const arr = [];
+          for (let i = 0; i < v.n; i++) { arr.push('Step', 'Bell'); }
+          return arr;
+        },
+        checker: (outputs, env, _lines, preset) => {
+          if (outputs.length !== preset.n * 2) return false;
+          for (let i = 0; i < preset.n; i++) {
+            if (outputs[i * 2] !== 'Step' || outputs[i * 2 + 1] !== 'Bell') return false;
+          }
+          return true;
+        },
+        conceptCheck: (code) => /\bfor\b/.test(code) && /\brange\b/.test(code) && (code.match(/\bprint\s*\(/g) || []).length >= 2
+      },
+      {
+        id: 14, city: 'sayram', startingCode: '', presetVars: { n: [2, 5] }, maxLines: 3,
+        stringChips: ['"Open"', '"Gold"', '"Hi"'],
+        referenceSolution: 'print("Open")\nfor _ in range(n):\n    print("Gold")',
+        expected: (v) => ['Open', ...Array(v.n).fill('Gold')],
+        checker: (outputs, env, _lines, preset) => {
+          if (outputs.length !== preset.n + 1 || outputs[0] !== 'Open') return false;
+          for (let i = 1; i <= preset.n; i++) {
+            if (outputs[i] !== 'Gold') return false;
+          }
+          return true;
+        },
+        conceptCheck: (code) => /\bfor\b/.test(code) && /\brange\b/.test(code)
+      },
+      {
+        id: 15, city: 'sayram', startingCode: 'total = 0\n', presetVars: { n: [2, 4], coins: [2, 5] }, maxLines: 4,
+        stringChips: ['"Gold"', '"Hi"'],
+        referenceSolution: 'total = 0\nfor _ in range(n):\n    total = total + coins\nprint(total)',
+        expected: (v) => [String(v.n * v.coins)],
+        checker: (outputs, env, _lines, preset) => outputs.length === 1 && outputs[0] === String(preset.n * preset.coins),
+        conceptCheck: (code) => /\bfor\b/.test(code) && /\brange\b/.test(code)
+      }
+    ];
+
+    /* =========================================================================
+       3. CUSTOM PYTHON-SUBSET INTERPRETER (100% INLINE, ZERO EXTERNAL CDNS)
+          Supports: print(), assignment, +, -, *, (), for/range, if/else, #
+       ========================================================================= */
+    const MAX_OPS = 250;
+    const PY_KEYWORDS = new Set(['for', 'in', 'if', 'else', 'range', 'print']);
+
+    class PyError extends Error {
+      constructor(codeKey, line, extra = '') {
+        super(codeKey);
+        this.codeKey = codeKey;
+        this.line = line;
+        this.extra = extra;
+      }
+    }
+
+    /**
+     * Tokenizes a single Python expression string into typed tokens.
+     */
+    function tokenizeExpr(exprStr, lineNo) {
+      const tokens = [];
+      let i = 0;
+      while (i < exprStr.length) {
+        const ch = exprStr[i];
+        if (ch === ' ' || ch === '\t') { i++; continue; }
+
+        // String literal ("..." or '...')
+        if (ch === '"' || ch === "'") {
+          const quote = ch;
+          let j = i + 1;
+          let strVal = '';
+          while (j < exprStr.length && exprStr[j] !== quote) {
+            strVal += exprStr[j++];
+          }
+          if (j >= exprStr.length) throw new PyError('unclosedQuote', lineNo);
+          tokens.push({ type: 'STR', value: strVal });
+          i = j + 1;
+          continue;
+        }
+
+        // Integer literal
+        if (/[0-9]/.test(ch)) {
+          let num = '';
+          while (i < exprStr.length && /[0-9]/.test(exprStr[i])) {
+            num += exprStr[i++];
+          }
+          tokens.push({ type: 'NUM', value: parseInt(num, 10) });
+          continue;
+        }
+
+        // Identifier
+        if (/[a-zA-Z_]/.test(ch)) {
+          let id = '';
+          while (i < exprStr.length && /[a-zA-Z0-9_]/.test(exprStr[i])) {
+            id += exprStr[i++];
+          }
+          tokens.push({ type: 'ID', value: id });
+          continue;
+        }
+
+        // Two-character comparison operators
+        const two = exprStr.slice(i, i + 2);
+        if (two === '==' || two === '!=' || two === '<=' || two === '>=') {
+          tokens.push({ type: 'OP', value: two });
+          i += 2;
+          continue;
+        }
+
+        // Single-character operators and punctuation
+        if ('+-*(),<>'.includes(ch)) {
+          tokens.push({ type: ch === '(' || ch === ')' || ch === ',' ? ch : 'OP', value: ch });
+          i++;
+          continue;
+        }
+
+        throw new PyError('badSyntax', lineNo);
+      }
+      return tokens;
+    }
+
+    /**
+     * Evaluates a Python expression using recursive descent with proper precedence.
+     */
+    function evalExpr(exprStr, env, lineNo) {
+      const tokens = tokenizeExpr(exprStr, lineNo);
+      if (tokens.length === 0) throw new PyError('badSyntax', lineNo);
+      let pos = 0;
+
+      function peek() { return tokens[pos] || null; }
+      function next() { return tokens[pos++]; }
+
+      function parseComparison() {
+        let left = parseAddSub();
+        while (peek() && peek().type === 'OP' && ['==', '!=', '<', '>', '<=', '>='].includes(peek().value)) {
+          const op = next().value;
+          const right = parseAddSub();
+          if (op === '==') left = (left === right);
+          else if (op === '!=') left = (left !== right);
+          else if (op === '<') left = (left < right);
+          else if (op === '>') left = (left > right);
+          else if (op === '<=') left = (left <= right);
+          else if (op === '>=') left = (left >= right);
+        }
+        return left;
+      }
+
+      function parseAddSub() {
+        let left = parseMul();
+        while (peek() && peek().type === 'OP' && (peek().value === '+' || peek().value === '-')) {
+          const op = next().value;
+          const right = parseMul();
+          if (op === '+') {
+            if (typeof left === 'number' && typeof right === 'number') left = left + right;
+            else if (typeof left === 'string' && typeof right === 'string') left = left + right;
+            else throw new PyError('badType', lineNo);
+          } else {
+            if (typeof left === 'number' && typeof right === 'number') left = left - right;
+            else throw new PyError('badType', lineNo);
+          }
+        }
+        return left;
+      }
+
+      function parseMul() {
+        let left = parseUnary();
+        while (peek() && peek().type === 'OP' && peek().value === '*') {
+          next();
+          const right = parseUnary();
+          if (typeof left === 'number' && typeof right === 'number') {
+            left = left * right;
+          } else {
+            throw new PyError('badType', lineNo);
+          }
+        }
+        return left;
+      }
+
+      function parseUnary() {
+        if (peek() && peek().type === 'OP' && (peek().value === '-' || peek().value === '+')) {
+          const op = next().value;
+          const val = parseUnary();
+          if (typeof val !== 'number') throw new PyError('badType', lineNo);
+          return op === '-' ? -val : val;
+        }
+        return parsePrimary();
+      }
+
+      function parsePrimary() {
+        const tok = peek();
+        if (!tok) throw new PyError('badSyntax', lineNo);
+        if (tok.type === 'NUM' || tok.type === 'STR') {
+          next();
+          return tok.value;
+        }
+        if (tok.type === 'ID') {
+          next();
+          if (Object.prototype.hasOwnProperty.call(env, tok.value)) {
+            return env[tok.value];
+          }
+          throw new PyError('unknownVar', lineNo, tok.value);
+        }
+        if (tok.type === '(') {
+          next();
+          const val = parseComparison();
+          if (!peek() || peek().type !== ')') throw new PyError('missingParen', lineNo);
+          next();
+          return val;
+        }
+        throw new PyError('badSyntax', lineNo);
+      }
+
+      const result = parseComparison();
+      if (pos < tokens.length) {
+        if (tokens[pos].type === ')') throw new PyError('missingParen', lineNo);
+        throw new PyError('badSyntax', lineNo);
+      }
+      return result;
+    }
+
+    /**
+     * Splits comma-separated arguments inside a function call while respecting quotes & nested parens.
+     */
+    function splitTopArgs(str, lineNo) {
+      const parts = [];
+      let cur = '';
+      let depth = 0;
+      let quote = null;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        if (quote) {
+          cur += ch;
+          if (ch === quote) quote = null;
+        } else if (ch === '"' || ch === "'") {
+          quote = ch;
+          cur += ch;
+        } else if (ch === '(') {
+          depth++;
+          cur += ch;
+        } else if (ch === ')') {
+          depth--;
+          if (depth < 0) throw new PyError('missingParen', lineNo);
+          cur += ch;
+        } else if (ch === ',' && depth === 0) {
+          parts.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      if (quote) throw new PyError('unclosedQuote', lineNo);
+      if (depth !== 0) throw new PyError('missingParen', lineNo);
+      if (cur.trim().length > 0) parts.push(cur.trim());
+      return parts;
+    }
+
+    /**
+     * Strips comments outside quotes and checks unclosed strings on a raw line.
+     */
+    function stripLineComment(rawLine, lineNo) {
+      let quote = null;
+      for (let i = 0; i < rawLine.length; i++) {
+        const ch = rawLine[i];
+        if (quote) {
+          if (ch === quote) quote = null;
+        } else {
+          if (ch === '"' || ch === "'") quote = ch;
+          else if (ch === '#') return rawLine.slice(0, i);
+        }
+      }
+      if (quote) throw new PyError('unclosedQuote', lineNo);
+      return rawLine;
+    }
+
+    /**
+     * Parses indentation-structured Python-subset code into an AST.
+     */
+    function parsePython(source) {
+      const rawLines = source.split('\n');
+      const cleaned = [];
+
+      for (let idx = 0; idx < rawLines.length; idx++) {
+        const lineNo = idx + 1;
+        const noComment = stripLineComment(rawLines[idx], lineNo);
+        const trimmed = noComment.trim();
+        if (!trimmed) continue;
+        // Count leading spaces (tabs count as 4 spaces)
+        const lead = noComment.match(/^[ \t]*/)[0].replace(/\t/g, '    ').length;
+        cleaned.push({ lineNo, indent: lead, text: trimmed });
+      }
+
+      let cursor = 0;
+
+      function parseBlock(expectedIndent) {
+        const stmts = [];
+        while (cursor < cleaned.length) {
+          const item = cleaned[cursor];
+          if (item.indent < expectedIndent) break;
+          if (item.indent > expectedIndent) throw new PyError('badIndent', item.lineNo);
+
+          const text = item.text;
+          const ln = item.lineNo;
+
+          // --- for var in range(...): ---
+          if (/^for\b/.test(text)) {
+            if (!text.endsWith(':')) throw new PyError('missingColon', ln);
+            const m = text.match(/^for\s+([a-zA-Z_]\w*)\s+in\s+range\s*\((.*)\)\s*:$/);
+            if (!m) {
+              if (text.includes('(') && !text.includes(')')) throw new PyError('missingParen', ln);
+              throw new PyError('badSyntax', ln);
+            }
+            const varName = m[1];
+            const rangeArgs = splitTopArgs(m[2], ln);
+            if (rangeArgs.length < 1 || rangeArgs.length > 2) throw new PyError('badRange', ln);
+            cursor++;
+            if (cursor >= cleaned.length || cleaned[cursor].indent <= expectedIndent) {
+              throw new PyError('badIndent', cursor < cleaned.length ? cleaned[cursor].lineNo : ln);
+            }
+            const bodyIndent = cleaned[cursor].indent;
+            const body = parseBlock(bodyIndent);
+            stmts.push({ type: 'for', lineNo: ln, varName, rangeArgs, body });
+            continue;
+          }
+
+          // --- if cond: / else: ---
+          if (/^if\b/.test(text)) {
+            if (!text.endsWith(':')) throw new PyError('missingColon', ln);
+            const condStr = text.slice(2, -1).trim();
+            if (!condStr) throw new PyError('badSyntax', ln);
+            cursor++;
+            if (cursor >= cleaned.length || cleaned[cursor].indent <= expectedIndent) {
+              throw new PyError('badIndent', cursor < cleaned.length ? cleaned[cursor].lineNo : ln);
+            }
+            const thenBody = parseBlock(cleaned[cursor].indent);
+            let elseBody = [];
+            if (cursor < cleaned.length && cleaned[cursor].indent === expectedIndent && /^else\b/.test(cleaned[cursor].text)) {
+              const elseLine = cleaned[cursor].lineNo;
+              if (cleaned[cursor].text !== 'else:') {
+                throw new PyError(cleaned[cursor].text.endsWith(':') ? 'badSyntax' : 'missingColon', elseLine);
+              }
+              cursor++;
+              if (cursor >= cleaned.length || cleaned[cursor].indent <= expectedIndent) {
+                throw new PyError('badIndent', cursor < cleaned.length ? cleaned[cursor].lineNo : elseLine);
+              }
+              elseBody = parseBlock(cleaned[cursor].indent);
+            }
+            stmts.push({ type: 'if', lineNo: ln, condStr, thenBody, elseBody });
+            continue;
+          }
+
+          if (/^else\b/.test(text)) {
+            throw new PyError('badSyntax', ln);
+          }
+
+          // --- print(...) ---
+          if (/^print\b/.test(text)) {
+            const pm = text.match(/^print\s*\((.*)\)$/);
+            if (!pm) throw new PyError('missingParen', ln);
+            const args = splitTopArgs(pm[1], ln);
+            cursor++;
+            stmts.push({ type: 'print', lineNo: ln, args });
+            continue;
+          }
+
+          // --- Assignment: name = expr ---
+          const assignMatch = text.match(/^([a-zA-Z_]\w*)\s*=(?!=)\s*(.+)$/);
+          if (assignMatch) {
+            const target = assignMatch[1];
+            if (PY_KEYWORDS.has(target)) throw new PyError('badSyntax', ln);
+            cursor++;
+            stmts.push({ type: 'assign', lineNo: ln, target, exprStr: assignMatch[2].trim() });
+            continue;
+          }
+
+          throw new PyError('badSyntax', ln);
+        }
+        return stmts;
+      }
+
+      if (cleaned.length === 0) return [];
+      if (cleaned[0].indent !== 0) throw new PyError('badIndent', cleaned[0].lineNo);
+      return parseBlock(0);
+    }
+
+    /**
+     * Executes parsed Python AST with MAX_OPS safety guard and optional step animation.
+     */
+    async function executePython(ast, initialVars, options = {}) {
+      const env = Object.assign({}, initialVars);
+      const outputs = [];
+      let ops = 0;
+      const { animated = false, delayMs = 420, controller = null, onLine = null, onPrint = null, onAssign = null } = options;
+
+      const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+
+      async function runStmts(stmts) {
+        for (const stmt of stmts) {
+          if (controller && controller.aborted) return;
+          if (++ops > MAX_OPS) throw new PyError('tooManyOps', stmt.lineNo);
+
+          if (animated && onLine) onLine(stmt.lineNo);
+
+          if (stmt.type === 'print') {
+            const vals = stmt.args.map((arg) => {
+              const v = evalExpr(arg, env, stmt.lineNo);
+              return v === true ? 'True' : v === false ? 'False' : String(v);
+            });
+            const outStr = vals.join(' ');
+            outputs.push(outStr);
+            if (animated && onPrint) onPrint(outStr, stmt.lineNo);
+            if (animated) await sleep(delayMs);
+          } else if (stmt.type === 'assign') {
+            const val = evalExpr(stmt.exprStr, env, stmt.lineNo);
+            env[stmt.target] = val;
+            if (animated && onAssign) onAssign(stmt.target, val, stmt.lineNo);
+            if (animated) await sleep(Math.round(delayMs * 0.8));
+          } else if (stmt.type === 'for') {
+            let start = 0;
+            let stop = 0;
+            if (stmt.rangeArgs.length === 1) {
+              stop = evalExpr(stmt.rangeArgs[0], env, stmt.lineNo);
+            } else {
+              start = evalExpr(stmt.rangeArgs[0], env, stmt.lineNo);
+              stop = evalExpr(stmt.rangeArgs[1], env, stmt.lineNo);
+            }
+            if (typeof start !== 'number' || typeof stop !== 'number' || !Number.isInteger(start) || !Number.isInteger(stop)) {
+              throw new PyError('badRange', stmt.lineNo);
+            }
+            if (animated) await sleep(Math.round(delayMs * 0.55));
+            for (let k = start; k < stop; k++) {
+              if (controller && controller.aborted) return;
+              if (++ops > MAX_OPS) throw new PyError('tooManyOps', stmt.lineNo);
+              env[stmt.varName] = k;
+              await runStmts(stmt.body);
+            }
+          } else if (stmt.type === 'if') {
+            const condVal = evalExpr(stmt.condStr, env, stmt.lineNo);
+            if (animated) await sleep(Math.round(delayMs * 0.55));
+            if (condVal) await runStmts(stmt.thenBody);
+            else await runStmts(stmt.elseBody);
+          }
+        }
+      }
+
+      await runStmts(ast);
+      return { outputs, env };
+    }
+
+    /* =========================================================================
+       4. APP STATE, PERSISTENCE & LANGUAGE AUTO-DETECTION
+       ========================================================================= */
+    const STORAGE_KEY = 'code_caravan_save_v1';
+
+    function detectDefaultLang() {
+      const nav = (navigator.language || 'en').toLowerCase();
+      if (nav.startsWith('kk')) return 'kk';
+      if (nav.startsWith('ru')) return 'ru';
+      return 'en';
+    }
+
+    function loadSave() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            lang: ['kk', 'ru', 'en'].includes(parsed.lang) ? parsed.lang : detectDefaultLang(),
+            stars: parsed.stars || {},
+            codes: parsed.codes || {}
+          };
+        }
+      } catch (_) {}
+      return { lang: detectDefaultLang(), stars: {}, codes: {} };
+    }
+
+    const save = loadSave();
+
+    function persistSave() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
+      } catch (_) {}
+    }
+
+    const app = {
+      screen: 'map',       // 'map' | 'level'
+      levelId: 1,
+      code: '',
+      cursor: 0,
+      undoStack: [],
+      hintStep: 0,         // 0 = closed, 1 = nudge, 2 = example, 3 = answer
+      usedAnswerHint: false,
+      activeExecLine: null,
+      isRunning: false,
+      runController: null,
+      previewVars: {}
+    };
+
+    const tr = () => I18N[save.lang] || I18N.en;
+    const getLevel = (id) => LEVELS.find((l) => l.id === id) || LEVELS[0];
+
+    /* =========================================================================
+       5. GENTLE WEB AUDIO CHIMES (OFFLINE, ZERO EXTERNAL URLS)
+       ========================================================================= */
+    let audioCtx = null;
+    function playChime(freq, dur = 0.08, type = 'sine', vol = 0.08) {
+      try {
+        if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    /* =========================================================================
+       6. RANDOM TEST CASE GENERATOR (3-5 DISTINCT HIDDEN TEST CASES)
+       ========================================================================= */
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function samplePresetVars(level) {
+      const result = {};
+      for (const [k, [min, max]] of Object.entries(level.presetVars)) {
+        result[k] = randInt(min, max);
+      }
+      return result;
+    }
+
+    /**
+     * Generates 3-4 distinct test cases. Case 1 matches the currently previewed
+     * random cargo so the child sees matching numbers during animation!
+     */
+    function buildTestCases(level, firstCaseVars) {
+      const keys = Object.keys(level.presetVars);
+      if (keys.length === 0) {
+        // Otrar levels: 3 verification runs
+        return [{}, {}, {}];
+      }
+
+      // Compute total distinct combinations available
+      let maxCombos = 1;
+      for (const k of keys) {
+        const [min, max] = level.presetVars[k];
+        maxCombos *= (max - min + 1);
+      }
+      const targetCount = Math.min(4, maxCombos);
+
+      const cases = [Object.assign({}, firstCaseVars)];
+      const seen = new Set([JSON.stringify(firstCaseVars)]);
+
+      let attempts = 0;
+      while (cases.length < targetCount && attempts < 200) {
+        attempts++;
+        const candidate = samplePresetVars(level);
+        const key = JSON.stringify(candidate);
+        if (!seen.has(key)) {
+          seen.add(key);
+          cases.push(candidate);
+        }
+      }
+      return cases;
+    }
+
+    function countCodeLines(code) {
+      return code.split('\n').filter((ln) => {
+        const stripped = ln.replace(/#.*$/, '').trim();
+        return stripped.length > 0;
+      }).length;
+    }
+
+    function formatVarsInline(vars) {
+      return Object.entries(vars).map(([k, v]) => `${k} = ${v}`).join(', ');
+    }
+
+    /* =========================================================================
+       7. DOM REFERENCES
+       ========================================================================= */
+    const dom = {
+      backMapBtn: document.getElementById('backMapBtn'),
+      backMapLabel: document.getElementById('backMapLabel'),
+      brandTitle: document.getElementById('brandTitle'),
+      levelHeaderTitle: document.getElementById('levelHeaderTitle'),
+      totalStarsPill: document.getElementById('totalStarsPill'),
+      lineLimitPill: document.getElementById('lineLimitPill'),
+      mapScreen: document.getElementById('mapScreen'),
+      levelScreen: document.getElementById('levelScreen'),
+      mapHeading: document.getElementById('mapHeading'),
+      mapSubtitle: document.getElementById('mapSubtitle'),
+      mapFooterNote: document.getElementById('mapFooterNote'),
+      citiesRow: document.getElementById('citiesRow'),
+      storyText: document.getElementById('storyText'),
+      taskText: document.getElementById('taskText'),
+      speakBtn: document.getElementById('speakBtn'),
+      cityGateEmoji: document.getElementById('cityGateEmoji'),
+      speechBubble: document.getElementById('speechBubble'),
+      caravanTrack: document.getElementById('caravanTrack'),
+      fxLayer: document.getElementById('fxLayer'),
+      cargoVars: document.getElementById('cargoVars'),
+      testGems: document.getElementById('testGems'),
+      feedbackBox: document.getElementById('feedbackBox'),
+      feedbackIcon: document.getElementById('feedbackIcon'),
+      feedbackText: document.getElementById('feedbackText'),
+      hintBtn: document.getElementById('hintBtn'),
+      hintBtnLabel: document.getElementById('hintBtnLabel'),
+      hintDrawer: document.getElementById('hintDrawer'),
+      hintStepLabel: document.getElementById('hintStepLabel'),
+      hintContent: document.getElementById('hintContent'),
+      closeHintBtn: document.getElementById('closeHintBtn'),
+      codeViewer: document.getElementById('codeViewer'),
+      cursorLeftBtn: document.getElementById('cursorLeftBtn'),
+      cursorRightBtn: document.getElementById('cursorRightBtn'),
+      runBtn: document.getElementById('runBtn'),
+      runLabel: document.getElementById('runLabel'),
+      stopBtn: document.getElementById('stopBtn'),
+      stopLabel: document.getElementById('stopLabel'),
+      resetBtn: document.getElementById('resetBtn'),
+      resetLabel: document.getElementById('resetLabel'),
+      chipRow1: document.getElementById('chipRow1'),
+      chipRow2: document.getElementById('chipRow2'),
+      chipRow3: document.getElementById('chipRow3'),
+      winModal: document.getElementById('winModal'),
+      winTitle: document.getElementById('winTitle'),
+      winStars: document.getElementById('winStars'),
+      winReason: document.getElementById('winReason'),
+      winMapBtn: document.getElementById('winMapBtn'),
+      winMapLabel: document.getElementById('winMapLabel'),
+      winNextBtn: document.getElementById('winNextBtn'),
+      winNextLabel: document.getElementById('winNextLabel')
+    };
+
+    /* =========================================================================
+       8. RENDERING: CITY MAP & LANGUAGE SYNC
+       ========================================================================= */
+    function getTotalStars() {
+      return Object.values(save.stars).reduce((acc, s) => acc + (s || 0), 0);
+    }
+
+    function getNextUncompletedLevelId() {
+      for (const lvl of LEVELS) {
+        if (!save.stars[lvl.id]) return lvl.id;
+      }
+      return 15;
+    }
+
+    // Levels open one by one: a level unlocks when the one before it has a star.
+    // For testing, open the page with ?all=1 to unlock everything.
+    const UNLOCK_ALL = /[?&]all=1\b/.test(location.search);
+    function isLevelUnlocked(levelId) {
+      if (UNLOCK_ALL) return true;
+      const idx = LEVELS.findIndex((l) => l.id === levelId);
+      return idx <= 0 || (save.stars[LEVELS[idx - 1].id] || 0) > 0;
+    }
+
+    function renderCityMap() {
+      const t = tr();
+      dom.mapHeading.textContent = `🐪 ${t.mapHeading}`;
+      dom.mapSubtitle.textContent = t.mapSubtitle;
+      dom.mapFooterNote.textContent = `✨ ${t.mapFooter}`;
+      dom.citiesRow.innerHTML = '';
+
+      const nextId = getNextUncompletedLevelId();
+
+      CITIES.forEach((city) => {
+        const cityMeta = t.cities[city.id];
+        const cityStars = city.levelIds.reduce((sum, id) => sum + (save.stars[id] || 0), 0);
+
+        const card = document.createElement('div');
+        card.className = 'city-card';
+
+        const head = document.createElement('div');
+        head.className = 'city-head';
+        head.innerHTML = `
+          <div class="city-badge">
+            <span class="city-icon">${city.icon}</span>
+            <div>
+              <h2 class="city-name">${cityMeta.name}</h2>
+              <p class="city-concept">${cityMeta.concept}</p>
+            </div>
+          </div>
+          <div class="city-stars">⭐ ${cityStars} / 15</div>
+        `;
+        card.appendChild(head);
+
+        const grid = document.createElement('div');
+        grid.className = 'city-levels';
+
+        city.levelIds.forEach((lvlId, idx) => {
+          const st = save.stars[lvlId] || 0;
+          const locked = !isLevelUnlocked(lvlId);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'lvl-node' + (st > 0 ? ' done' : '') + (lvlId === nextId ? ' next-up' : '') + (locked ? ' locked' : '');
+          btn.disabled = locked;
+          btn.title = t.levels[lvlId].title;
+          btn.innerHTML = `
+            <span class="lvl-num">${locked ? '🔒' : idx + 1}</span>
+            <span class="lvl-stars-mini">${'⭐'.repeat(st)}${'☆'.repeat(3 - st)}</span>
+          `;
+          btn.addEventListener('click', () => {
+            if (locked) return;
+            playChime(520, 0.06);
+            openLevel(lvlId);
+          });
+          grid.appendChild(btn);
+        });
+
+        card.appendChild(grid);
+        dom.citiesRow.appendChild(card);
+      });
+    }
+
+    function updateGlobalUI() {
+      const t = tr();
+      document.documentElement.lang = save.lang;
+      dom.brandTitle.textContent = `🐪 ${t.brand}`;
+      dom.backMapLabel.textContent = t.backMap;
+      dom.totalStarsPill.textContent = `⭐ ${getTotalStars()} / 45`;
+      dom.runLabel.textContent = t.run;
+      dom.stopLabel.textContent = t.stop;
+      dom.resetLabel.textContent = t.reset;
+      dom.hintBtnLabel.textContent = t.hint;
+      dom.winMapLabel.textContent = t.winMap;
+      dom.winNextLabel.textContent = t.winNext;
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lang === save.lang);
+      });
+
+      if (app.screen === 'map') {
+        renderCityMap();
+      } else {
+        renderLevelTexts();
+        renderCargoVars();
+        updateLineLimitPill();
+        if (app.hintStep > 0) renderHintDrawer();
+      }
+    }
+
+    function showScreen(name) {
+      stopExecution();
+      stopSpeech();
+      app.screen = name;
+      dom.mapScreen.classList.toggle('active', name === 'map');
+      dom.levelScreen.classList.toggle('active', name === 'level');
+      dom.backMapBtn.style.display = name === 'level' ? 'inline-flex' : 'none';
+      dom.brandTitle.style.display = name === 'map' ? 'flex' : 'none';
+      dom.levelHeaderTitle.style.display = name === 'level' ? 'block' : 'none';
+      dom.totalStarsPill.style.display = name === 'map' ? 'block' : 'none';
+      dom.lineLimitPill.style.display = name === 'level' ? 'block' : 'none';
+      updateGlobalUI();
+    }
+
+    /* =========================================================================
+       9. LEVEL SCREEN RENDERING, CARGO, SCENE ANIMATIONS & SPEECH
+       ========================================================================= */
+    function openLevel(levelId) {
+      const level = getLevel(levelId);
+      app.levelId = level.id;
+      app.hintStep = 0;
+      app.usedAnswerHint = false;
+      app.activeExecLine = null;
+      app.undoStack = [];
+      app.previewVars = samplePresetVars(level);
+
+      const savedCode = save.codes[level.id];
+      app.code = savedCode !== undefined ? savedCode : level.startingCode;
+      app.cursor = app.code.length;
+
+      dom.hintDrawer.classList.remove('open');
+      dom.winModal.classList.remove('open');
+
+      const cityObj = CITIES.find((c) => c.id === level.city);
+      dom.cityGateEmoji.textContent = cityObj ? cityObj.gate : '🏛️';
+
+      showScreen('level');
+      renderChipDeck(level);
+      renderCodeViewer();
+      resetSceneVisuals();
+      renderTestGems(level);
+      setFeedback('neutral', '🐪', tr().readyMsg);
+    }
+
+    function renderLevelTexts() {
+      const t = tr();
+      const level = getLevel(app.levelId);
+      const cityName = t.cities[level.city].name;
+      const lvlText = t.levels[level.id];
+
+      dom.levelHeaderTitle.textContent = `${cityName} • #${level.id} ${lvlText.title}`;
+      dom.storyText.textContent = `📜 ${lvlText.story}`;
+      dom.taskText.textContent = `🎯 ${lvlText.task}`;
+    }
+
+    function renderCargoVars() {
+      const level = getLevel(app.levelId);
+      const entries = Object.entries(app.previewVars);
+      dom.cargoVars.innerHTML = '';
+
+      if (entries.length === 0) {
+        const span = document.createElement('span');
+        span.style.fontSize = '0.84rem';
+        span.style.fontWeight = '700';
+        span.style.color = '#7a5640';
+        span.textContent = `🎒 ${tr().noCargo}`;
+        dom.cargoVars.appendChild(span);
+        return;
+      }
+
+      entries.forEach(([varName, val]) => {
+        const icon = VAR_EMOJI[varName] || '📦';
+        const pill = document.createElement('div');
+        pill.className = 'cargo-pill';
+        const visualCount = icon.repeat(Math.min(Math.max(val, 0), 9));
+        pill.innerHTML = `
+          <code>${varName} = ${val}</code>
+          <span class="cargo-icons" aria-hidden="true">${visualCount}</span>
+        `;
+        dom.cargoVars.appendChild(pill);
+      });
+    }
+
+    function renderTestGems(level, statuses = []) {
+      const keys = Object.keys(level.presetVars);
+      let count = 3;
+      if (keys.length > 0) {
+        let maxCombos = 1;
+        for (const k of keys) {
+          const [min, max] = level.presetVars[k];
+          maxCombos *= (max - min + 1);
+        }
+        count = Math.min(4, maxCombos);
+      }
+
+      dom.testGems.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const st = statuses[i] || 'idle';
+        const gem = document.createElement('div');
+        gem.className = 'gem' + (st === 'pass' ? ' pass' : st === 'fail' ? ' fail' : '');
+        gem.textContent = st === 'pass' ? '💎' : st === 'fail' ? '🤔' : '◇';
+        dom.testGems.appendChild(gem);
+      }
+    }
+
+    function updateLineLimitPill() {
+      const level = getLevel(app.levelId);
+      const used = countCodeLines(app.code);
+      if (level.maxLines) {
+        dom.lineLimitPill.textContent = tr().linesLabel(used, level.maxLines);
+        dom.lineLimitPill.classList.toggle('warn', used > level.maxLines);
+      } else {
+        dom.lineLimitPill.textContent = tr().linesUsed(used);
+        dom.lineLimitPill.classList.remove('warn');
+      }
+    }
+
+    function setFeedback(kind, icon, message) {
+      dom.feedbackBox.className = 'feedback-box' +
+        (kind === 'warn' ? ' friendly-warn' : kind === 'ok' ? ' friendly-ok' : '');
+      dom.feedbackIcon.textContent = icon;
+      dom.feedbackText.textContent = message;
+    }
+
+    /* ---------- Desert Scene Animations ---------- */
+    // The herd on screen matches the level: `camels` if the level has it, else `n`, else 2.
+    function herdSize() {
+      const v = app.previewVars || {};
+      const k = v.camels ?? v.n ?? 2;
+      return Math.max(1, Math.min(9, k));
+    }
+    function herd() { return Array.from(dom.caravanTrack.querySelectorAll('.camel-unit')); }
+    function herdClass(op, cls) { herd().forEach((c) => c.classList[op](cls)); }
+    function setCargo(idx, emoji) {
+      const c = herd()[idx];
+      if (c) c.querySelector('.camel-cargo').textContent = emoji;
+    }
+    function maxTrackLeft() { return Math.max(20, 62 - (herdSize() - 2) * 6); }
+
+    function resetSceneVisuals() {
+      dom.speechBubble.classList.remove('visible');
+      dom.speechBubble.innerHTML = '';
+      dom.caravanTrack.style.left = `${Math.min(34, maxTrackLeft())}%`;
+      dom.caravanTrack.innerHTML = Array.from({ length: herdSize() }, () =>
+        '<div class="camel-unit"><div class="camel-cargo"></div><div class="camel-emoji">🐪</div></div>').join('');
+      dom.fxLayer.innerHTML = '';
+    }
+
+    function spawnSceneFX(emoji, leftPct = 55, bottomPct = 36) {
+      const el = document.createElement('div');
+      el.className = 'fx-pop';
+      el.textContent = emoji;
+      el.style.left = `${leftPct + randInt(-8, 8)}%`;
+      el.style.bottom = `${bottomPct + randInt(-4, 10)}%`;
+      dom.fxLayer.appendChild(el);
+      setTimeout(() => el.remove(), 920);
+    }
+
+    function animateCaravanStep(stepNum, outText) {
+      herdClass('add', 'walking');
+      const nextLeft = Math.min(maxTrackLeft(), Math.min(34, maxTrackLeft()) + stepNum * 5);
+      dom.caravanTrack.style.left = `${nextLeft}%`;
+
+      // Each printed line loads the next camel, so a loop visibly visits every camel.
+      const idx = (stepNum - 1) % herdSize();
+      const lower = (outText || '').toLowerCase();
+      let em = '🎒';
+      if (lower.includes('tea')) em = '🍵';
+      else if (lower.includes('gold') || /^\d+$/.test(outText)) em = '🪙';
+      else if (lower.includes('bell')) em = '🔔';
+      setCargo(idx, em);
+      spawnSceneFX(em === '🎒' ? '✨' : em, nextLeft + 8, 38);
+
+      playChime(440 + Math.min(stepNum, 6) * 45, 0.08, 'triangle');
+    }
+
+    function animateFriendlyShake() {
+      herdClass('remove', 'walking');
+      herdClass('remove', 'shaking');
+      void dom.caravanTrack.offsetWidth;
+      herdClass('add', 'shaking');
+      spawnSceneFX('🤔', 46, 46);
+      playChime(240, 0.14, 'sine', 0.07);
+    }
+
+    function animateCaravanVictory() {
+      herdClass('add', 'walking');
+      dom.caravanTrack.style.left = `${maxTrackLeft()}%`;
+      herd().forEach((c, i) => setCargo(i, i % 2 ? '🪙' : '🎒'));
+      ['✨', '🪙', '⭐', '✨'].forEach((em, idx) => {
+        setTimeout(() => spawnSceneFX(em, 56 + idx * 8, 38), idx * 140);
+      });
+      [523, 659, 784, 1046].forEach((freq, idx) => {
+        setTimeout(() => playChime(freq, 0.16, 'triangle', 0.1), idx * 110);
+      });
+      setTimeout(() => herdClass('remove', 'walking'), 750);
+    }
+
+    /* ---------- Speech Synthesis ("Speak" Button) ---------- */
+    // Android app: the WebView has no speechSynthesis, so MainActivity exposes
+    // window.AndroidTTS (Android's TextToSpeech). It calls window.__ttsDone() when finished.
+    window.__ttsDone = () => dom.speakBtn.classList.remove('speaking');
+    const NO_VOICE = {
+      en: 'No English voice on this device.',
+      ru: 'На устройстве нет русского голоса.',
+      kk: 'Бұл құрылғыда қазақ дауысы жоқ.'
+    };
+
+    function stopSpeech() {
+      try { if (window.AndroidTTS) window.AndroidTTS.stop(); } catch (_) {}
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch (_) {}
+      dom.speakBtn.classList.remove('speaking');
+    }
+
+    function speakCurrentTask() {
+      if (window.AndroidTTS) {
+        const t = tr();
+        const lvlText = t.levels[app.levelId];
+        const res = window.AndroidTTS.speak(`${lvlText.story} ${lvlText.task}`, t.ttsLang);
+        if (res === 'ok') dom.speakBtn.classList.add('speaking');
+        else if (res === 'nolang') setFeedback('warn', '🔇', NO_VOICE[save.lang] || NO_VOICE.en);
+        return;
+      }
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const t = tr();
+        const lvlText = t.levels[app.levelId];
+        const utter = new SpeechSynthesisUtterance(`${lvlText.story} ${lvlText.task}`);
+        utter.lang = t.ttsLang;
+        utter.rate = 0.92;
+
+        // Gracefully pick a matching voice if available
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const langPrefix = t.ttsLang.slice(0, 2).toLowerCase();
+        const match = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(langPrefix));
+        if (match) utter.voice = match;
+
+        dom.speakBtn.classList.add('speaking');
+        utter.onend = () => dom.speakBtn.classList.remove('speaking');
+        utter.onerror = () => dom.speakBtn.classList.remove('speaking');
+        window.speechSynthesis.speak(utter);
+      } catch (_) {
+        dom.speakBtn.classList.remove('speaking');
+      }
+    }
+
+    /* =========================================================================
+       10. TAP-TO-BUILD PYTHON EDITOR & SYNTAX HIGHLIGHTER (ZERO SOFT KEYBOARD)
+       ========================================================================= */
+    /**
+     * Classifies each character index of a single line into a syntax token class.
+     */
+    function classifyLineChars(lineText) {
+      const classes = new Array(lineText.length).fill('tok-var');
+      let i = 0;
+      while (i < lineText.length) {
+        const ch = lineText[i];
+        if (ch === '#') {
+          for (let k = i; k < lineText.length; k++) classes[k] = 'tok-com';
+          break;
+        }
+        if (ch === '"' || ch === "'") {
+          const q = ch;
+          let j = i + 1;
+          while (j < lineText.length && lineText[j] !== q) j++;
+          const end = j < lineText.length ? j + 1 : lineText.length;
+          for (let k = i; k < end; k++) classes[k] = 'tok-str';
+          i = end;
+          continue;
+        }
+        if (/[0-9]/.test(ch)) {
+          let j = i;
+          while (j < lineText.length && /[0-9]/.test(lineText[j])) j++;
+          for (let k = i; k < j; k++) classes[k] = 'tok-num';
+          i = j;
+          continue;
+        }
+        if (/[a-zA-Z_]/.test(ch)) {
+          let j = i;
+          while (j < lineText.length && /[a-zA-Z0-9_]/.test(lineText[j])) j++;
+          const word = lineText.slice(i, j);
+          let cls = 'tok-var';
+          if (word === 'for' || word === 'in' || word === 'if' || word === 'else') cls = 'tok-kw';
+          else if (word === 'print' || word === 'range') cls = 'tok-fn';
+          for (let k = i; k < j; k++) classes[k] = cls;
+          i = j;
+          continue;
+        }
+        if ('=+-*:()<>!,'.includes(ch)) {
+          classes[i] = 'tok-op';
+        }
+        i++;
+      }
+      return classes;
+    }
+
+    /**
+     * Renders the interactive syntax-highlighted Python code with clickable cursor placement.
+     */
+    function renderCodeViewer() {
+      const lines = app.code.split('\n');
+      dom.codeViewer.innerHTML = '';
+      let globalOffset = 0;
+
+      lines.forEach((lineText, idx) => {
+        const lineNo = idx + 1;
+        const lineStart = globalOffset;
+        const lineEnd = lineStart + lineText.length;
+        const charClasses = classifyLineChars(lineText);
+
+        const row = document.createElement('div');
+        row.className = 'code-line' + (app.activeExecLine === lineNo ? ' active-exec' : '');
+
+        const numEl = document.createElement('div');
+        numEl.className = 'line-num';
+        numEl.textContent = String(lineNo);
+        row.appendChild(numEl);
+
+        const content = document.createElement('div');
+        content.className = 'line-content';
+
+        // Tap anywhere on empty space of a line -> place cursor at end of that line
+        content.addEventListener('click', (ev) => {
+          if (ev.target === content) {
+            app.cursor = lineEnd;
+            renderCodeViewer();
+          }
+        });
+
+        for (let c = 0; c < lineText.length; c++) {
+          const absPos = lineStart + c;
+          if (!app.isRunning && app.cursor === absPos) {
+            const caret = document.createElement('span');
+            caret.className = 'caret';
+            content.appendChild(caret);
+          }
+          const span = document.createElement('span');
+          span.className = `char-slot ${charClasses[c]}`;
+          span.textContent = lineText[c];
+          span.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            // Place cursor right after tapped character for natural finger tapping
+            app.cursor = absPos + 1;
+            renderCodeViewer();
+          });
+          content.appendChild(span);
+        }
+
+        // Caret at end of this line
+        if (!app.isRunning && app.cursor === lineEnd) {
+          const caret = document.createElement('span');
+          caret.className = 'caret';
+          content.appendChild(caret);
+        }
+
+        row.appendChild(content);
+        dom.codeViewer.appendChild(row);
+        globalOffset = lineEnd + 1; // +1 for '\n'
+      });
+
+      updateLineLimitPill();
+    }
+
+    function pushUndo() {
+      app.undoStack.push({ code: app.code, cursor: app.cursor });
+      if (app.undoStack.length > 80) app.undoStack.shift();
+    }
+
+    function saveCurrentCode() {
+      save.codes[app.levelId] = app.code;
+      persistSave();
+    }
+
+    /**
+     * Inserts real Python text cleanly at the current cursor with smart spacing.
+     */
+    function insertSmartChip(chipSpec) {
+      if (app.isRunning) return;
+      pushUndo();
+
+      const before = app.code.slice(0, app.cursor);
+      const after = app.code.slice(app.cursor);
+      let text = chipSpec.insert;
+
+      // Avoid double spaces when chips insert leading/trailing spaces
+      if (chipSpec.spaceBefore && before.length > 0 && !before.endsWith(' ') && !before.endsWith('\n') && !before.endsWith('(')) {
+        text = ' ' + text;
+      }
+      if (chipSpec.spaceAfter && !after.startsWith(' ')) {
+        text = text + ' ';
+      }
+
+      // Smart auto-indent when pressing Enter right after a colon (:)
+      if (chipSpec.action === 'newline') {
+        const lastLineStart = before.lastIndexOf('\n') + 1;
+        const currentLine = before.slice(lastLineStart);
+        const currentIndent = (currentLine.match(/^ */) || [''])[0];
+        if (currentLine.trimEnd().endsWith(':')) {
+          text = '\n' + currentIndent + '    ';
+        } else {
+          text = '\n' + currentIndent;
+        }
+      }
+
+      app.code = before + text + after;
+      app.cursor = before.length + text.length;
+      saveCurrentCode();
+      playChime(540, 0.04, 'sine', 0.05);
+      renderCodeViewer();
+    }
+
+    function doBackspace() {
+      if (app.isRunning || app.cursor <= 0) return;
+      pushUndo();
+
+      const before = app.code.slice(0, app.cursor);
+      const after = app.code.slice(app.cursor);
+
+      // If deleting a 4-space indent at line start, remove all 4 spaces in one tap
+      const lineStart = before.lastIndexOf('\n') + 1;
+      const onLine = before.slice(lineStart);
+      let delCount = 1;
+      if (onLine.length >= 4 && /^ +$/.test(onLine) && onLine.length % 4 === 0) {
+        delCount = 4;
+      }
+
+      app.code = before.slice(0, before.length - delCount) + after;
+      app.cursor -= delCount;
+      saveCurrentCode();
+      playChime(320, 0.04, 'sine', 0.05);
+      renderCodeViewer();
+    }
+
+    function doUndo() {
+      if (app.isRunning || app.undoStack.length === 0) return;
+      const prev = app.undoStack.pop();
+      app.code = prev.code;
+      app.cursor = prev.cursor;
+      saveCurrentCode();
+      playChime(380, 0.05, 'sine', 0.05);
+      renderCodeViewer();
+    }
+
+    /**
+     * Renders the 3-row tap-to-build chip deck with level-specific quoted string chips.
+     */
+    function renderChipDeck(level) {
+      const row1 = [
+        { label: 'print', insert: 'print', cls: 'fn' },
+        { label: '(', insert: '(', cls: 'op' },
+        { label: ')', insert: ')', cls: 'op' },
+        ...level.stringChips.map((s) => ({ label: s, insert: s, cls: 'str' })),
+        { label: 'for', insert: 'for', cls: 'kw', spaceAfter: true },
+        { label: '_', insert: '_', cls: 'var' },
+        { label: 'in', insert: 'in', cls: 'kw', spaceBefore: true, spaceAfter: true },
+        { label: 'range', insert: 'range', cls: 'fn' },
+        { label: 'if', insert: 'if', cls: 'kw', spaceAfter: true },
+        { label: 'else', insert: 'else', cls: 'kw' },
+        { label: ':', insert: ':', cls: 'op' }
+      ];
+
+      const row2 = [
+        { label: 'camels', insert: 'camels', cls: 'var' },
+        { label: 'sacks', insert: 'sacks', cls: 'var' },
+        { label: 'coins', insert: 'coins', cls: 'var' },
+        { label: 'total', insert: 'total', cls: 'var' },
+        { label: 'n', insert: 'n', cls: 'var' },
+        { label: '=', insert: '=', cls: 'op', spaceBefore: true, spaceAfter: true },
+        { label: '+', insert: '+', cls: 'op', spaceBefore: true, spaceAfter: true },
+        { label: '-', insert: '-', cls: 'op', spaceBefore: true, spaceAfter: true },
+        { label: '*', insert: '*', cls: 'op', spaceBefore: true, spaceAfter: true }
+      ];
+
+      const row3 = [
+        ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => ({ label: String(d), insert: String(d), cls: 'num' })),
+        { label: '↵', insert: '\n', cls: 'edit', action: 'newline' },
+        { label: '⇥', insert: '    ', cls: 'edit' },
+        { label: '⌫', cls: 'edit', action: 'backspace' },
+        { label: '↶', cls: 'edit', action: 'undo' }
+      ];
+
+      function mountRow(container, chips) {
+        container.innerHTML = '';
+        chips.forEach((chip) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `chip ${chip.cls}`;
+          btn.textContent = chip.label;
+          btn.addEventListener('click', () => {
+            if (chip.action === 'backspace') doBackspace();
+            else if (chip.action === 'undo') doUndo();
+            else insertSmartChip(chip);
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      // Age 6+: only show chips the child has met so far (this level and earlier ones),
+      // and only the variables this level actually has.
+      const seenCode = LEVELS.filter((l) => l.id <= level.id).map((l) => l.referenceSolution).join('\n');
+      const ownCode = level.referenceSolution + '\n' + (level.startingCode || '') + '\n' + Object.keys(level.presetVars).join(' ');
+      const isWord = (t) => /^[A-Za-z_]+$/.test(t);
+      const has = (code, t) => isWord(t) ? new RegExp(`(^|[^A-Za-z_])${t}([^A-Za-z_]|$)`).test(code) : code.includes(t);
+      const ALWAYS = new Set(['print', '(', ')']);
+      const VARS = new Set(['camels', 'sacks', 'coins', 'total', 'n']);
+      const visible = (chip) => {
+        if (chip.action || chip.cls === 'num' || chip.cls === 'str' || ALWAYS.has(chip.insert)) return true;
+        if (chip.insert === '    ') return has(seenCode, ':');
+        if (VARS.has(chip.insert)) return has(ownCode, chip.insert);
+        return has(seenCode, chip.insert);
+      };
+
+      mountRow(dom.chipRow1, row1.filter(visible));
+      mountRow(dom.chipRow2, row2.filter(visible));
+      mountRow(dom.chipRow3, row3.filter(visible));
+    }
+
+    /* =========================================================================
+       11. 3-STEP HINTS (NUDGE -> EXAMPLE -> ANSWER)
+       ========================================================================= */
+    function renderHintDrawer() {
+      if (app.hintStep === 0) {
+        dom.hintDrawer.classList.remove('open');
+        return;
+      }
+      const t = tr();
+      const hints = t.levels[app.levelId].hints;
+      const rawHint = hints[app.hintStep - 1] || '';
+
+      dom.hintStepLabel.textContent = `💡 ${t.hintStep(app.hintStep)}`;
+      dom.hintContent.innerHTML = '';
+
+      if (rawHint.includes('\n')) {
+        const [lead, ...rest] = rawHint.split('\n');
+        const p = document.createElement('div');
+        p.textContent = lead;
+        const code = document.createElement('div');
+        code.className = 'hint-code-snip';
+        code.textContent = rest.join('\n');
+        dom.hintContent.appendChild(p);
+        dom.hintContent.appendChild(code);
+      } else {
+        dom.hintContent.textContent = rawHint;
+      }
+
+      dom.hintDrawer.classList.add('open');
+    }
+
+    function advanceHint() {
+      app.hintStep = app.hintStep < 3 ? app.hintStep + 1 : 1;
+      if (app.hintStep === 3) {
+        app.usedAnswerHint = true;
+      }
+      playChime(600, 0.06);
+      renderHintDrawer();
+    }
+
+    /* =========================================================================
+       12. EXECUTION, HIDDEN RANDOM TEST CASE CHECKING & STAR RATING
+       ========================================================================= */
+    function formatPyError(err) {
+      const errs = tr().errors;
+      const fn = errs[err.codeKey] || errs.badSyntax;
+      return fn(err.line || 1, err.extra || '');
+    }
+
+    function setRunningUI(running) {
+      app.isRunning = running;
+      dom.runBtn.disabled = running;
+      dom.stopBtn.disabled = !running;
+      if (!running) {
+        app.activeExecLine = null;
+        renderCodeViewer();
+      }
+    }
+
+    function stopExecution() {
+      if (app.runController) {
+        app.runController.aborted = true;
+      }
+      if (app.isRunning) {
+        setRunningUI(false);
+        herdClass('remove', 'walking');
+        setFeedback('neutral', '🐪', tr().stoppedMsg);
+      }
+    }
+
+    async function runLevelProgram() {
+      if (app.isRunning) return;
+      const t = tr();
+      const level = getLevel(app.levelId);
+      const codeLines = countCodeLines(app.code);
+
+      resetSceneVisuals();
+
+      if (codeLines === 0) {
+        animateFriendlyShake();
+        setFeedback('warn', '🐪', t.emptyCode);
+        return;
+      }
+
+      // Check loop-level line limit before running
+      if (level.maxLines && codeLines > level.maxLines) {
+        animateFriendlyShake();
+        setFeedback('warn', '🐪', t.tooManyLines(level.maxLines));
+        return;
+      }
+
+      // Parse Python AST first
+      let ast;
+      try {
+        ast = parsePython(app.code);
+      } catch (err) {
+        animateFriendlyShake();
+        const msg = err instanceof PyError ? formatPyError(err) : t.errors.badSyntax(1);
+        setFeedback('warn', '🐪', msg);
+        return;
+      }
+
+      // Build 3-4 distinct random test cases (Case 1 matches displayed cargo)
+      const cases = buildTestCases(level, app.previewVars);
+      const gemStatuses = new Array(cases.length).fill('idle');
+      renderTestGems(level, gemStatuses);
+
+      const controller = { aborted: false };
+      app.runController = controller;
+      setRunningUI(true);
+      setFeedback('neutral', '🐪', t.runningMsg);
+
+      let printStep = 0;
+
+      // ---------- TEST CASE 1: ANIMATED ON THE DESERT STAGE ----------
+      let res1;
+      try {
+        res1 = await executePython(ast, cases[0], {
+          animated: true,
+          delayMs: 420,
+          controller,
+          onLine: (lineNo) => {
+            app.activeExecLine = lineNo;
+            renderCodeViewer();
+          },
+          onPrint: (val) => {
+            printStep++;
+            dom.speechBubble.classList.add('visible');
+            const lineEl = document.createElement('div');
+            lineEl.className = 'bubble-line';
+            lineEl.textContent = val;
+            dom.speechBubble.appendChild(lineEl);
+            dom.speechBubble.scrollTop = dom.speechBubble.scrollHeight;
+            animateCaravanStep(printStep, val);
+          },
+          onAssign: (varName, val) => {
+            spawnSceneFX(`${VAR_EMOJI[varName] || '✨'}${val}`, 44, 42);
+            playChime(490, 0.06, 'sine', 0.06);
+          }
+        });
+      } catch (err) {
+        if (controller.aborted) return;
+        setRunningUI(false);
+        gemStatuses[0] = 'fail';
+        renderTestGems(level, gemStatuses);
+        animateFriendlyShake();
+        const msg = err instanceof PyError ? formatPyError(err) : t.errors.badSyntax(1);
+        setFeedback('warn', '🐪', msg);
+        return;
+      }
+
+      if (controller.aborted) return;
+
+      const pass1 = level.checker(res1.outputs, res1.env, codeLines, cases[0]);
+      if (!pass1) {
+        setRunningUI(false);
+        gemStatuses[0] = 'fail';
+        renderTestGems(level, gemStatuses);
+        animateFriendlyShake();
+        const expStr = level.expected(cases[0]).join(', ');
+        const gotStr = res1.outputs.length ? res1.outputs.join(', ') : t.nothingPrinted;
+        setFeedback('warn', '🐪', t.mismatchFirst(expStr, gotStr));
+        return;
+      }
+
+      // Case 1 passed! Light up Gem 1
+      gemStatuses[0] = 'pass';
+      renderTestGems(level, gemStatuses);
+      playChime(660, 0.08, 'triangle');
+
+      // ---------- HIDDEN TEST CASES 2..N: FAST VERIFICATION ----------
+      for (let i = 1; i < cases.length; i++) {
+        if (controller.aborted) return;
+        setFeedback('neutral', '💎', t.testingHidden(i + 1, cases.length));
+        await new Promise((r) => setTimeout(r, 180));
+        if (controller.aborted) return;
+
+        let resN;
+        try {
+          resN = await executePython(ast, cases[i], { animated: false, controller });
+        } catch (err) {
+          setRunningUI(false);
+          gemStatuses[i] = 'fail';
+          renderTestGems(level, gemStatuses);
+          animateFriendlyShake();
+          const msg = err instanceof PyError ? formatPyError(err) : t.errors.badSyntax(1);
+          setFeedback('warn', '🐪', msg);
+          return;
+        }
+
+        const passedN = level.checker(resN.outputs, resN.env, codeLines, cases[i]);
+        if (!passedN) {
+          setRunningUI(false);
+          gemStatuses[i] = 'fail';
+          renderTestGems(level, gemStatuses);
+          animateFriendlyShake();
+          const expStr = level.expected(cases[i]).join(', ');
+          const gotStr = resN.outputs.length ? resN.outputs.join(', ') : t.nothingPrinted;
+          const varsStr = formatVarsInline(cases[i]);
+          setFeedback('warn', '🐪', varsStr
+            ? t.mismatchHidden(i + 1, varsStr, expStr, gotStr)
+            : t.mismatchFirst(expStr, gotStr));
+          return;
+        }
+
+        gemStatuses[i] = 'pass';
+        renderTestGems(level, gemStatuses);
+        playChime(660 + i * 70, 0.08, 'triangle');
+      }
+
+      // ---------- ALL TEST CASES PASSED! COMPUTE 1-3 STARS ----------
+      setRunningUI(false);
+      animateCaravanVictory();
+
+      const usedConcept = level.conceptCheck(app.code);
+      let earnedStars = 3;
+      let reason = t.star3Reason;
+      if (app.usedAnswerHint) {
+        earnedStars = 1;
+        reason = t.star1Reason;
+      } else if (!usedConcept) {
+        earnedStars = 2;
+        reason = t.star2Reason;
+      }
+
+      if ((save.stars[level.id] || 0) < earnedStars) {
+        save.stars[level.id] = earnedStars;
+        persistSave();
+      }
+
+      setFeedback('ok', '✨', reason);
+
+      // Show Victory Modal after brief celebration walk
+      setTimeout(() => {
+        if (app.screen !== 'level') return;
+        const isLast = level.id === LEVELS.length;
+        dom.winTitle.textContent = isLast ? t.winTitleAll : t.winTitle;
+        dom.winStars.textContent = '⭐'.repeat(earnedStars) + '☆'.repeat(3 - earnedStars);
+        dom.winReason.textContent = reason;
+        dom.winNextBtn.style.display = isLast ? 'none' : 'inline-flex';
+        dom.winModal.classList.add('open');
+      }, 650);
+    }
+
+    /* =========================================================================
+       13. EVENT LISTENERS & INITIALIZATION
+       ========================================================================= */
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        save.lang = btn.dataset.lang;
+        persistSave();
+        stopSpeech();
+        playChime(580, 0.05);
+        updateGlobalUI();
+      });
+    });
+
+    dom.backMapBtn.addEventListener('click', () => {
+      playChime(420, 0.05);
+      showScreen('map');
+    });
+
+    dom.speakBtn.addEventListener('click', speakCurrentTask);
+    dom.runBtn.addEventListener('click', runLevelProgram);
+    dom.stopBtn.addEventListener('click', stopExecution);
+
+    dom.resetBtn.addEventListener('click', () => {
+      stopExecution();
+      const level = getLevel(app.levelId);
+      pushUndo();
+      app.code = level.startingCode;
+      app.cursor = app.code.length;
+      app.previewVars = samplePresetVars(level);
+      saveCurrentCode();
+      renderCargoVars();
+      renderCodeViewer();
+      resetSceneVisuals();
+      renderTestGems(level);
+      setFeedback('neutral', '🐪', tr().resetMsg);
+      playChime(360, 0.06);
+    });
+
+    dom.cursorLeftBtn.addEventListener('click', () => {
+      if (app.isRunning) return;
+      app.cursor = Math.max(0, app.cursor - 1);
+      renderCodeViewer();
+    });
+
+    dom.cursorRightBtn.addEventListener('click', () => {
+      if (app.isRunning) return;
+      app.cursor = Math.min(app.code.length, app.cursor + 1);
+      renderCodeViewer();
+    });
+
+    dom.hintBtn.addEventListener('click', advanceHint);
+    dom.closeHintBtn.addEventListener('click', () => {
+      dom.hintDrawer.classList.remove('open');
+    });
+
+    dom.winMapBtn.addEventListener('click', () => {
+      dom.winModal.classList.remove('open');
+      showScreen('map');
+    });
+
+    dom.winNextBtn.addEventListener('click', () => {
+      dom.winModal.classList.remove('open');
+      openLevel(Math.min(LEVELS.length, app.levelId + 1));
+    });
+
+    // Warm up speechSynthesis voices list on browsers that load voices asynchronously
+    if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
+    }
+
+    // Boot directly onto the Silk Road City Map
+    showScreen('map');
+  })();
+  </script>
+</body>
+</html>
