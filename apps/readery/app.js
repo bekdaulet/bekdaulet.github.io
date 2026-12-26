@@ -177,7 +177,7 @@
       <button class="btn" id="sok" style="margin-top:18px">Save</button>
       <button class="btn alt" id="sfam" style="margin-top:10px;background:#fff">${link() ? 'Family link' : 'Add family link'}</button>
       <button class="btn alt" id="ssw" style="margin-top:10px;background:#fff">Switch reader</button>
-      <p class="soft" style="font-size:13px;margin-top:16px">Page Trek ${A && A.appVersion ? esc(A.appVersion()) : ''} Texts are public domain books prepared by the volunteers of Project Gutenberg (gutenberg.org). Fonts: Andika and Literata, SIL Open Font License.</p>`);
+      <p class="soft" style="font-size:13px;margin-top:16px">Readery ${A && A.appVersion ? esc(A.appVersion()) : ''} Texts are public domain books prepared by the volunteers of Project Gutenberg (gutenberg.org). Fonts: Andika and Literata, SIL Open Font License.</p>`);
     $$('.faces button', d).forEach(b => { b.onclick = () => { av = b.dataset.f; $$('.faces button', d).forEach(x => x.setAttribute('aria-pressed', x === b)); }; });
     $('#sok').onclick = () => { const n = $('#snm').value.trim(); if (!n) return $('#snm').focus(); Object.assign(me(), { name: n, avatar: av, ts: Date.now() }); touch(); closeSheet(); show(tab); sync(); };
     $('#sfam').onclick = () => familySheet();
@@ -402,5 +402,5 @@
   if (!A && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   lib().then(async () => { if (me()) { go('today'); syncAndShow(); } else { if (link()) await Promise.race([sync(), new Promise(r => setTimeout(r, 6000))]); welcome(); } })
-    .catch(() => { $('#app').innerHTML = '<h1>Page Trek could not start</h1><p>Check the internet connection and open the app again.</p>'; });
+    .catch(() => { $('#app').innerHTML = '<h1>Readery could not start</h1><p>Check the internet connection and open the app again.</p>'; });
 })();

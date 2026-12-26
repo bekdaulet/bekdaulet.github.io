@@ -1,4 +1,4 @@
-// Page Trek: rules of the challenge. Pure functions, no DOM, so tests/verify.mjs can run them.
+// Readery: rules of the challenge. Pure functions, no DOM, so tests/verify.mjs can run them.
 (function (root) {
   'use strict';
   const WORDS_PER_PAGE = 250;   // one "page" is the same amount of text on every phone and font size
