@@ -98,7 +98,7 @@ button:hover{border-color:#5a6874}
   <canvas id="map" width="300" height="300" hidden aria-label="Moving map"></canvas>
   <div id="toast"></div>
   <div id="stick"><div id="knob"></div></div>
-  <div id="tbox"><div class="col"><button id="trimUp" aria-label="Trim up">] ▲</button><button id="trimDown" aria-label="Trim down">[ ▼</button></div><div class="col"><button id="tFd">Flaps ▼</button><button id="tFu">Flaps ▲</button><button id="tBr">Brake</button></div><div class="col"><button id="tRl">◀ Q</button><button id="tRr">E ▶</button></div><input id="thr" type="range" min="0" max="100" value="0" aria-label="Throttle"></div>
+  <div id="tbox"><div class="col"><button id="tGear">G</button><button id="trimUp" aria-label="Trim up">] ▲</button><button id="trimDown" aria-label="Trim down">[ ▼</button></div><div class="col"><button id="tFd">Flaps ▼</button><button id="tFu">Flaps ▲</button><button id="tBr">Brake</button></div><div class="col"><button id="tRl">◀ Q</button><button id="tRr">E ▶</button></div><input id="thr" type="range" min="0" max="100" value="0" aria-label="Throttle"></div>
   <div class="overlay" id="menu" hidden><div class="box"><h2 id="mT">Qyran</h2><p id="mTag"></p><div class="grid" id="mGrid"></div><p id="mFact" style="margin:14px 0 0;font-size:15px"></p></div></div>
   <div class="overlay" id="help" hidden><div class="box"><h2 id="hT">Controls</h2><div class="keys" id="hK"></div><p id="hNote" style="margin-top:12px"></p><button id="hClose">OK</button></div></div>
   <div id="load">Loading the world…</div>
@@ -6250,6 +6250,7 @@ function makeLandmarks(THREE) {
 </script>
 <script>
 const QWEN={"missions": [{"id": "m1", "title_en": "Taxi and Takeoff", "title_kk": "Жолақпен жүру және ұшып көтерілу", "goal_en": "Line up on runway 27, take off, climb and fly straight towards the lake.", "goal_kk": "27-жолаққа шығып, ұшып көтеріл, биіктік жинап, көлге қарай түзу ұш.", "steps": [{"cond": "on_ground == true && ias_kt < 5", "en": "Full throttle now. Hold the yoke straight with the centre mark and keep the runway centreline with the rudder pedals.", "kk": "Газды толық бер. Штурвалды ортаңғы белгісі бойынша түзу ұста, ал руль педальдарымен жолақтың орта сызығымен жүр."}, {"cond": "on_ground == true && ias_kt >= 55", "en": "At 55 knots, pull back gently — the airplane lifts by itself. Do not yank the yoke.", "kk": "55 түйінде штурвалды ақырын өзіңе тарт — ұшақ өзі көтеріледі. Оны жұлқып тартпа."}, {"cond": "on_ground==false && agl_ft>=100 && ias_kt>=63 && ias_kt<=86", "en": "Lift-off! Keep 74 knots — that is our best climb speed — and let the runway fall behind.", "kk": "Көтерілдік! Жылдамдықты 74 түйінде ұста — бұл көтерілуге ең тиімді жылдамдық, ал жолақ артта қала берсін."}, {"cond": "agl_ft >= 300 && flaps > 0", "en": "Positive rate, so flaps up. Wings level, eyes outside, trim a little.", "kk": "Көтеріліп барамыз, енді қанат қақпақшаларын жина. Қанатты түзу ұста, сыртқа қара, триммерді аздап ретте."}, {"cond": "agl_ft>=500 && ias_kt>=63 && ias_kt<=86", "en": "Good takeoff. Keep 74 knots and fly straight over the water.", "kk": "Жақсы көтерілдің! 74 түйін жылдамдықты сақтап, судың үстімен түзу ұш."}]}, {"id": "m2", "title_en": "Climb and Level Off at 3000 Feet", "title_kk": "3000 футқа көтеріліп, түзу ұшуға шығу", "goal_en": "Climb at 74 knots and level off smoothly at 3000 feet.", "goal_kk": "74 түйін жылдамдықпен көтеріліп, 3000 фут биіктікте жайлап түзу ұшуға шық.", "steps": [{"cond": "true", "en": "Keep 74 knots and let it climb. Watch the airspeed, not the horizon.", "kk": "74 түйін жылдамдықты сақта, ұшақ биіктей берсін. Көкжиекке емес, жылдамдық көрсеткішіне қара."}, {"cond": "alt_ft >= 2700 && vs_fpm > 0", "en": "Almost there. Ease the power back a little and get ready to level off.", "kk": "Жақындап қалдық. Газды аздап азайтып, түзу ұшуға дайындал."}, {"cond": "alt_ft>=2850", "en": "Start lowering the nose now — we begin the roll-out before we reach 3000 feet.", "kk": "Енді тұмсықты біртіндеп түсіре баста — 3000 футқа жетпей-ақ түзу ұшуға көше бастаймыз."}, {"cond": "alt_ft>=2880 && alt_ft<=3150 && Math.abs(vs_fpm)<=150", "en": "Level at 3000 feet. Trim until your hands are light and set cruise power.", "kk": "3000 фут биіктікте түзу ұшуға шықтық. Штурвалға күш түспейтіндей етіп триммерді ретте, сосын қалыпты ұшу қуатын орнат."}]}, {"id": "m3", "title_en": "Turns to Headings", "title_kk": "Бағыт бойынша бұрылыстар", "goal_en": "Make a standard-rate turn to the right and roll out exactly on heading 360 (north).", "goal_kk": "Оңға стандартты бұрылыс жасап, дәл 360 (солтүстік) бағытында түзел.", "steps": [{"cond": "true", "en": "Wings level at 3000 feet, heading 270. Now turn right to heading 360 (north): roll into about 20 degrees of bank.", "kk": "Қанат түзу, биіктік 3000 фут, бағыт 270. Енді оңға, 360 бағытына (солтүстікке) бұрыл: қанатты шамамен 20 градусқа еңкейт."}, {"cond": "Math.abs(bank_deg)>=15 && Math.abs(bank_deg)<=30 && alt_ft>=2800", "en": "Good standard rate. Hold a little back pressure in the turn so the nose does not drop.", "kk": "Жақсы, стандартты бұрылыс. Бұрылыс кезінде тұмсық төмен түсіп кетпеуі үшін штурвалды аздап өзіңе тартып ұста."}, {"cond": "hdg_deg>=325 && hdg_deg<=352", "en": "Roll out as you reach the heading — start levelling about half the bank angle early.", "kk": "Керекті бағытқа жақындағанда қанатты түзей баста: еңкею бұрышының жартысындай қалғанда ертерек түзеле бер."}, {"cond": "Math.abs(bank_deg)<=6 && (hdg_deg>=350 || hdg_deg<=10) && alt_ft>=2800 && alt_ft<=3200", "en": "Nice turn — wings level and back at 3000 feet. Now try it the other way.", "kk": "Тамаша бұрылыс — қанат түзу, биіктік қайтадан 3000 фут. Енді екінші жаққа да бұрылып көр."}]}, {"id": "m4", "title_en": "Rings Along the River", "title_kk": "Өзен бойындағы сақиналардан өту", "goal_en": "Fly smoothly through the rings along the river without losing height.", "goal_kk": "Өзен бойындағы сақиналардан биіктікті жоғалтпай, бірқалыпты ұшып өт.", "steps": [{"cond": "true", "en": "Slow to about 80 knots and keep the wings level. Rings are much easier at a calm speed.", "kk": "Жылдамдықты шамамен 80 түйінге дейін азайтып, қанатты түзу ұста. Сақиналардан баяу, бірқалыпты жылдамдықпен өту әлдеқайда оңай."}, {"cond": "rings_left<=6", "en": "Follow the river, and look at the next ring, not the one you are flying through.", "kk": "Өзеннің бойымен ұшып, қазір өтіп жатқан сақинаға емес, келесі сақинаға қара."}, {"cond": "rings_left<=4", "en": "Small bank, small stick movements — aim for the middle of the ring.", "kk": "Қанатты аздап қана еңкейт, штурвалды сәл ғана қозға — сақинаның дәл ортасын көзде."}, {"cond": "rings_left<=2", "en": "Almost done. Stay smooth, breathe, and keep scanning outside.", "kk": "Аз қалды. Бірқалыпты ұш, еркін тыныс ал да, сыртты бақылай бер."}, {"cond": "rings_left==0", "en": "All rings! Wings level, add power and climb back to 3000 feet.", "kk": "Барлық сақинадан өттің! Қанатты түзеп, газды көбейтіп, қайтадан 3000 футқа көтеріл."}]}, {"id": "m5", "title_en": "Slow Flight and Stall Recovery", "title_kk": "Баяу ұшу және ағын үзілуінен шығу", "goal_en": "Practise slow flight high above the ground and recover from a stall.", "goal_kk": "Жерден биікте баяу ұшуға жаттық және ағын үзілуінен (STALL) дұрыс шық.", "steps": [{"cond": "true", "en": "Reduce power slowly and let the speed come down. Nose up a little, wings level.", "kk": "Газды біртіндеп азайт, жылдамдық төмендей берсін. Тұмсықты аздап көтеріп, қанатты түзу ұста."}, {"cond": "alt_ft>=2500 && ias_kt<=58 && pitch_deg>=3", "en": "Good slow flight: about 50 knots, nose high, a little power, feet flat on the floor. Now raise the nose a little more until the horn sounds and the wing stalls.", "kk": "Баяу ұшуың жақсы: шамамен 50 түйін, тұмсық жоғары, аздап газ, рульді баспа. Енді дабыл естіліп, қанаттағы ағын үзілгенше тұмсықты тағы сәл көтер."}, {"cond": "stalled==true", "en": "Stall! Push the nose down to stop the buffet, full power, wings level.", "kk": "Ағын үзілді! Діріл басылуы үшін тұмсықты төмен түсір, газды толық бер, қанатты түзеп ал."}, {"cond": "stalled==false && ias_kt>=55 && agl_ft>=500", "en": "The wing is flying again — now climb away at 70 knots and put the flaps up.", "kk": "Қанат қайтадан көтеру күшін алды — енді 70 түйінмен көтеріліп, қанат қақпақшаларын жина."}, {"cond": "ias_kt>=66 && vs_fpm>0 && stalled==false", "en": "Great recovery. Calm hands and the right order: nose, power, flaps, trim.", "kk": "Жағдайдан керемет шықтың! Сабырлы қимылдадың, әрекет реті де дұрыс: тұмсық, газ, қақпақшалар, триммер."}]}, {"id": "m6", "title_en": "Traffic Pattern and Landing on 27", "title_kk": "Әуеайлақ айналымы және 27-жолаққа қону", "goal_en": "Fly the circuit around the field and land smoothly on runway 27.", "goal_kk": "Әуеайлақты айналып ұшып, 27-жолаққа жұмсақ қон.", "steps": [{"cond": "true", "en": "You are on the downwind leg, 1000 feet above the field, with the runway on your left. Flaps one and 70 knots.", "kk": "Сен айналымның қарама-қарсы түзуіндесің: әуеайлақтан 1000 фут биіктікте, жолақ сол жағыңда. Қанат қақпақшаларын 1-сатыға түсір, жылдамдық — 70 түйін."}, {"cond": "flaps>=1 && ias_kt>=58 && ias_kt<=80", "en": "Flaps one, 65 knots, and keep the runway numbers in sight all the time.", "kk": "Қанат қақпақшалары 1-сатыда, жылдамдық — 65 түйін. Жолақ басындағы сандарды үнемі көзден таса қылма."}, {"cond": "(hdg_deg>=320 || hdg_deg<=40) && agl_ft<=1300", "en": "Base leg. Flaps two, power back a little, and start a gentle descent of about 500 feet per minute.", "kk": "Бүйірлік түзу. Қақпақшаларды 2-сатыға түсір, газды сәл азайтып, минутына шамамен 500 фут жылдамдықпен жайлап төмендей баста."}, {"cond": "hdg_deg>=240 && hdg_deg<=300 && dist_rwy_m<=4000", "en": "Final for runway 27. Flaps three, 60 to 65 knots, aim for the numbers and use only small corrections.", "kk": "27-жолаққа соңғы түзу. Қақпақшаларды 3-сатыға түсір, жылдамдық 60–65 түйін, жолақ басындағы сандарды көздеп ұш, тек аздаған түзетулер жаса."}, {"cond": "agl_ft<=60 && dist_rwy_m<=250", "en": "Over the runway: power to idle, hold it just off the ground and let it settle.", "kk": "Жолақтың үстіндесің: газды толық азайт, ұшақты жерден сәл ғана жоғары ұста — өзі жайлап қонады."}, {"cond": "on_ground==true && dist_rwy_m<=40", "en": "Touch down gently on the centreline, keep it straight with the rudder, then lower the nose.", "kk": "Жолақтың орта сызығына жайлап қон, рульмен түзу ұста, сосын тұмсықты біртіндеп түсір."}, {"cond": "on_ground==true && gs_kt<=5 && dist_rwy_m<=40", "en": "Soft landing! Brakes gently, and you are stopped on the runway.", "kk": "Жұмсақ қондың! Тежегішті жайлап бас — міне, жолақта тоқтадың."}]}, {"id": "m7", "title_en": "Mountain Valley Flight and Return", "title_kk": "Тау аңғарымен ұшу және оралу", "goal_en": "Fly up the valley with plenty of clearance, then climb and come home to land.", "goal_kk": "Аңғарды бойлай жерден қауіпсіз биіктікте ұш, сосын көтеріліп әуеайлаққа оралып қон.", "steps": [{"cond": "true", "en": "Head south, but stay at 3000 feet or higher until you are well inside the valley.", "kk": "Оңтүстікке бағыт ал, бірақ аңғардың ішіне толық енгенше 3000 футтан төмен түспе."}, {"cond": "agl_ft>=1200 && hdg_deg>=140 && hdg_deg<=220 && dist_rwy_m>=6000", "en": "Now follow the valley, but keep at least 1500 feet under the wings and slow to 90 knots.", "kk": "Енді аңғарды бойлай ұш, бірақ жерден кемінде 1500 фут биіктікті сақта да, 90 түйінге дейін баяула."}, {"cond": "dist_rwy_m>=11000", "en": "Climb well before you turn — the ground gets higher ahead of us.", "kk": "Бұрылмас бұрын биігірек көтеріліп ал — алда жер одан әрі биіктей түседі."}, {"cond": "(hdg_deg<=40 || hdg_deg>=320) && dist_rwy_m>=8000", "en": "Heading home. Keep climbing and stay on the safe side of the ridge.", "kk": "Енді үйге қарай ұшамыз. Көтеріле бер және жотадан қауіпсіз қашықтықта ұш."}, {"cond": "dist_rwy_m<=4000", "en": "Field in sight — join the circuit for 27 at 1000 feet and slow to 65 knots.", "kk": "Әуеайлақ көрініп тұр. 27-жолақтың айналымына кір: биіктік 1000 фут, жылдамдықты 65 түйінге дейін азайт."}]}], "tips": [{"en": "Fly with your eyes outside; look at the instruments only for a moment.", "kk": "Көзің сыртта болсын, аспаптарға тек бір сәт қана қарап тексер."}, {"en": "Airspeed is the first thing to protect — slow air is what makes a wing stop flying.", "kk": "Ең алдымен жылдамдықты сақта: жылдамдық тым азайса, қанат көтеру күшін жоғалтады."}, {"en": "Look where you want to go, not at the thing you want to avoid.", "kk": "Айналып өткің келетін нәрсеге емес, барғың келетін жаққа қара."}, {"en": "Use small stick movements, then wait — the airplane answers a moment later.", "kk": "Штурвалды сәл ғана қозға, сосын күт — ұшақ бір сәттен кейін әрекет етеді."}, {"en": "Power makes you go up or down; the yoke sets the speed.", "kk": "Газ көтерілу мен төмендеуді, ал штурвал жылдамдықты реттейді."}, {"en": "Trim the airplane so it flies straight without your hands.", "kk": "Ұшақ штурвалды ұстамасаң да түзу ұшатындай етіп триммерді ретте."}, {"en": "Before every turn, look up, down and over each shoulder for other airplanes.", "kk": "Әр бұрылыстан бұрын жоғары, төмен, екі жағың мен артыңа қарап, басқа ұшақ бар-жоғын тексер."}, {"en": "Come into every landing at the same 65 knots — same speed, same landing.", "kk": "Әр қонуға үнемі 65 түйін жылдамдықпен кел — жылдамдық бірдей болса, қону да бірдей болады."}], "praise": [{"en": "Beautiful — that was smooth as glass!", "kk": "Керемет — айнадай тегіс ұштың!"}, {"en": "Perfectly level. That is exactly where you should be.", "kk": "Тамаша түзелдің! Дәл осы жерде болуың керек."}, {"en": "That landing was soft — well done!", "kk": "Өте жұмсақ қондың — жарайсың!"}, {"en": "You kept the airspeed safe. That is a real pilot's habit.", "kk": "Жылдамдықты қауіпсіз деңгейде ұстадың — бұл нағыз ұшқыштың дағдысы."}, {"en": "Great recovery: calm hands and the right order.", "kk": "Жағдайдан керемет шықтың: сабырлы қимылдадың, әрекет реті де дұрыс."}, {"en": "You flew the whole circuit by yourself — I am so happy for you.", "kk": "Бүкіл айналымды өзің ұшып өттің — сен үшін өте қуаныштымын!"}], "warnings": {"stall": {"en": "Stall! Push the nose down, full power, wings level, then climb away.", "kk": "Ағын үзілді! Тұмсықты төмен түсір, газды толық бер, қанатты түзеп, сосын көтеріл."}, "overspeed": {"en": "Too fast! Ease the nose up a little and take power off — do not pull hard.", "kk": "Тым жылдам! Тұмсықты аздап көтеріп, газды азайт — бірақ штурвалды қатты тартпа."}, "low_alt": {"en": "Too low! Add power, raise the nose gently and get away from the ground.", "kk": "Жер тым жақын! Газды көбейт, тұмсықты ақырын көтеріп, жерден биікте."}, "bank_steep": {"en": "Steep bank! Level the wings and check your altitude.", "kk": "Тым қатты еңкейдің! Қанатты түзеп, биіктікті тексер."}}};
+const HANDLING={"title": ["Flight school · Aircraft practice", "Ұшу мектебі · Ұшақпен жаттығу"], "loan": ["Try any of these planes for free. Each lesson starts in calm weather.", "Осы ұшақтардың кез келгенімен тегін ұшып көр. Әр сабақ тынық ауа райында басталады."], "depart": ["Takeoff and U-turn", "Ұшып көтерілу және кері бұрылу"], "land": ["Landing practice", "Қонуға жаттығу"], "roll": ["Full throttle. Keep straight with Q and E. At {vr} kt, gently pull back (↓).", "Газды толық бер. Q және E пернелерімен ұшақты түзу ұста. Жылдамдық {vr} түйінге жеткенде штурвалды өзіңе ақырын тарт (↓)."], "climb": ["Aim for 8° nose up. Hold {climb} kt and climb to 1,000 ft above the field.", "Тұмсықты 8° жоғары ұста. {climb} түйін жылдамдықты сақтап, әуеайлақтан 1000 фут биіктікке көтеріл."], "gear": ["Climbing steadily? Raise the landing gear with G.", "Ұшақ бірқалыпты көтеріліп жатыр ма? G пернесімен шассиді жина."], "clean": ["Raise the flaps one step at a time (V). Keep the wings level.", "Қанат қақпақшаларын бір-бір сатыдан жина (V). Қанатты түзу ұста."], "turn": ["Turn right (→) toward 090°. Bank about 20° and keep the nose up.", "Оңға (→) бұрылып, 090° бағытына шық. Қанатты шамамен 20°-қа еңкейт те, тұмсықты көтеріңкі ұста."], "wide": ["A big jet needs a wide turn. Bank 25° right (→) toward 090°. Keep climbing.", "Үлкен реактивті ұшаққа бұрылу үшін кең орын керек. Қанатты оңға (→) 25°-қа еңкейтіп, 090° бағытына бұрыл. Көтеріле бер."], "level": ["Level the wings (←). Hold 090° for three seconds.", "Қанатты түзе (←). 090° бағытын үш секунд бойы сақта."], "final": ["Aim between the white blocks. Keep {speed} kt. Use small pitch changes and adjust power to stay on the glide path.", "Ақ белгілердің ортасын көзде. {speed} түйін жылдамдықты сақта. Қону жолында қалу үшін тұмсықты сәл көтеріп не түсіріп, газды ретте."], "jet": ["Gear and flaps are set. Hold {speed} kt. Make small throttle changes early. Jet engines respond slowly.", "Шасси мен қанат қақпақшалары қонуға дайын. {speed} түйін жылдамдықты сақта. Газды алдын ала аздап ретте. Реактивті қозғалтқыш баяу әрекет етеді."], "flare": ["Wings level. Ease off the throttle and gently raise the nose to slow your descent.", "Қанатты түзе. Газды жайлап азайт та, төмендеуді баяулату үшін тұмсықты ақырын көтер."], "brake": ["Throttle to idle. Hold B to brake. Steer along the centreline with Q and E.", "Газды толық азайт. Тежеу үшін B пернесін басып тұр. Q және E пернелерімен орта сызықты бойлай жүр."], "retry": ["You missed the runway. Restart to try again (R).", "Жолаққа қона алмадың. Тағы байқап көру үшін қайта баста (R)."], "complete": ["Well flown! Choose another lesson.", "Тамаша ұштың! Басқа сабақты таңда."], "left": ["Steer left", "Солға бұрыл"], "right": ["Steer right", "Оңға бұрыл"], "high": ["High", "Биік"], "low": ["Low", "Төмен"], "path": ["On glide path", "Қону жолындасың"], "slow": ["Add power", "Газды көбейт"], "fast": ["Reduce power", "Газды азайт"]};
 const TUT=[{"id": "a1", "en": "Welcome to flight school, we learn to fly step by step. On info steps press Enter or the Next button, and action steps move on by themselves.", "kk": "Ұшу мектебіне қош келдің! Ұшуды қадам-қадаммен үйренеміз. Түсіндірме қадамдарында Enter немесе «Әрі қарай» батырмасын бас, ал тапсырма қадамдары орындалған соң өзі ауысады."}, {"id": "a2", "en": "Press the C key to change the camera view: chase view, cockpit view or control tower. Press C now.", "kk": "C пернесімен камераны ауыстыруға болады: сырттан көрініс, кабина немесе диспетчерлік мұнара. Қазір C пернесін бас."}, {"id": "a3", "en": "The airspeed indicator is the top-left gauge, and it shows our speed through the air in knots. We take off at about 55 knots, climb at 75 and cruise at about 100.", "kk": "Сол жақ жоғарғы аспап — жылдамдық көрсеткіші. Ол ауаға қатысты жылдамдықты түйінмен көрсетеді: шамамен 55 түйінде жерден көтерілеміз, 75 түйінмен биіктейміз, әдетте 100 түйінмен ұшамыз."}, {"id": "a4", "en": "The attitude indicator in the top middle shows blue sky and brown ground. The little orange aircraft shows where the nose points and how much the wings are tilted, the bank.", "kk": "Жоғарғы ортадағы аспап — авиагоризонт. Көк түс — аспан, қоңыр түс — жер. Кішкентай қызғылт сары ұшақ тұмсықтың қайда қарағанын және қанаттың қаншалықты еңкейгенін көрсетеді."}, {"id": "a5", "en": "The altimeter on the top right shows our height above sea level in feet. The long needle is hundreds and the short needle is thousands, and our airfield is at 1640 feet.", "kk": "Оң жақ жоғарғы аспап — биіктік өлшегіш. Ол теңіз деңгейінен биіктікті футпен көрсетеді: ұзын тілі — жүздіктер, қысқа тілі — мыңдықтар. Біздің әуеайлақ 1640 фут биіктікте."}, {"id": "a6", "en": "The turn coordinator at the bottom left shows how fast we turn. The little ball should stay in the middle, and the Helper button moves the rudder for you to keep it centred.", "kk": "Сол жақ төменгі аспап — бұрылыс көрсеткіші. Ол қаншалықты жылдам бұрылып жатқанымызды көрсетеді. Кішкентай шар ортада тұруы керек, ал «Көмекші» батырмасы рульді өзі басқарып, оны ортада ұстайды."}, {"id": "a7", "en": "The heading indicator at the bottom middle is our compass: N is 0 for north, E is 90 for east, S is 180 and W is 270 for west. Runway 27 points west, 270.", "kk": "Төменгі ортадағы аспап — бағыт көрсеткіші, яғни компас: N — 0, солтүстік; E — 90, шығыс; S — 180, оңтүстік; W — 270, батыс. 27-жолақ батысқа, 270-ке қарайды."}, {"id": "a8", "en": "The vertical speed indicator at the bottom right shows climbing or descending in hundreds of feet per minute. Up means we are climbing.", "kk": "Оң жақ төменгі аспап — тік жылдамдық көрсеткіші. Ол минутына неше жүз фут көтеріліп не төмендеп жатқанымызды көрсетеді. Тілі жоғары қараса, биіктеп барамыз."}, {"id": "a9", "en": "On the right you see engine RPM, the throttle lever position, the flaps position and the red STALL light. The STALL light warns you when the wing is about to stop flying because we are too slow.", "kk": "Оң жақта қозғалтқыштың айналым саны (RPM), газ тұтқасы, қанат қақпақшаларының орны және қызыл STALL шамы бар. STALL шамы жылдамдық тым азайып, қанат көтеру күшін жоғалтуға жақын қалғанын ескертеді."}, {"id": "r1", "en": "Before takeoff, one important thing. When the engine roars, the spinning propeller pushes on the tail, and the nose wants to turn left. On the ground you steer with the rudder pedals: E is the right pedal, Q is the left one. Look at the centre line of the runway, not at the instruments.", "kk": "Ұшар алдында бір маңызды нәрсені біліп ал. Қозғалтқыш қуаты артқанда, пропеллердің ауа ағыны құйрыққа соғылады да, тұмсық солға тартады. Жерде ұшақты руль педальдерімен басқарасың: E — оң педаль, Q — сол педаль. Аспаптарға емес, жолақтың орта сызығына қара."}, {"id": "r2", "en": "Let's practise. Give about half power with the + key, then keep the nose on the centre line with small taps of E for 4 seconds. If the nose swings to the right, tap Q.", "kk": "Жаттығып көрейік. + пернесімен газды жартылай бер де, E пернесін аздап басып отырып, тұмсықты 4 секунд бойы орта сызықта ұста. Тұмсық оңға кетсе, Q пернесін бас."}, {"id": "b1", "en": "Time for takeoff! Push the throttle to full with the + key, or PageUp, and hold it until the throttle lever is at the top. The nose will pull left again: keep it straight with E.", "kk": "Ұшатын уақыт келді! + (немесе PageUp) пернесін басып тұрып, газды толық бер. Газ тұтқасы соңына дейін көтерілгенше пернені жіберме. Тұмсық тағы солға тартады: оны E пернесімен түзу ұста."}, {"id": "b2", "en": "We are rolling. Keep the wings level and wait until the airspeed reaches 55 knots, and watch the airspeed gauge.", "kk": "Жолақпен екпін алып келеміз. Қанатты түзу ұстап, жылдамдық 55 түйінге жеткенше күт. Жылдамдық көрсеткішін бақыла."}, {"id": "b3", "en": "55 knots! Gently pull back with the Down arrow or S to raise the nose, and the aircraft lifts off.", "kk": "55 түйін! ↓ пернесімен (немесе S) штурвалды ақырын өзіңе тартып, тұмсықты көтер — ұшақ жерден көтеріледі."}, {"id": "b4", "en": "We are flying! Keep the nose about 8 degrees up and climb to 500 feet above the ground, with airspeed around 70 to 80 knots.", "kk": "Ұшып келеміз! Тұмсықты шамамен 8 градус жоғары ұстап, жерден 500 фут биіктікке көтеріл. Жылдамдықты 70–80 түйін аралығында сақта."}, {"id": "b5", "en": "Climbing nicely. Now raise the flaps: press V once.", "kk": "Жақсы көтеріліп келеміз. Енді қанат қақпақшаларын жина: V пернесін бір рет бас."}, {"id": "c1", "en": "Good job! Now set cruise power: press the - key to bring the throttle back to about three quarters.", "kk": "Жарайсың! Енді қалыпты ұшу қуатын орнат: - пернесімен газды шамамен төрттен үшке дейін азайт."}, {"id": "c2", "en": "Now the stick. Press the Left arrow, or A, until the wings tilt about 20 degrees left, and look at the attitude indicator.", "kk": "Енді штурвал. ← пернесін (немесе A) басып, қанатты шамамен 20 градусқа солға еңкейт. Авиагоризонтқа қара."}, {"id": "c3", "en": "Now roll back: press Right until the wings are level again.", "kk": "Енді қайта теңестір: қанат түзелгенше → пернесін бас."}, {"id": "c4", "en": "Bank right about 20 degrees with the Right arrow, or D.", "kk": "→ пернесімен (немесе D) қанатты шамамен 20 градусқа оңға еңкейт."}, {"id": "c5", "en": "And level the wings again.", "kk": "Енді қанатты қайта түзе."}, {"id": "c6", "en": "Pitch: pull back with the Down arrow to raise the nose about 8 degrees. Notice how the airspeed drops.", "kk": "Тұмсықты көтеру: ↓ пернесімен штурвалды өзіңе тартып, тұмсықты шамамен 8 градусқа көтер. Жылдамдықтың азайғанын байқа."}, {"id": "c7", "en": "Push forward with the Up arrow to bring the nose back to the horizon. The airspeed comes back.", "kk": "↑ пернесімен штурвалды алға итеріп, тұмсықты көкжиекке қайтар. Жылдамдық қайта артады."}, {"id": "c8", "en": "A real turn: bank about 20 degrees and keep turning until the heading indicator shows east, 090. Then level the wings.", "kk": "Нағыз бұрылыс: қанатты шамамен 20 градусқа еңкейтіп, бағыт көрсеткіші шығысты, 090-ды көрсеткенше бұрыл. Сосын қанатты түзе."}, {"id": "c9", "en": "Trim helps you fly without holding the stick all the time. Press ] for nose up trim or [ for nose down trim.", "kk": "Триммер штурвалды үнемі ұстап отырмай ұшуға көмектеседі. Триммермен тұмсықты жоғары көтеру үшін ] пернесін, төмен түсіру үшін [ пернесін бас."}, {"id": "c10", "en": "Flaps give the wing more lift at slow speed, for landing. Lower one step of flaps with F.", "kk": "Қанат қақпақшалары баяу ұшқанда қанатқа көбірек көтеру күшін береді, олар қонуға керек. F пернесімен қақпақшаларды бір саты түсір."}, {"id": "c11", "en": "Raise the flaps back up with V.", "kk": "V пернесімен қанат қақпақшаларын қайта жинап ал."}, {"id": "c12", "en": "Well done, you finished flight school! Now try the missions, starting with Mission 1. Press Enter to open the mission menu.", "kk": "Тамаша, ұшу мектебін бітірдің! Енді 1-тапсырмадан бастап тапсырмаларды орындап көр. Тапсырмалар мәзірін ашу үшін Enter пернесін бас."}];
 const WTXT={"cities": {"astana": {"en": "Astana is the capital of Kazakhstan. From the air you can see the Bayterek tower, 97 metres tall, and the giant tent of Khan Shatyr.", "kk": "Астана — Қазақстанның елордасы. Аспаннан биіктігі 97 метр «Бәйтерек» мұнарасын және алып «Хан Шатыр» шатырын көресің."}, "almaty": {"en": "Almaty stands at the foot of the snow-covered Zailiysky Alatau mountains. From the air you can see Kok-Tobe hill with its TV tower and the Medeu skating rink.", "kk": "Алматы Іле Алатауының қарлы шыңдарының етегінде орналасқан. Аспаннан Көктөбедегі телемұнараны және Медеу мұз айдынын көресің."}, "karaganda": {"en": "Karaganda is a big coal-mining city in the middle of the Kazakh steppe. From above you can see endless flat grassland and the grey hills around the mines.", "kk": "Қарағанды — Қазақ даласының ортасындағы ірі көмір шахталары бар қала. Аспаннан шексіз жазық дала мен шахталар маңындағы сұр төбелер көрінеді."}, "shymkent": {"en": "Shymkent is a large city in the warm south of Kazakhstan. From the air you can see its wide streets and green gardens stretching out below you.", "kk": "Шымкент — Қазақстанның жылы оңтүстігіндегі ірі қала. Аспаннан оның кең көшелері мен жасыл бақтарын көресің."}, "taraz": {"en": "Taraz is more than two thousand years old and once stood on the Great Silk Road. From the air you can see the old part of the city beside the wide new streets.", "kk": "Тараздың тарихы екі мың жылдан асады, ол Ұлы Жібек жолының бойында орналасқан. Аспаннан қаланың көне бөлігі мен жаңа кең көшелерін көресің."}, "balkhash": {"en": "Balkhash lies on the shore of huge Lake Balkhash. The water of the lake is strange: the western half is fresh, and the eastern half is salty.", "kk": "Балқаш — үлкен Балқаш көлінің жағасындағы қала. Көл суы таңғаларлық: батыс жағы тұщы, ал шығыс жағы тұзды."}, "turkistan": {"en": "Turkistan is a holy city and the home of the Mausoleum of Khoja Ahmed Yasawi. From the air you can see its big blue dome shining above the town.", "kk": "Түркістан — Қожа Ахмет Ясауи кесенесі бар қасиетті қала. Аспаннан оның үлкен көк күмбезінің қала үстінде жарқырап тұрғанын көресің."}, "pavlodar": {"en": "Pavlodar lies on the Irtysh River in north-eastern Kazakhstan. From the air you can see the long silver ribbon of the river passing through the city.", "kk": "Павлодар Қазақстанның солтүстік-шығысында, Ертіс өзенінің жағасында орналасқан. Аспаннан қаланы басып өтетін өзеннің ұзын күміс таспасын көресің."}}, "aircraft": {"trainer": {"en": "The Qyran T-1 is a two-seat trainer with a high wing. It flies at about 110 knots and is the best place to learn how an aircraft flies.", "kk": "«Қыран Т-1» — қанаты жоғары орналасқан екі орындық оқу ұшағы. Оның жылдамдығы шамамен 110 түйін, ұшуды үйренуге ең ыңғайлы ұшақ."}, "tourer": {"en": "The Saiga S-3 is a fast four-seat tourer with a low wing. It cruises at about 170 knots, so you can travel between cities quickly.", "kk": "«Сайғақ S-3» — қанаты төмен орналасқан төрт орындық жылдам ұшақ. Жылдамдығы шамамен 170 түйін, қалалар арасында тез ұшасың."}, "twin": {"en": "The Dala 350 is a twin-engine turboprop with retractable landing gear. Press G to pull the gear up or put it down, and cruise at about 250 knots.", "kk": "«Дала 350» — шассиі жиналатын екі қозғалтқышты турбовинтті ұшақ. Шассиді G пернесімен жинап-түсіресің, ал жылдамдығы шамамен 250 түйін."}, "jet": {"en": "The Saryarka RJ is a regional jet airliner. It flies at about 400 knots high up in the sky, has retractable gear, and needs a long runway.", "kk": "«Сарыарқа RJ» — аймақтық реактивті жолаушылар ұшағы. Биікте шамамен 400 түйінмен ұшады, шассиі жиналады, оған ұзын ұшу-қону жолағы керек."}, "an2": {"en": "The Antonov An-2 is a Soviet biplane that first flew in 1947. It is slow and very forgiving, can land on a short field, and for decades carried passengers, mail and crop spray between villages in Kazakhstan. Its big radial engine pulls hard to the left on take-off.", "kk": "Ан-2 — 1947 жылы алғаш рет ұшқан кеңестік биплан. Ол баяу әрі басқаруға өте оңай, қысқа алаңға қона алады және ондаған жыл бойы Қазақстан ауылдарының арасында жолаушы мен пошта тасып, егістікке дәрі сепкен. Жұлдыз тәрізді үлкен қозғалтқышы әуеге көтерілерде ұшақты солға қатты тартады."}, "q400": {"en": "The Dash 8-400 is a Canadian turboprop airliner with about 78 seats. Its two six-blade propellers make it quiet and economical on short regional routes, and regional airlines fly it in Kazakhstan.", "kk": "Dash 8-400 — шамамен 78 орындық канадалық турбовинтті жолаушылар ұшағы. Алты қалақты екі пропеллерінің арқасында қысқа аймақтық бағыттарда шуы аз әрі үнемді келеді. Қазақстанда бұл ұшақты аймақтық әуе компаниялары пайдаланады."}, "e190": {"en": "The Embraer E190 is a Brazilian regional jet with about 100 seats and two engines under the wings. It is a good first step from smaller jets to big airliners.", "kk": "Embraer E190 — шамамен 100 орындық, екі қозғалтқышы қанат астында орналасқан бразилиялық аймақтық реактивті ұшақ. Бұл — кішірек реактивті ұшақтардан үлкен лайнерлерге өту жолындағы сәтті алғашқы қадам."}, "a320": {"en": "The Airbus A320neo is a European single-aisle airliner with about 180 seats; \"neo\" means new engine option. It is one of the most common airliners on routes inside Kazakhstan, and its wingtips have tall curved sharklets.", "kk": "Airbus A320neo — шамамен 180 орындық, салонында бір өтпе жолы бар еуропалық жолаушылар ұшағы; «neo» «жаңа қозғалтқыш нұсқасы» дегенді білдіреді. Ол — Қазақстан ішіндегі бағыттарда ең жиі кездесетін лайнерлердің бірі, ал қанат ұштарында биік әрі иілген шарклеттері бар."}, "b738": {"en": "The Boeing 737-800 is an American single-aisle airliner with about 186 seats, one of the most built airliners in the world. Look for the slightly flattened bottoms of its engines: the 737 sits low, so the engines had to fit close to the ground.", "kk": "Boeing 737-800 — шамамен 186 орындық, салонында бір өтпе жолы бар америкалық жолаушылар ұшағы әрі әлемде ең көп шығарылған лайнерлердің бірі. Қозғалтқыштарының астыңғы жағы сәл жалпақ екеніне назар аудар: 737 аласа тұратындықтан, оларды жерге жақын орнатуға тура келген."}, "b763": {"en": "The Boeing 767-300ER is an American wide-body airliner with two aisles and about 270 seats, built for long flights; \"ER\" means extended range. It is the biggest aircraft in the game, so it is slow to speed up and slow to slow down.", "kk": "Boeing 767-300ER — шамамен 270 орындық, салонында екі өтпе жолы бар америкалық кең фюзеляжды лайнер. Ол ұзақ рейстерге арналған; «ER» «ұшу қашықтығы ұлғайтылған» дегенді білдіреді. Бұл — ойындағы ең үлкен ұшақ, сондықтан жылдамдықты баяу жинайды әрі баяу азайтады."}}, "atc": {"lineup": {"en": "{city} tower, line up and wait on runway {rwy}.", "kk": "{city} диспетчері: {rwy} ұшу-қону жолағына шығып, күте тұр."}, "takeoff": {"en": "{city} tower, runway {rwy}, cleared for take-off.", "kk": "{city} диспетчері: {rwy} жолағы, ұшып көтерілуге рұқсат."}, "climb": {"en": "Climb to {alt} feet and follow the magenta line to {city}.", "kk": "{alt} футқа көтеріліп, күлгін сызықпен {city} қаласына ұш."}, "cruise": {"en": "You are on course. You can turn on the autopilot with key Z, and speed up time with key T.", "kk": "Бағытың дұрыс. Автопилотты Z пернесімен қосуға, ал уақытты T пернесімен жылдамдатуға болады."}, "descend": {"en": "Start descending to {alt} feet for {city}.", "kk": "{city} қаласына жақындап қалдың: {alt} футқа дейін төмендей баста."}, "approach": {"en": "{city} tower, runway {rwy} in sight, lower the flaps and slow down.", "kk": "{city} диспетчері: {rwy} жолағы алда. Қанат қақпақшаларын түсіріп, жылдамдықты азайт."}, "land": {"en": "{city} tower, cleared to land, runway {rwy}.", "kk": "{city} диспетчері: {rwy} жолағына қонуға рұқсат."}, "welcome": {"en": "Welcome to {city}, great flight!", "kk": "{city} қаласына қош келдің, тамаша ұштың!"}, "gearup": {"en": "You are climbing away, gear up.", "kk": "Биіктеп барасың, шассиді жина."}, "geardown": {"en": "Check landing gear down, key G.", "kk": "Шассидің түскенін тексер (G пернесі)."}}, "levels": [{"en": "Student pilot", "kk": "Оқушы ұшқыш"}, {"en": "Private pilot", "kk": "Жеке ұшқыш"}, {"en": "Commercial pilot", "kk": "Коммерциялық ұшқыш"}, {"en": "Airline captain", "kk": "Әуе кемесінің командирі"}, {"en": "Senior captain", "kk": "Аға командир"}, {"en": "Chief pilot", "kk": "Бас ұшқыш"}]};
 </script>
@@ -6533,11 +6534,12 @@ function buildTile(ti,tj,lod){
  const rim=W.id==='training'&&lod===2&&(ti<=-3||tj>=1)&&Math.hypot(ti+.5,tj+.5)<6.5;
  const n=rim?24:LODN[lod],x0=ti*TILE,z0=tj*TILE,d=TILE/n,G=n+3,H=new Float32Array(G*G);
  for(let j=0;j<G;j++)for(let i=0;i<G;i++)H[j*G+i]=W.h(x0+(i-1)*d,z0+(j-1)*d);
- const nv=(n+1)*(n+1),ns=4*n,pos=new Float32Array((nv+ns+4)*3),nor=new Float32Array((nv+ns+4)*3),col=new Float32Array((nv+ns+4)*3),farm=new Float32Array(nv+ns+4),c=tmpC2;
+ const nv=(n+1)*(n+1),ns=4*n,pos=new Float32Array((nv+ns+4)*3),nor=new Float32Array((nv+ns+4)*3),col=new Float32Array((nv+ns+4)*3),farm=new Float32Array(nv+ns+4),region=new Float32Array(farm.length*2),c=tmpC2;
  let k=0;
  for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){const x=x0+i*d,z=z0+j*d,h=H[(j+1)*G+i+1],hx=(H[(j+1)*G+i+2]-H[(j+1)*G+i])/(2*d),hz=(H[(j+2)*G+i+1]-H[j*G+i+1])/(2*d),il=1/Math.hypot(hx,1,hz);
-  pos[k*3]=x;pos[k*3+1]=h;pos[k*3+2]=z;nor[k*3]=-hx*il;nor[k*3+1]=il;nor[k*3+2]=-hz*il;farm[k]=W.shade(x,z,h,Math.hypot(hx,hz),c);// Sheltered gullies receive less sky light than the exposed ridge crests.
-  if(W.id==='training'&&h>620){
+  pos[k*3]=x;pos[k*3+1]=h;pos[k*3+2]=z;nor[k*3]=-hx*il;nor[k*3+1]=il;nor[k*3+2]=-hz*il;farm[k]=W.shade(x,z,h,Math.hypot(hx,hz),c,region,2*k);
+  // Sheltered gullies receive less sky light than the exposed ridge crests.
+  if(h>620){
    const u=(j+1)*G+i+1,concavity=(H[u-1]+H[u+1]+H[u-G]+H[u+G]-4*h)/d;
    c.multiplyScalar(1-.34*sstep(.04,1.1,concavity));
   }
@@ -6549,8 +6551,9 @@ function buildTile(ti,tj,lod){
  const sk=[];for(const v of border){pos[k*3]=pos[v*3];pos[k*3+1]=pos[v*3+1]-60;pos[k*3+2]=pos[v*3+2];nor[k*3+1]=1;col[k*3]=col[v*3];col[k*3+1]=col[v*3+1];col[k*3+2]=col[v*3+2];sk.push(k++)}
  for(let q=0;q<border.length;q++){const a=border[q],b=border[(q+1)%border.length],sa=sk[q],sb=sk[(q+1)%border.length];idx.push(a,sa,b,b,sa,sb,a,b,sa,b,sb,sa)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos.subarray(0,k*3),3));g.setAttribute('normal',new THREE.BufferAttribute(nor.subarray(0,k*3),3));g.setAttribute('color',new THREE.BufferAttribute(col.subarray(0,k*3),3));g.setAttribute('farm',new THREE.BufferAttribute(farm.subarray(0,k),1));
+ g.setAttribute('region',new THREE.BufferAttribute(region,2));
  g.setIndex(idx);g.computeBoundingSphere();
- const mesh=new THREE.Mesh(g,W.id==='training'?valleyMat:terrMat);mesh.receiveShadow=true;
+ const mesh=new THREE.Mesh(g,W.id==='training'?valleyMat:countryMat);mesh.receiveShadow=true;
  const t={ti,tj,lod,mesh,extra:[]};
  // height on this tile's own triangles (so trees sit exactly on the drawn ground)
  const hAt=(x,z)=>{const fx=(x-x0)/d,fz=(z-z0)/d,i=Math.min(n-1,Math.max(0,Math.floor(fx))),j=Math.min(n-1,Math.max(0,Math.floor(fz))),u=fx-i,v=fz-j,A=H[(j+1)*G+i+1],B=H[(j+2)*G+i+1],C=H[(j+1)*G+i+2],D=H[(j+2)*G+i+2];
@@ -6560,9 +6563,13 @@ function buildTile(ti,tj,lod){
   for(let i=0;i<NC;i++){const id=(ti*7919+tj*104729)*4096+i,x=x0+hash(id,11)*TILE,z=z0+hash(id,13)*TILE,h=hAt(x,z);
    const fx=(x-x0)/d,fz=(z-z0)/d,ii=Math.floor(fx),jj=Math.floor(fz),sl=Math.hypot(H[(jj+1)*G+ii+2]-H[(jj+1)*G+ii+1],H[(jj+2)*G+ii+1]-H[(jj+1)*G+ii+1])/d;
    const ty=W.tree(x,z,h,sl,id);if(ty)L[ty].push([x,h,z,id])}
-  for(const ty of[1,2,3]){const list=L[ty];if(!list.length)continue;const trees=W.id==='training'&&lod===1?distantTrees:TREEG,geo=ty===2?trees.con:trees.dec,im=new THREE.InstancedMesh(geo,treeMat,list.length),pal=ty===2?TCOL.con:ty===3?TCOL.shrub:TCOL.dec;
+  for(const ty of[1,2,3]){const list=L[ty];if(!list.length)continue;const trees=lod===1?distantTrees:TREEG,geo=ty===2?trees.con:trees.dec,im=new THREE.InstancedMesh(geo,treeMat,list.length),pal=ty===2?TCOL.con:ty===3?TCOL.shrub:TCOL.dec;
    list.forEach(([x,h,z,id],n2)=>{const r=hash(id,19),ht=ty===2?12+14*r:ty===3?1.5+1.5*r:8+9*r;e.set(0,hash(id,29)*6.28,0);q.setFromEuler(e);p.set(x,h-.3,z);
     s.set(ht*(ty===2?.55:.8+.3*hash(id,47)),ht,ht*(ty===2?.55:.8+.3*hash(id,53)));M.compose(p,q,s);im.setMatrixAt(n2,M);im.setColorAt(n2,cc.copy(pal[(hash(id,59)*pal.length)|0]).multiplyScalar(.85+.3*hash(id,61)))});
+   // Three r128 only knows the base tree geometry, not the instance positions.
+   const bounds=new THREE.Box3();
+   for(const [x,h,z] of list)bounds.expandByPoint(p.set(x,h,z));
+   im.userData.canopy=bounds.expandByScalar(40);
    im.frustumCulled=false;t.extra.push(im)}
  }
  return t;
@@ -6576,8 +6583,17 @@ function tileClouds(ti,tj){
  for(let k=0;k<np;k++){const a=hash(id*31+k,7)*6.28,dd=hash(id*31+k,9)*size*.75,up=hash(id*31+k,11),sp=new THREE.Sprite(cloudMats[up>.45?0:1]),w=size*(.5+.55*hash(id*31+k,13));
   sp.scale.set(w,w*.62,1);sp.position.set(cx+Math.cos(a)*dd,cy+(up-.45)*size*.35,cz+Math.sin(a)*dd*.7);scene.add(sp);list.push(sp)}
 }
+const treeView=new THREE.Frustum(),treeProjection=new THREE.Matrix4();
+function cullTreeBatches(){
+ cam.updateMatrixWorld();
+ treeView.setFromProjectionMatrix(treeProjection.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
+ for(const tile of TILES.values())for(const m of tile.extra){
+  if(m.userData.canopy)m.visible=treeView.intersectsBox(m.userData.canopy);
+ }
+}
 function dropTile(t){tileGroup.remove(t.mesh);t.mesh.geometry.dispose();for(const m of t.extra){tileGroup.remove(m);m.dispose&&m.dispose()}}
 function updateTiles(cx,cz,budget){
+ updateAirfieldSurface(cx,cz);
  const r=Math.ceil(VIEWR/TILE)+1,ci=Math.floor(cx/TILE),cj=Math.floor(cz/TILE),b=W.bounds,want=[];
  for(const [key,t] of TILES){if(tileLod(t.ti,t.tj,cx,cz)<0){dropTile(t);TILES.delete(key)}}
  for(const [key,list] of CLOUDS){const [ti,tj]=key.split(',').map(Number);if(tileLod(ti,tj,cx,cz)<0){for(const s of list)scene.remove(s);CLOUDS.delete(key);CSH.dirty=true}}
@@ -6590,7 +6606,7 @@ function updateTiles(cx,cz,budget){
 }
 function clearTiles(){for(const t of TILES.values())dropTile(t);TILES.clear();for(const list of CLOUDS.values())for(const s of list)scene.remove(s);CLOUDS.clear();CSH.dirty=true}
 
-/* Flight school only. Grey fallback until each embedded photograph decodes.
+/* Shared terrain surfaces. Neutral fallback until each embedded photograph decodes.
    Sample colour ratios in the shader, leaving the shared seasonal light model intact. */
 function valleyTexture(url,base){
  const canvas=document.createElement('canvas');
@@ -6614,7 +6630,7 @@ const valleyMaps={
 };
 const valleyPaving=valleyTexture('data:image/webp;base64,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','#666267');
 
-function schoolPaving(sh){
+function runwayPaving(sh){
  ATMU(sh);
  sh.uniforms.uPaving=valleyPaving;
  sh.fragmentShader='uniform sampler2D uPaving;\n'+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
@@ -6629,12 +6645,33 @@ const distantTrees={
  con:mergeGeos([[new THREE.ConeGeometry(.48,.93,5).translate(0,.52,0),WHITE]]),
  dec:mergeGeos([[new THREE.OctahedronGeometry(.51).scale(1,.88,1).translate(0,.56,0),WHITE]])
 };
-const valleyMat=terrMat.clone();
-valleyMat.onBeforeCompile=sh=>{
+// The closest airport supplies its local axes, so the mown verge follows
+// the actual heading and dimensions without testing every airport per pixel.
+const fieldU={uField:{value:new THREE.Vector4()},uStrip:{value:new THREE.Vector2()}};
+function updateAirfieldSurface(x,z){
+ let best=Infinity;
+ for(const a of W.airports){
+  if(a===jetStrip)continue; // Both school runways are shaded together.
+  const d=(x-a.x)**2+(z-a.z)**2;
+  if(d>=best)continue;
+  best=d;
+  fieldU.uField.value.set(a.x,a.z,a.dx,a.dz);
+  fieldU.uStrip.value.set(a.len/2,a.wid/2);
+ }
+}
+const valleyMat=terrMat.clone(),countryMat=terrMat.clone();
+countryMat.defines={...countryMat.defines,COUNTRY:1};
+valleyMat.onBeforeCompile=countryMat.onBeforeCompile=sh=>{
  terrMat.onBeforeCompile(sh);
- Object.assign(sh.uniforms,valleyMaps);
+ Object.assign(sh.uniforms,valleyMaps,fieldU);
+ sh.vertexShader='attribute vec2 region; varying vec2 vRegion;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vRegion=region;');
+ sh.fragmentShader='varying vec2 vRegion; uniform vec4 uField; uniform vec2 uStrip;\n'+sh.fragmentShader;
  // Offset adjacent rows of plots and keep narrow, darker field boundaries.
- sh.fragmentShader=sh.fragmentShader.replace('vec2 cl=floor(q/sz)',`
+ sh.fragmentShader=sh.fragmentShader.replace('if(vFarm>.01){',`
+  vec2 offsetField=vWP.xz-uField.xy;
+  vec2 plotDist=abs(vec2(dot(offsetField,uField.zw),dot(offsetField,vec2(-uField.w,uField.z))))-uStrip;
+  float crops=vFarm*smoothstep(590.,880.,max(plotDist.x,plotDist.y));
+  if(crops>.01){`).replace('vFarm*step','crops*step').replace('vec2 cl=floor(q/sz)',`
   float rowZone=h2(vec2(floor(q.y/sz.y),4.));
   q.x+=rowZone*410.;
   sz.x*=.68+.64*rowZone;
@@ -6653,14 +6690,35 @@ valleyMat.onBeforeCompile=sh=>{
  float cover=smoothstep(.22,.46,scrub.g+.55*(pastureTone.g-.38)+.15*(dc-.5));
  float turf=1.-smoothstep(550.,980.,altitude);
  vec3 meadow=mix(vec3(.219,.147,.07),vec3(.046,.106,.033),cover);
+#ifdef COUNTRY
+ // Retain the authored biome colours beneath the photographic detail.
+ float dry=vRegion.x;
+ float northCover=1.-smoothstep(-58000.,-24000.,land.y);
+ vec3 soil=mix(vec3(.212,.149,.076),vec3(.046,.101,.029),cover*.78+.22*northCover);
+ col=mix(col,soil,.48*(1.-dry)*(1.-vFarm)*(1.-smoothstep(830.,1800.,altitude)));
+ if(dry>.12){
+  float crest=sin(dot(land,vec2(.017,.039))+dm.g*3.8+dc*15.);
+  vec3 sand=mix(vec3(.228,.134,.055),vec3(.555,.388,.188),.53+.24*crest+.45*(dc-.5));
+  col=mix(col,sand,dry*.8);
+ }
+#else
  col=mix(col,meadow,.77*turf*(1.-vFarm)*smoothstep(497.,504.,altitude));
+#endif
  col*=clamp(.4+pastureTone.g+.7*scrub.g,.65,1.44);
 
  // Worn gravel shoulders, alternating cuts of mown grass and low drainage hollows.
- vec2 edge=abs(land)-vec2(1250.,15.);
+ vec2 rel=land-uField.xy;
+ vec2 runwayUV=vec2(dot(rel,uField.zw),dot(rel,vec2(-uField.w,uField.z)));
+ vec2 edge=abs(runwayUV)-uStrip;
+ #ifndef COUNTRY
+ if(land.y<${jetStrip.z/2}.0){
+  runwayUV=land-vec2(${jetStrip.x}.0,${jetStrip.z}.0);
+  edge=abs(runwayUV)-vec2(${jetStrip.len/2}.0,${jetStrip.wid/2}.0);
+ }
+ #endif
  float runway=max(edge.x,edge.y);
  float apron=1.-smoothstep(35.,83.,runway+10.*(dm.r-.5));
- float swath=smoothstep(-.36,.36,sin(land.y*.46+.24*dm.r));
+ float swath=.5+.45*sin(runwayUV.y*.46+.24*dm.r)*(1.-smoothstep(360.,1400.,dist));
  vec3 mown=mix(vec3(.052,.096,.031),vec3(.105,.139,.045),swath);
  mown*=.68+.88*pastureTone.g+.38*(scrub.g-.31);
  col=mix(col,mown,apron*.94);
@@ -6674,8 +6732,12 @@ valleyMat.onBeforeCompile=sh=>{
  // A wet margin at the actual height of the lake and river, then pale shingle.
  float strand=altitude-495.+(dn.r-.5)*.6+(dm.b-.5)*.9;
  vec3 gravel=mix(vec3(.074,.061,.039),vec3(.42,.339,.208),smoothstep(.05,1.45,strand));
+#ifdef COUNTRY
+ col=mix(col,gravel*(.62+.75*dn.r),vRegion.y*.84);
+#else
  col=mix(gravel*(.6+.8*dn.r),col,smoothstep(1.35,3.45,strand));
 
+#endif
  // Oblique cliff projection retains bedding on steep faces. Snow settles in
  // gullies and on gentler shelves, exposing dark ribs on the steepest slopes.
  if(altitude>660.){
@@ -6690,6 +6752,10 @@ valleyMat.onBeforeCompile=sh=>{
   vec3 granite=mix(vec3(.105,.11,.119),vec3(.24,.19,.15),dc)*mineral*mineral;
   col=mix(col,granite,bare*smoothstep(660.,950.,altitude));
   float drift=altitude+420.*(dm.g-.5)+170.*(dn.b-.5)+580.*(dc-.5)-tilt*1150.;
+#ifdef COUNTRY
+  drift-=860.;
+  col=mix(col,vec3(.058,.105,.042)*(.56+scrub.r+dm.g),smoothstep(1460.,1900.,altitude)*(1.-smoothstep(2200.,2770.,altitude))*(1.-bare)*.64);
+#endif
   float snow=smoothstep(2600.,2880.,drift)*(1.-smoothstep(.29,.62,tilt));
   col=mix(col,vec3(.74,.802,.86)*(.85+.27*dm.r),snow);
  }
@@ -6733,13 +6799,14 @@ function schoolGrass(group){
 
 // Break up the repeated wave pattern across the training lake. The river
 // shares its water plane and picks up a lighter sediment colour.
-const schoolWater=waterMat.clone();
-schoolWater.uniforms=waterU;
-schoolWater.fragmentShader=waterMat.fragmentShader
+const schoolWater=waterMat.clone(),countryWater=waterMat.clone();
+schoolWater.uniforms=countryWater.uniforms=waterU;
+countryWater.fragmentShader=waterMat.fragmentShader
  .replace('vec2 uv=vWP.xz;',`vec2 uv=vWP.xz;
  vec2 drift=texture2D(uDet,uv/1870.).gb-.5;
  uv+=drift*155.+(texture2D(uDet,uv/570.).gr-.5)*48.;
- uv=mat2(.8,.6,-.6,.8)*uv;`)
+ uv=mat2(.8,.6,-.6,.8)*uv;`);
+schoolWater.fragmentShader=countryWater.fragmentShader
  .replace('vec3 col=mix(mix(uDeep',`float estuary=smoothstep(1600.,3300.,vWP.x);
  float shelf=smoothstep(1590.,2530.,length(vWP.xz-vec2(-500.,-4800.))+430.*drift.g);
  vec3 depthTone=mix(uDeep,vec3(.035,.212,.164),.72*max(shelf,estuary));
@@ -6754,6 +6821,7 @@ const CL={grass:lin('#778c47'),steppe:lin('#a49a6c'),dry:lin('#b3a67c'),rock:lin
 const tmpC=new THREE.Color();
 
 /* ===== training valley (the original world) ===== */
+const jetStrip={id:'schoolJet',x:-650,z:-1120,elev:FIELD,hdg:270,len:4200,wid:60,side:1,parallel:'R'};
 const riverX=z=>2600+800*Math.sin(z/2200)+300*Math.sin(z/700+1);
 function trainH(x,z){
  let h=510+22*(fbm(x/2600,z/2600,4)-.5);
@@ -6784,7 +6852,11 @@ function trainH(x,z){
  const dl=Math.hypot(x+500,z+4800),lr=2600+700*(fbm(x/1600,z/1600,2)-.5);
  h=mix(478,h,sstep(lr-450,lr+250,dl));
  const f=Math.max(sstep(1500,2300,Math.abs(x)),sstep(340,820,Math.abs(z)));
- return mix(FIELD,h,f);
+ // Flat shoulders include the end loops, taxiway and jet stands.
+ const sx=Math.abs(x-jetStrip.x)-jetStrip.len/2;
+ const off=z-jetStrip.z;
+ const jetFade=sstep(0,270,Math.max(sx-180,off-230,-off-710));
+ return mix(FIELD,h,Math.min(f,jetFade));
 }
 const WT={
  id:'training',name:{en:'Training valley',kk:'Оқу аңғары'},water:WATER,bounds:[-21000,21000,-21000,21000],
@@ -6799,10 +6871,11 @@ const WT={
   if(h>2700+450*n)c.lerp(CL.snow,clamp((h-2700-450*n)/260,0,1)*(slope<.85?1:.45));
   if(h<WATER+2.5)c.copy(CL.sand);if(h<WATER-.5)c.copy(CL.bed);
   const air=Math.abs(x)<1700&&Math.abs(z)<700,dl=Math.hypot(x+500,z+4800);
-  return air||h>545||h<WATER+3||slope>.05||dr<160||dl<2900?0:clamp((fbm(x/4200+3,z/4200-5,2)-.42)*5,0,1);
+  return air||(Math.abs(x-jetStrip.x)<2600&&Math.abs(z-jetStrip.z)<820)||h>545||h<WATER+3||slope>.05||dr<160||dl<2900?0:clamp((fbm(x/4200+3,z/4200-5,2)-.42)*5,0,1);
  },
  tree(x,z,h,slope,i){
   if(h<WATER+2||slope>.9)return 0;
+  if(Math.abs(x-jetStrip.x)<jetStrip.len/2+450&&z>jetStrip.z-750&&z<jetStrip.z+260)return 0;
   if(Math.abs(x)<1700&&Math.abs(z)<520){
    // Scattered shelterbelts behind the field, away from the taxiways and approaches.
    if(Math.abs(x)<1200&&z>185&&z<360&&fbm(x/310,z/170,2)>.47)return 1;
@@ -6815,14 +6888,15 @@ const WT={
   return 0;
  },
  cloud(){return .4},
- airports:[{id:'qyran',name:{en:'Qyran field',kk:'Қыран әуеайлағы'},x:0,z:0,elev:FIELD,hdg:270,len:2500,wid:30,side:1,small:true}],
+ airports:[{id:'qyran',name:{en:'Qyran field',kk:'Қыран әуеайлағы'},x:0,z:0,elev:FIELD,hdg:270,len:2500,wid:30,side:1,small:true,parallel:'L'},jetStrip],
  cities:[{id:'qyrantown',x:-2750,z:1750,r:950,ang:8,tier:1,glass:0,seed:3}],
  villages:[{x:5400,z:-2700,n:34,ang:20,seed:1},{x:-7200,z:-3900,n:46,ang:-15,seed:2},{x:-1600,z:-9600,n:28,ang:75,seed:3},{x:riverX(7600)-650,z:7600,n:30,ang:5,seed:4},{x:-10500,z:2600,n:40,ang:40,seed:5},{x:9000,z:3800,n:26,ang:-30,seed:6}],
- roads:[{pts:[[-2750,1750],[-1900,1050],[-1550,300],[-1450,-320],[-650,-330]],w:9},{pts:[[-650,-330],[1800,-1200],[5400,-2700],[9000,-4200],[16000,-6000]],w:9},
-  {pts:[[-2750,1750],[-6000,-1000],[-7200,-3900],[-9000,-9000],[-15000,-14000]],w:9},{pts:[[-2750,1750],[-6500,2400],[-10500,2600],[-18000,2000]],w:9},{pts:[[-1550,300],[-1600,-4000],[-1600,-9600]],w:7},{pts:[[5400,-2700],[9000,3800]],w:7}],
+ roads:[{pts:[[-2750,1750],[-1900,1050],[-1550,300],[-1450,-320],[-650,-330]],w:9},{pts:[[-650,-330],[1740,-530],[1800,-1200],[5400,-2700],[9000,-4200],[16000,-6000]],w:9},
+  {pts:[[-2750,1750],[-6000,-1000],[-7200,-3900],[-9000,-9000],[-15000,-14000]],w:9},{pts:[[-2750,1750],[-6500,2400],[-10500,2600],[-18000,2000]],w:9},{pts:[[-1550,300],[-3060,-600],[-3100,-2020],[-1600,-4000],[-1600,-9600]],w:7},{pts:[[5400,-2700],[9000,3800]],w:7}],
  rivers:[],lakes:[],hills:[],landmarks:[{kind:'mosqueSmall',x:-2500,z:1500,rot:0},{kind:'tvTower',x:-3600,z:2600,rot:0}],
  spawn:{ap:'qyran'}
 };
+jetStrip.name=WT.airports[0].name;
 
 /* ===== Kazakhstan, 1:10 horizontal scale (heights about real) =====
  x = (lon-71)*7600 m, z = -(lat-47)*11100 m.  North is -z. */
@@ -6929,10 +7003,11 @@ const WKZ={
  id:'kz',name:{en:'Kazakhstan',kk:'Қазақстан'},water:null,bounds:[-52000,104000,-100000,92000],
  h:kzH,
  waterAt(x,z){for(const L of KZLAKES){const b=L.bbox;if(x>b[0]&&x<b[1]&&z>b[2]&&z<b[3]&&lakeSD(L,x,z)<0)return L.level}const r=RIVIDX.near(x,z);if(r&&r.d<KZRIVERS[r.li].w*.5)return kzH(x,z,true)-1.6;return -1e9},
- shade(x,z,h,slope,c){
+ shade(x,z,h,slope,c,region,k){
   const n=fbm(x/1100,z/1100,3),n2=fbm(x/4000+7,z/4000,2);
   const north=sstep(-25000,-60000,z),desert=clamp(gauss(x,z,-4000,19000,15000)*1.6*(1-sstep(30000,40000,z))+gauss(x,z,26000,13000,7000)*.8+kyzylkum(x,z),0,1),south=sstep(33000,41000,z);
   c.copy(CL.steppe).lerp(CL.dry,clamp(n2*1.6-.5,0,1)).lerp(CL.north,north*.8).lerp(CL.grass,clamp(n*1.5-.45,0,1)*(.4+.6*north));
+  if(region)region[k]=desert;
   if(desert>.05){c.lerp(CL.desert,desert);if(desert>.5){
    const dune=ridge((x+z*.38)/1300,(z-x*.38)/310+n2,2);
    c.lerp(CL.dune,sstep(.38,.89,dune)*(desert-.5)*1.8);
@@ -6941,10 +7016,10 @@ const WKZ={
   const r=RIVIDX.near(x,z);let rd=1e9;if(r){rd=r.d;if(rd<1600)c.lerp(CL.meadow,.6*(1-rd/1600))}
   if(h>1400&&h<2900)c.lerp(CL.forest,clamp((slope-.08)*2.2,0,.85)*sstep(1400,1700,h)*(1-sstep(2600,2900,h)));
   if(h>2700&&h<3400)c.lerp(CL.alpine,.5*(1-sstep(3200,3400,h)));
-  c.lerp(CL.rock,clamp((slope-.36)*2.2,0,1)*.92+sstep(3000,3500,h)*.55);
+  c.lerp(CL.rock,clamp((slope-.36)*2.2,0,1)*.92);
   const snowline=3450+400*n+170*(n2-.5);
   if(h>snowline)c.lerp(CL.snow,sstep(snowline,snowline+270,h)*(1-.72*sstep(.6,1.2,slope)));
-  for(const L of KZLAKES){if(h<L.level+4){const b=L.bbox;if(x>b[0]-800&&x<b[1]+800&&z>b[2]-800&&z<b[3]+800){const sd=lakeSD(L,x,z);if(sd<300)c.lerp(sd<0?CL.bed:CL.sand,1-sstep(40,300,sd))}}}
+  for(const L of KZLAKES){if(h<L.level+4){const b=L.bbox;if(x>b[0]-800&&x<b[1]+800&&z>b[2]-800&&z<b[3]+800){const sd=lakeSD(L,x,z);if(region)region[k+1]=1-sstep(0,170,Math.abs(sd));if(sd<300)c.lerp(sd<0?CL.bed:CL.sand,1-sstep(40,300,sd))}}}
   if(slope>.06||h>1300||desert>.45)return 0;
   let farm=0;for(const ct of KZC){const d=Math.hypot(x-ct.x,z-ct.z);if(d<ct.r*1.1)return 0;farm=Math.max(farm,1-sstep(ct.r*2,ct.r*4.5,d))}
   const irrigated=south*(1-sstep(850,4000,rd));
@@ -7015,14 +7090,21 @@ function facadeMat(kind){
  vBW=(bm*vec4(transformed,1.)).xyz;vBase=(bm*vec4(0.,0.,0.,1.)).y;vBN=normalize(mat3(bm)*objectNormal);`);
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uDet;varying vec3 vBW;varying vec3 vBN;varying float vBase;\nfloat h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}')
    .replace('#include <color_fragment>',`#include <color_fragment>
- vec3 bn=normalize(vBN);float win=0.;float fade=smoothstep(900.,4500.,length(vBW-cameraPosition));
- if(bn.y>.6){diffuseColor.rgb=diffuseColor.rgb*.25+vec3(.16,.16,.17)*(.85+.3*texture2D(uDet,vBW.xz/30.).r);}
+ vec3 bn=normalize(vBN);float win=0.;float fade=smoothstep(230.,1750.,length(vBW-cameraPosition));
+ if(bn.y>.6){vec2 seam=abs(fract(vBW.xz/6.)-.5);
+  float joint=smoothstep(.454,.49,max(seam.x,seam.y))*(1.-fade);
+  diffuseColor.rgb=(diffuseColor.rgb*.12+vec3(.092,.099,.11))*(.56+.76*texture2D(uDet,vBW.xz/30.).r-.19*joint);}
  else if(bn.y>-.5){
   vec2 tg=normalize(vec2(-bn.z,bn.x));float u=dot(vBW.xz,tg),v=vBW.y-vBase;
 #if defined(GLASS)
   vec2 cell=vec2(u/1.6,v/3.6);vec2 f=fract(cell);win=step(.07,f.x)*step(f.x,.93)*step(.1,f.y)*step(f.y,.96);
-  vec3 gl=mix(diffuseColor.rgb*.45,vec3(.50,.62,.72),.18+.3*h2(floor(cell)+vec2(floor(vBase))));
-  diffuseColor.rgb=mix(vec3(.55,.57,.6),gl,mix(win,.92,fade));
+  vec3 sight=normalize(cameraPosition-vBW);
+  float pane=h2(floor(cell)+floor(vBase));
+  float sky=smoothstep(-.35,.42,-sight.y+.11*(pane-.5));
+  vec3 reflection=mix(vec3(.022,.048,.069),vec3(.195,.345,.46),sky);
+  float band=step(.81,f.y)*(1.-fade);
+  vec3 gl=mix(diffuseColor.rgb,reflection,.64)*(.76+.38*pane-.45*band);
+  diffuseColor.rgb=mix(vec3(.075,.098,.11),gl,mix(win,.95,fade));
 #elif defined(PLAIN)
   diffuseColor.rgb*=.9+.1*step(.5,fract(v/6.));
 #else
@@ -7038,9 +7120,14 @@ function facadeMat(kind){
  #endif
   float r=h2(floor(cell)+vec2(floor(vBase*7.),floor(u*.01)));
   vec3 gl=mix(vec3(.035,.045,.055),vec3(.30,.34,.38),r*r);if(r>.94)gl=vec3(.52,.43,.30);
-  vec3 wall=diffuseColor.rgb*(.93+.07*step(.09,f.y));
+  vec3 wall=diffuseColor.rgb*(.63+.09*step(.09,f.y));
+  float reveal=step(.20,f.x)*step(f.x,.8)*step(.25,f.y)*step(f.y,.88);
+  wall*=1.-.44*reveal*(1.-fade);
+  gl*=.68+.32*step(.55,f.y);
+  gl*=1.-.55*(1.-step(.026,abs(f.x-.5)))*(1.-fade);
   diffuseColor.rgb=mix(wall,gl,mix(win,.28,fade));
 #endif
+ diffuseColor.rgb*=mix(.58,1.,smoothstep(0.,6.,v));
  }`)
    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.12,win*(1.-fade));');
  };
@@ -7095,11 +7182,30 @@ const DIRTMAT=new THREE.MeshStandardMaterial({color:lin('#8b7a5c'),roughness:1})
 const STREETG=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2);
 const STREETMAT=new THREE.MeshStandardMaterial({color:lin('#3b3e41'),roughness:.9,side:THREE.DoubleSide});
 
+// Lane markings and raised-looking kerbs use metres along/across the draped road.
+STREETMAT.onBeforeCompile=sh=>{
+ ATMU(sh);
+ sh.uniforms.uDet={value:NOISE};
+ sh.vertexShader='attribute vec3 lane; varying vec3 vLane;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vLane=lane;');
+ sh.fragmentShader='uniform sampler2D uDet; varying vec3 vLane;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+  float kerb=vLane.z-abs(vLane.x);
+  float roadNoise=texture2D(uDet,vLane.xy/19.).g;
+  float paint=1.-smoothstep(.06,.18,abs(vLane.x));
+  paint*=step(.48,fract(vLane.y/9.));
+  paint=max(paint,1.-smoothstep(.06,.17,abs(kerb-2.75)));
+  vec3 paved=mix(vec3(.16,.146,.133),diffuseColor.rgb,smoothstep(1.85,2.15,kerb));
+  diffuseColor.rgb=mix(paved*(.71+.53*roadNoise),vec3(.49,.446,.305),paint*(1.-smoothstep(170.,600.,length(vViewPosition))));`);
+};
+
 /* one city: microdistricts of panel blocks, a centre of towers, a ring of private houses, industry, parks and streets */
 function genCity(c,B){
  const R0=c.r,ang=(c.ang||0)*D2R,ca=Math.cos(ang),sa=Math.sin(ang),bw=190,bd=150,rnd=(a,b)=>hash(c.seed*131+a,b);
  const toW=(lx,lz)=>[c.x+lx*ca-lz*sa,c.z+lx*sa+lz*ca];
  const nearAirport=(x,z)=>W.airports.some(a=>{const sx=(x-a.x)*a.dx+(z-a.z)*a.dz,tx=(x-a.x)*-a.dz+(z-a.z)*a.dx;return Math.abs(sx)<a.len/2+700&&Math.abs(tx)<900});
+ // Highest roof allowed under a usable final approach: 60% of the 3 degree path, 130 m each side of the centreline.
+ const finals=W.airports.flatMap(a=>[a.hdg,(a.hdg+180)%360].map(h=>rwyEnd(a,h)).filter(e=>rwyClear(a,e)));
+ const roofLimit=(x,z)=>{let top=Infinity;for(const e of finals){const d=(e.thx-x)*e.dx+(e.thz-z)*e.dz;
+  if(d>0&&d<4000&&Math.abs((x-e.thx)*-e.dz+(z-e.thz)*e.dx)<130)top=Math.min(top,e.ap.elev+Math.max(0,d-300)*Math.tan(3*D2R)*.6)}return top};
  const wet=(x,z)=>W.waterAt(x,z)>-1e8||(W.rivers.length&&(()=>{const r=RIVIDX.near(x,z);return r&&r.d<W.rivers[r.li].w*.5+45})());
  const lmClear=(c.lm||[]).map(([kd,dx,dz])=>[c.x+dx,c.z+dz,kd==='stadium'?205:kd==='kokTobe'?540:kd==='registan'?190:kd==='opera'?150:90]);   // keep the city's landmarks free of blocks
  const n=Math.ceil(R0*1.25/bw);let k=0;
@@ -7130,12 +7236,27 @@ function genCity(c,B){
     if(!wet(tx,tz))B.trees.push([tx,W.h(tx,tz),tz,9+4*rnd(k,j+72)]);
    }
   }
+  // Short rows of trees between the kerb and the building line.
+  if(dist<.8&&c.id!=='almaty'&&(avenue||avenueZ)){
+   for(let j=-2;j<=2;j++){
+    const [tx,tz]=avenue?toW(lx-bw/2+21,lz+j*24):toW(lx+j*30,lz-bd/2+21);
+    if(!wet(tx,tz))B.trees.push([tx,W.h(tx,tz),tz,7+5*rnd(k,j+97)]);
+   }
+  }
   const park=r2<.07&&dist<.9;if(park){for(let t=0;t<14;t++){const [tx,tz]=toW(lx+(rnd(k,t+10)-.5)*bw*.75,lz+(rnd(k,t+30)-.5)*bd*.75);B.trees.push([tx,W.h(tx,tz),tz,7+5*rnd(k,t+50)])}continue}
-  const put=(B2,ox,oz,w,h,d,rot,col)=>{const [bx,bz]=toW(lx+ox,lz+oz),y=W.h(bx,bz)-1.5;B2.add(bx,y,bz,w,h+1.5,d,ang+rot,col)};
+  const put=(B2,ox,oz,w,h,d,rot,col)=>{const [bx,bz]=toW(lx+ox,lz+oz),y=W.h(bx,bz)-1.5,top=Math.min(h+1.5,roofLimit(bx,bz)-y);if(top>4)B2.add(bx,y,bz,w,top,d,ang+rot,col)};
   const core=dist<.3&&c.tier>=2,mid=dist<(c.tier>=2?.78:.55);
   if(core){
    const nt=1+((r1*3)|0);for(let t=0;t<nt;t++){const glass=rnd(k,t+70)<c.glass+.3,ht=(c.tier>=3?40:28)+rnd(k,t+80)**2*(c.tier>=3?120:55),fw=22+rnd(k,t+90)*20,ox=(t-(nt-1)/2)*55,oz=(rnd(k,t+95)-.5)*40;
-    put(glass?B.glass:B.block,ox,oz,fw,ht,fw*(.8+.5*rnd(k,t+99)),0,glass?PAL.glass[(rnd(k,t+3)*PAL.glass.length)|0]:PAL.block[(rnd(k,t+4)*PAL.block.length)|0])}
+    const batch=glass?B.glass:B.block,depth=fw*(.8+.5*rnd(k,t+99));
+    const tint=glass?PAL.glass[(rnd(k,t+3)*PAL.glass.length)|0]:PAL.block[(rnd(k,t+4)*PAL.block.length)|0];
+    // Recessed upper floors and a mechanical penthouse share the wall batch.
+    const setback=ht>70&&rnd(k,t+120)>.36,base=setback?ht*.78:ht;
+    put(batch,ox,oz,fw,base,depth,0,tint);
+    const [cx,cz]=toW(lx+ox,lz+oz),ground=W.h(cx,cz);
+    if(setback)batch.add(cx,ground+base,cz,fw*.79,ht-base,depth*.79,ang,tint);
+    B.plain.add(cx,ground+ht,cz,fw*.36,2+3*r1,depth*.34,ang,PAL.ind[1]);
+   }
    put(B.block,0,bd/2-22,bw-50,13+rnd(k,5)*9,16,0,PAL.block[(rnd(k,6)*PAL.block.length)|0]);
   }else if(mid){
    // soviet microdistrict: long 5- or 9-storey slabs around a courtyard
@@ -7196,7 +7317,18 @@ function buildAirport(ap,G,FE){
  const paint=new THREE.MeshStandardMaterial({color:'#e8eaec',roughness:.65}),yel=new THREE.MeshStandardMaterial({color:lin('#e1b927'),roughness:.6}),rub=new THREE.MeshBasicMaterial({color:'#000',transparent:true,opacity:.22,depthWrite:false});
  const flat=(w,l,mat,x,z,yo=0)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,l).rotateX(-Math.PI/2),mat);m.position.set(x,Y+yo,z);m.receiveShadow=true;grp.add(m);return m};
  const side=ap.side||1,sm=ap.small,twX=side*(Wd/2+(sm?75:160)),apX=side*(Wd/2+(sm?160:330)),apW=sm?120:260,apL=sm?260:Math.min(900,L*.35);
- if(W.id==='training')asph.onBeforeCompile=schoolPaving;
+ asph.onBeforeCompile=runwayPaving;
+ apronM.onBeforeCompile=sh=>{
+  ATMU(sh);sh.uniforms.uPaving=valleyPaving;
+  sh.vertexShader='varying vec2 vSlab;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vSlab=position.xz;');
+  sh.fragmentShader='uniform sampler2D uPaving; varying vec2 vSlab;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+   vec2 panel=vSlab/7.5;
+   vec2 tile=abs(fract(panel)-.5);
+   float seam=smoothstep(.482,.499,max(tile.x,tile.y));
+   float stain=texture2D(uPaving,vSlab/34.).r;
+   float shade=fract(sin(dot(floor(panel),vec2(17.1,91.7)))*3478.);
+   diffuseColor.rgb*=.27+stain+.14*shade-.28*seam*(1.-smoothstep(80.,450.,length(vViewPosition)));`);
+ };
  flat(Wd,L,asph,0,0);flat(sm?14:23,L-120,twyM,twX,0,-.01);
  for(const zc of[-L/2+70,0,L/2-70])flat(Math.abs(twX)-Wd/2,sm?14:23,twyM,(twX+side*Wd/2)/2,zc,-.012);
  flat(apW,apL,apronM,apX,0,-.012);flat(Math.abs(apX-twX)+20,sm?14:30,twyM,(apX+twX)/2,0,-.011);
@@ -7209,7 +7341,36 @@ function buildAirport(ap,G,FE){
  inst(.5,L-160,yel,[[twX,0]],.02);
  {const rb=[];for(const e of[1,-1])for(let i=0;i<80;i++)rb.push([(hash(i,e+9)-.5)*Wd*.3,e*(L/2-150-hash(i,e+5)*600)]);const im=new THREE.InstancedMesh(new THREE.PlaneGeometry(.45,18).rotateX(-Math.PI/2),rub,rb.length),M=new THREE.Matrix4();rb.forEach(([x,z],i)=>{M.makeTranslation(x,Y+.035,z);im.setMatrixAt(i,M)});im.frustumCulled=false;grp.add(im)}
  const n1=String(Math.round(ap.hdg/10)%36||36).padStart(2,'0'),n2=String(Math.round((ap.hdg+180)/10)%36||36).padStart(2,'0');
- for(const [t,e] of[[n1,1],[n2,-1]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(Wd*.45,Wd*.75).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:textTex(t,160,220,'bold 170px sans-serif','#e9ecee'),transparent:true,roughness:.65}));m.rotation.y=e>0?0:Math.PI;m.position.set(0,Y+.04,e*(L/2-70));grp.add(m)}
+ if(ap===jetStrip){
+  const lanes=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),twyM,48);
+  const guides=new THREE.InstancedMesh(lanes.geometry,yel,48);
+  const segment=new THREE.Matrix4(),scale=new THREE.Vector3();
+  let index=0;
+  for(const batch of [lanes,guides]){
+   batch.frustumCulled=false;batch.receiveShadow=true;grp.add(batch);
+  }
+  // Large end pads give the outer main wheels room for a low-speed reversal.
+  for(const e of [-1,1]){
+   // Smooth entry and exit from the centreline to either side of the loop.
+   for(const side of [-1,1]){
+    let x=0,z=e*(L/2-840);
+    for(let j=1;j<=12;j++){
+     const t=j/12,nx=side*150*t*t*(3-2*t),nz=z+50*e;
+     const len=Math.hypot(nx-x,nz-z),angle=Math.atan2(nx-x,nz-z);
+     lanes.setMatrixAt(index,segment.makeRotationY(angle).scale(scale.set(32,1,len+6)).setPosition((nx+x)/2,Y-.018,(nz+z)/2));
+     guides.setMatrixAt(index++,segment.makeRotationY(angle).scale(scale.set(.6,1,len+.1)).setPosition((nx+x)/2,Y+.013,(nz+z)/2));
+     x=nx;z=nz;
+    }
+   }
+   const turn=new THREE.Mesh(new THREE.CircleGeometry(205,64).rotateX(-Math.PI/2),twyM);
+   turn.position.set(0,Y-.022,e*(L/2-240));turn.receiveShadow=true;grp.add(turn);
+   const loop=new THREE.Mesh(new THREE.RingGeometry(150,150.65,64,1,-Math.PI/2,Math.PI).rotateX(-Math.PI/2),yel);
+   loop.rotation.y=e>0?-Math.PI/2:Math.PI/2;
+   loop.position.set(0,Y+.013,e*(L/2-240));grp.add(loop);
+  }
+ }
+ const opposite=ap.parallel==='R'?'L':ap.parallel==='L'?'R':'';
+ for(const [t,e] of[[n1+(ap.parallel||''),1],[n2+opposite,-1]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(Wd*.45,Wd*.75).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:textTex(t,256,256,ap.parallel?'bold 112px sans-serif':'bold 172px sans-serif','#e9ecee'),transparent:true,roughness:.65}));m.rotation.y=e>0?0:Math.PI;m.position.set(0,Y+.04,e*(L/2-70));grp.add(m)}
  // edge lights
  {const n=Math.floor(L/60)+1,lg=new THREE.InstancedMesh(new THREE.CylinderGeometry(.12,.15,.5,6),new THREE.MeshStandardMaterial({color:'#f7f0d0',emissive:'#fff2c0',emissiveIntensity:.6}),2*n),M=new THREE.Matrix4();let k=0;for(const xx of[Wd/2+2,-Wd/2-2])for(let i=0;i<n;i++){M.makeTranslation(xx,ap.elev+.25,-L/2+i*(L/(n-1)));lg.setMatrixAt(k++,M)}lg.frustumCulled=false;grp.add(lg)}
  // PAPI: left of each landing threshold, 300 m in; the unit nearest the runway is set to 3.5 degrees
@@ -7219,13 +7380,13 @@ function buildAirport(ap,G,FE){
    const [wx,wz]=loc(lx,dz);FE.papi.push({sp,x:wx,z:wz,elev:ap.elev,appr,ang:[3.5,3.17,2.83,2.5][k],ap})}}
  // buildings: terminal, tower, hangars, fuel, windsock
  const std=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:lin(c),roughness:r,metalness:m});
- const add=(geo,mat,x,y,z,cast=true)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;grp.add(m);return m};
+ const add=(geo,mat,x,y,z,cast=true)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;m.userData.solid=true;grp.add(m);return m};
  const bx=apX+side*(apW/2+(sm?30:45));
  if(sm){add(new THREE.BoxGeometry(32,11,46),std('#aeb6bb',.6),bx+side*10,ap.elev+5.5,-60);const hr=add(new THREE.CylinderGeometry(16,16,46,24,1,false,0,Math.PI),std('#8a949b',.45),bx+side*10,ap.elev+11,-60);hr.rotation.x=Math.PI/2;hr.rotation.z=side>0?-Math.PI/2:Math.PI/2;hr.rotation.set(0,0,0);hr.geometry.rotateZ(Math.PI/2).rotateY(Math.PI/2);
   add(new THREE.BoxGeometry(14,4,26),std('#d9dcd7'),bx,ap.elev+2,60);
   {const [ax,az]=loc(bx-side*10,-95),[cx,cz]=loc(bx-side*10,-25);lifeWalk(ax,az,cx,cz,ap.elev+.06)}}
  else{{const tl=Math.min(420,L*.16),[ax,az]=loc(bx-side*7,-tl/2),[cx,cz]=loc(bx-side*7,tl/2);lifeWalk(ax,az,cx,cz,ap.elev+.06)}
-  const tm=new THREE.Mesh(BOXG,FMAT.glass);tm.scale.set(36,18,Math.min(420,L*.16));tm.position.set(bx+side*18,ap.elev,0);tm.receiveShadow=true;tm.castShadow=true;grp.add(tm);
+  const tm=new THREE.Mesh(BOXG,FMAT.glass);tm.scale.set(36,18,Math.min(420,L*.16));tm.position.set(bx+side*18,ap.elev,0);tm.receiveShadow=true;tm.castShadow=true;tm.userData.solid=true;grp.add(tm);
   tm.material=FMAT.glass;tm.geometry=BOXG;const tc=new THREE.Color().copy(PAL.glass[1]);tm.onBeforeRender=()=>{};
   add(new THREE.BoxGeometry(40,3,Math.min(440,L*.16)+20),std('#d7dadc',.5),bx+side*18,ap.elev+19.5,0);
   for(const hz of[-Math.min(420,L*.16)/2-120,Math.min(420,L*.16)/2+120])add(new THREE.BoxGeometry(60,20,70),std('#b9c0c4',.5,.2),bx+side*25,ap.elev+10,hz)}
@@ -7235,10 +7396,12 @@ function buildAirport(ap,G,FE){
  add(new THREE.ConeGeometry(6.6,2.4,16),std('#8c3b30',.7),twr[0],ap.elev+th2+5.6,twr[1]);
  {const [wx,wz]=loc(twr[0],twr[1]);FE.towers.push(new THREE.Vector3(wx,ap.elev+th2+2,wz))}
  add(new THREE.CylinderGeometry(2,2,7,16).rotateZ(Math.PI/2),std('#e5e6e2',.4),bx,ap.elev+2.2,sm?20:-Math.min(420,L*.16)/2-40);
- add(new THREE.CylinderGeometry(.12,.12,7),std('#d9dcd7'),-side*(Wd/2+40),ap.elev+3.5,L/2-250,false);
+ // Windsock masts are frangible: a wingtip over the runway edge must not wreck the aircraft.
+ add(new THREE.CylinderGeometry(.12,.12,7),std('#d9dcd7'),-side*(Wd/2+40),ap.elev+3.5,L/2-250,false).userData.solid=false;
  const sock=add(new THREE.CylinderGeometry(.23,.65,4,12,1,true).translate(0,2,0),
   new THREE.MeshStandardMaterial({color:'#ff6a1a',side:THREE.DoubleSide,roughness:.8}),
   -side*(Wd/2+40),ap.elev+6.6,L/2-250,false);
+ sock.userData.solid=false;
  FE.socks.push({sock,yaw:ap.hdg*D2R});
  if(!sm){
   // Lead-in markings at the three parking stands and a terminal canopy.
@@ -7268,7 +7431,7 @@ let LMK=null;
 function placeLandmark(l,G){
  if(!LMK&&typeof makeLandmarks==='function'){try{LMK=Object.assign(makeLandmarks(THREE),typeof moreLandmarks==='function'?moreLandmarks(THREE):{})}catch(e){console.error(e);LMK={}}}
  const f=LMK&&LMK[l.kind];if(!f)return;let g;try{g=f()}catch(e){console.error(e);return}
- g.traverse(o=>{if(o.isMesh){const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms){if(m.userData.lin)continue;m.userData.lin=1;if(m.color)m.color.convertSRGBToLinear();if(m.emissive)m.emissive.convertSRGBToLinear();if(m.map)m.map.encoding=THREE.sRGBEncoding}o.castShadow=false}});
+ g.traverse(o=>{if(o.isMesh){o.userData.solid=true;const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms){if(m.userData.lin)continue;m.userData.lin=1;if(m.color)m.color.convertSRGBToLinear();if(m.emissive)m.emissive.convertSRGBToLinear();if(m.map)m.map.encoding=THREE.sRGBEncoding}o.castShadow=false}});
  let y=Infinity;for(const [dx,dz] of[[0,0],[20,0],[-20,0],[0,20],[0,-20]])y=Math.min(y,W.h(l.x+dx,l.z+dz));
  if(l.s)g.scale.setScalar(l.s);g.position.set(l.x,l.kind==='stadium'?groundH(l.x,l.z):y-.3,l.z);g.rotation.y=(l.rot||0)*D2R;G.add(g);
 }
@@ -7286,8 +7449,8 @@ function buildWorld(){
   const pos=geo.attributes.position,shallow=new Float32Array(pos.count);
   for(let i=0;i<pos.count;i++)shallow[i]=sstep(-650,0,lakeSD(L,pos.getX(i)+b[0]+dx/2,pos.getZ(i)+b[2]+dz/2));
   geo.setAttribute('shallows',new THREE.BufferAttribute(shallow,1));
-  const w=new THREE.Mesh(geo,waterMat);w.position.set((b[0]+b[1])/2,L.level,(b[2]+b[3])/2);G.add(w)}
- for(const r of W.rivers)G.add(ribbon(r.pts,r.w+6,0,waterMat,(x,z)=>kzH(x,z,true)-1.6));
+  const w=new THREE.Mesh(geo,countryWater);w.position.set((b[0]+b[1])/2,L.level,(b[2]+b[3])/2);G.add(w)}
+ for(const r of W.rivers)G.add(ribbon(r.pts,r.w+6,0,countryWater,(x,z)=>kzH(x,z,true)-1.6));
  const piers=new Batch();
  for(const rd of W.roads){
   rd.profile=highwayProfile(rd,piers);
@@ -7302,12 +7465,12 @@ function buildWorld(){
  FE.bags=[];let nb=0,nh=0,nt=0,ns=0;
  for(const B of bags.values()){
   const far=new THREE.Group(),mid=new THREE.Group(),near=new THREE.Group();
-  for(const [b,g,m,sh,grp] of[[B.block,BOXG,FMAT.block,1,far],[B.glass,BOXG,FMAT.glass,1,far],[B.plain,BOXG,FMAT.plain,1,far],[B.house,BOXG,FMAT.house,0,mid],[B.roof,ROOFG,ROOFMAT,0,mid],[B.fence,BOXG,FMAT.plain,0,near]]){const im=b.mesh(g,m,sh);if(im)grp.add(im)}
+  for(const [b,g,m,sh,grp] of[[B.block,BOXG,FMAT.block,1,far],[B.glass,BOXG,FMAT.glass,1,far],[B.plain,BOXG,FMAT.plain,1,far],[B.house,BOXG,FMAT.house,0,mid],[B.roof,ROOFG,ROOFMAT,0,mid],[B.fence,BOXG,FMAT.plain,0,near]]){const im=b.mesh(g,m,sh);if(im){im.userData.solid=b!==B.fence;grp.add(im)}}
   if(B.street.length){   // streets draped over the ground (cities can sit on a slope)
-   const pos=[],idx=[];for(const [x,y,z,w,d,a] of B.street){const ca=Math.cos(a),sa=Math.sin(a),long=d>=w,L=long?d:w,Wd=long?w:d,n=Math.max(1,Math.ceil(L/45)),i0=pos.length/3;
-    for(let k=0;k<=n;k++){const t=-L/2+L*k/n;for(const s of[-Wd/2,Wd/2]){const lx=long?s:t,lz=long?t:s,vx=x+lx*ca-lz*sa,vz=z+lx*sa+lz*ca;pos.push(vx,W.h(vx,vz)+.35,vz)}
+   const pos=[],idx=[],lane=[];for(const [x,y,z,w,d,a] of B.street){const ca=Math.cos(a),sa=Math.sin(a),long=d>=w,L=long?d:w,Wd=long?w:d,n=Math.max(1,Math.ceil(L/45)),i0=pos.length/3;
+    for(let k=0;k<=n;k++){const t=-L/2+L*k/n;for(const s of[-Wd/2,Wd/2]){const lx=long?s:t,lz=long?t:s,vx=x+lx*ca-lz*sa,vz=z+lx*sa+lz*ca;pos.push(vx,W.h(vx,vz)+.35,vz);lane.push(s,t,Wd/2)}
      if(k){const j=i0+2*k;idx.push(j-2,j-1,j,j-1,j+1,j)}}}
-   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('lane',new THREE.Float32BufferAttribute(lane,3));g.setIndex(idx);g.computeVertexNormals();
    const sm=new THREE.Mesh(g,STREETMAT);sm.receiveShadow=true;mid.add(sm)}
   for(const d of B.dirt)mid.add(ribbon(d,7,.35,DIRTMAT));
   if(B.trees.length){const im=new THREE.InstancedMesh(TREEG.dec,treeMat,B.trees.length),M=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),p=new THREE.Vector3(),s=new THREE.Vector3(),cc=new THREE.Color();
@@ -7318,11 +7481,17 @@ function buildWorld(){
  for(const l of W.landmarks)placeLandmark(l,G);
  try{lifeBuild([...bags.values()],W)}catch(e){console.error('life',e)}
  if(W.id==='training')FE.grass=schoolGrass(G);
+ FE.structures=indexStructures(G);
  scene.add(G);FEAT=FE;updateBags(0,0,true);
  console.log('world',W.id,'bags',FE.bags.length,'buildings',nb,'houses',nh,'streets',ns,'trees',nt);
  return FE;
 }
 function updateBags(px,pz,all){if(!FEAT||!FEAT.bags)return;
+ // Widen the existing shadow map as we climb. Keep the tight aircraft
+ // shadow for taxiing and move through discrete sizes to avoid shimmer.
+ const agl=cam.position.y-groundH(px,pz);
+ const radius=agl<15?Math.max(24,AC.b*1.3):agl<55?160:agl<150?520:agl<420?1150:2050;
+ if(sun.shadow.camera.right!==radius)shadowBox(radius);
  if(FEAT.grass)for(const strip of FEAT.grass){
   strip.visible=!all&&SEASU.uSeas.value.x<.5&&Math.hypot(strip.position.x-px,pz,cam.position.y-FIELD)<285;
  }
@@ -7345,7 +7514,9 @@ function updateBags(px,pz,all){if(!FEAT||!FEAT.bags)return;
   flow.y=-Math.max(.2,4-WX.spd*.55);
   sock.quaternion.setFromUnitVectors(up,flow.normalize());
  }
- for(const b of FEAT.bags){const d=Math.max(0,Math.hypot(px-b.x,pz-b.z)-b.r);b.far.visible=all||d<32000;b.mid.visible=!all&&d<12000;b.near.visible=!all&&d<5000}}
+ for(const b of FEAT.bags){const d=Math.max(0,Math.hypot(px-b.x,pz-b.z)-b.r);b.far.visible=all||d<32000;
+  for(const m of b.far.children)if(m.isInstancedMesh)m.castShadow=d<3000;
+  b.mid.visible=!all&&d<12000;b.near.visible=!all&&d<5000}}
 function fixModel(g){g.traverse(o=>{if(!o.isMesh&&!o.isSprite)return;const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms){if(!m||m.userData.lin)continue;m.userData.lin=1;if(m.color)m.color.convertSRGBToLinear();if(m.emissive)m.emissive.convertSRGBToLinear();if(m.map)m.map.encoding=THREE.sRGBEncoding;if(m.transparent&&m.opacity>.3&&m.opacity<.7&&m.color&&m.color.b>m.color.r)m.opacity=.2}
  const p=o.isMesh&&o.geometry.parameters;if(p&&p.width<.06&&p.width===p.height&&p.height===p.depth)o.visible=false;if(o.isMesh&&!(o.material&&o.material.transparent)){o.castShadow=true;o.receiveShadow=true}})}
 function disposeWorld(){if(!FEAT)return;scene.remove(FEAT.group);FEAT.group.traverse(o=>{if(o.geometry&&o.geometry!==BOXG&&o.geometry!==ROOFG&&o.geometry!==STREETG&&o.geometry!==TREEG.dec)o.geometry.dispose()});FEAT=null;clearTiles()}
@@ -7386,6 +7557,88 @@ function moreLandmarks(THREE){
  }
  return {registan,opera};
 }
+
+/* Static structures. Keep references into the rendered instance buffers, not
+   another country-sized mesh. A cell's highest roof rejects overhead flights. */
+const structureCell=96;
+const structureKey=(i,j)=>i*100003+j;
+function indexStructures(root){
+ const cells=new Map(),matrix=new THREE.Matrix4(),box=new THREE.Box3();
+ let ceiling=-Infinity;
+ root.updateMatrixWorld(true);
+ root.traverse(mesh=>{
+  if(!mesh.isMesh||!mesh.userData.solid)return;
+  const geo=mesh.geometry;
+  if(!geo.boundingBox)geo.computeBoundingBox();
+  for(let k=0;k<(mesh.isInstancedMesh?mesh.count:1);k++){
+   if(mesh.isInstancedMesh){mesh.getMatrixAt(k,matrix);matrix.premultiply(mesh.matrixWorld)}
+   else matrix.copy(mesh.matrixWorld);
+   box.copy(geo.boundingBox).applyMatrix4(matrix);
+   const lo=box.min,hi=box.max;
+   ceiling=Math.max(ceiling,hi.y);
+   for(let i=Math.floor(lo.x/structureCell);i<=Math.floor(hi.x/structureCell);i++){
+    for(let j=Math.floor(lo.z/structureCell);j<=Math.floor(hi.z/structureCell);j++){
+     const key=structureKey(i,j);
+     let cell=cells.get(key);
+     if(!cell)cells.set(key,cell={top:-Infinity,items:[]});
+     cell.top=Math.max(cell.top,hi.y);
+     cell.items.push(mesh,k);
+    }
+   }
+  }
+ });
+ return {cells,ceiling};
+}
+
+const structureHit=(()=>{
+ const bounds=new THREE.Box3(),inv=new THREE.Matrix4(),local=new THREE.Vector3();
+ const ray=new THREE.Raycaster(),hits=[],body=new THREE.Mesh(undefined,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));
+ const tips=Array.from({length:24},()=>new THREE.Vector3()),travel=new THREE.Vector3(),end=new THREE.Vector3();
+ function crosses(a,b){
+  ray.ray.origin.copy(a);
+  ray.far=ray.ray.direction.subVectors(b,a).length();
+  if(!ray.far)return false;
+  ray.ray.direction.normalize();
+  hits.length=0;
+  body.raycast(ray,hits);
+  return hits.length>0;
+ }
+ return function(s,dt){
+  if(!FEAT?.structures)return false;
+  const {cells,ceiling}=FEAT.structures;
+  const p=s.pos,r=AC.b*.85+5;
+  if(p.y-r>ceiling)return false;
+  let count=0;
+  for(let i=Math.floor((p.x-r)/structureCell);i<=Math.floor((p.x+r)/structureCell);i++){
+   for(let j=Math.floor((p.z-r)/structureCell);j<=Math.floor((p.z+r)/structureCell);j++){
+    const cell=cells.get(structureKey(i,j));
+    if(!cell||p.y-r>cell.top)continue;
+    const list=cell.items;
+    for(let k=0;k<list.length;k+=2){
+     const mesh=list[k],g=mesh.geometry,m=body.matrixWorld;
+     if(mesh.isInstancedMesh){mesh.getMatrixAt(list[k+1],m);m.premultiply(mesh.matrixWorld)}
+     else m.copy(mesh.matrixWorld);
+     bounds.copy(g.boundingBox).applyMatrix4(m);
+     if(bounds.distanceToPoint(p)>r)continue;
+     if(!count){
+      for(const h of HARD)tips[count++].copy(h).applyQuaternion(s.q).add(p);
+      if(s.gearPos>.9)for(const wheel of GEAR)tips[count++].copy(wheel.p).applyQuaternion(s.q).add(p);
+      travel.copy(s.vel).multiplyScalar(dt);
+     }
+     // The fuselage may already be inside a large building after a reset.
+     if(g.type==='BoxGeometry'&&g.boundingBox.containsPoint(local.copy(p).applyMatrix4(inv.copy(m).invert())))return true;
+     // Use the actual triangles for sloping roofs, domes and open landmarks.
+     body.geometry=g;
+     if(crosses(p,end.copy(p).add(travel))||crosses(tips[0],tips[1]))return true;
+     for(let n=0;n<count;n++){
+      if(crosses(p,tips[n])||crosses(tips[n],end.copy(tips[n]).add(travel)))return true;
+     }
+    }
+   }
+  }
+  return false;
+ };
+})();
 
 /* ---------- living ground: cars and lorries on the highways, cars and buses in city streets, herds in the steppe,
    people walking in streets, villages and at airport terminals ----------
@@ -8152,7 +8405,8 @@ function fTarget(){const f=S.flight,p=st.pos;if(!f)return[p.x,p.z];
   f.departure=null;
  }
  const along=(p.x-f.rl.thx)*f.rl.dx+(p.z-f.rl.thz)*f.rl.dz;
- if(!f.legFinal){const d=Math.hypot(p.x-f.IF[0],p.z-f.IF[1]);if(d<1800||(along>-9000&&along<-2500&&Math.abs((p.x-f.rl.thx)*-f.rl.dz+(p.z-f.rl.thz)*f.rl.dx)<1200))f.legFinal=true}
+ // Crossing the final from the runway side does not count: a jet pointing away has no room to turn back.
+ if(!f.legFinal){const d=Math.hypot(p.x-f.IF[0],p.z-f.IF[1]);if(d<1800||(along>-9000&&along<-2500&&st.vel.x*f.rl.dx+st.vel.z*f.rl.dz>0&&Math.abs((p.x-f.rl.thx)*-f.rl.dz+(p.z-f.rl.thz)*f.rl.dx)<1200))f.legFinal=true}
  else if(along>f.dst.len*.8&&!st.onGround&&!f.done){f.legFinal=false;if(f.phase===5)f.phase=4;toast(UI[S.lang].goAround,5000);A.chime();if(!AP.on&&vars().agl_ft>300){}}
  return f.legFinal?[f.rl.thx,f.rl.thz]:f.IF}
 function checkFlight(dt){
@@ -8184,7 +8438,7 @@ function apStep(dt){
  if(v.on_ground){apOff();return}
  let hdgT=AP.hdg;
  if(AP.mode==='NAV'&&f){const fv=flightVars();hdgT=fv.brg;
-  if(f.legFinal){const xt=(st.pos.x-f.rl.thx)*-f.rl.dz+(st.pos.z-f.rl.thz)*f.rl.dx;hdgT=(f.rl.hdg-clamp(xt*.03,-30,30)+360)%360}
+  if(f.legFinal){const xt=(st.pos.x-f.rl.thx)*-f.rl.dz+(st.pos.z-f.rl.thz)*f.rl.dx;hdgT=(f.rl.hdg-clamp(xt*.06*Math.min(1,155/Math.max(60,v.gs_kt)),-30,30)+360)%360}
   AP.alt=f.phase>=3?f.desc:f.cruise;
   // never descend below 1000 ft over the highest ground between here and the final-approach point
   if(f.phase>=3&&!f.legFinal){if(!(f.msaT>f.t-1)){let top=0;for(let i=0;i<=24;i++){const k=i/24;top=Math.max(top,W.h(mix(st.pos.x,f.IF[0],k),mix(st.pos.z,f.IF[1],k)))}f.msa=Math.ceil((top*FT+1000)/100)*100;f.msaT=f.t}AP.alt=Math.max(AP.alt,f.msa)}
@@ -8254,10 +8508,88 @@ function switchWorld(id){
  buildWorld();mapBase=null;
  if(FEAT.water)FEAT.water.visible=true;
 }
-function selectAC(id){
- econInit();if(!ACS[id]||!owns('ac',id))id='trainer';
+function selectAC(id,practice=false){
+ const loan=practice&&Object.hasOwn(schoolTypes,id);
+ econInit();if(!ACS[id]||(!loan&&!owns('ac',id)))id='trainer';
  if(plane&&AC.id===id)return;
  if(plane)scene.remove(plane);setAC(id);plane=buildPlaneModel();applyLivery(plane);scene.add(plane);shadowBox(Math.max(24,AC.b*1.3));
+}
+
+// Entry settings for a trimmed 3-degree final in level 1 weather.
+// These are initial pilot inputs only. No flight assistance runs in a lesson.
+const schoolTypes={
+ trainer:{pitch:.656,trim:-.249,power:.617},
+ a320:{pitch:6.53,trim:.199,power:.185},
+ a388:{pitch:5.51,trim:.134,power:.324}
+};
+const schoolSpeed=()=>AC.vref+(AC.jet?7:0);
+function schoolText(key){
+ return HANDLING[key][S.lang==='kk'?1:0].replace('{speed}',schoolSpeed()).replace('{vr}',AC.vr).replace('{climb}',AC.climb);
+}
+function schoolMenu(esc){
+ let html='<h3>'+esc(schoolText('title'))+'</h3><p>'+esc(schoolText('loan'))+'</p><div class="grid">';
+ for(const id of Object.keys(schoolTypes))for(const kind of ['depart','land']){
+  html+='<button data-school="'+id+':'+kind+'"><b>'+esc(ACS[id].name)+'</b><span>'+esc(schoolText(kind))+' · '+(id==='trainer'?'27L':'27R')+'</span></button>';
+ }
+ return html+'</div>';
+}
+function startSchool(id,kind){
+ if(!Object.hasOwn(schoolTypes,id)||!['land','depart'].includes(kind))return;
+ switchWorld('training');selectAC(id,true);wxRoll('training',FIELD,true);
+ const ap=AC.jet?jetStrip:WT.airports[0],threshold=rwyEnd(ap,270).thx,land=kind==='land';
+ S.mission=-5;S.flight=S.tut=null;S.done=S.paused=S.showMenu=false;
+ S.lesson={id,kind,threshold,key:land?(AC.jet?'jet':'final'):'roll',hold:0,time:0};
+ ringGrp.clear();rings.length=ringIdx=0;
+ const base={z:ap.z,hdg:270,elev:FIELD};
+ if(land){
+  const d=AC.jet?5000:2000,y=FIELD-AC.gear[0][1]+15+d*Math.tan(3*D2R);
+  const preset=schoolTypes[id],speed=schoolSpeed()/KT/Math.sqrt(rho(y)/1.225);
+  place({...base,x:threshold+d,y,flaps:AC.jet?2:3,thr:preset.power});
+  st.gearHandle=st.gearPos=1;st.trim=preset.trim;
+  st.q.setFromEuler(new THREE.Euler(preset.pitch*D2R,-270*D2R,0,'YXZ'));
+  st.vel.set(-speed*Math.cos(3*D2R)+WIND.x,0,0);
+  st.vel.y=st.vel.x*Math.tan(3*D2R);
+ }else place({...base,x:threshold-80,ground:true,flaps:AC.flapsTO});
+ st.onGround=!land;st.touchVs=0;st.ias=land?schoolSpeed():0;
+ $('menu').hidden=true;$('toast').style.display='none';hideWarn();labels();view.focus();
+}
+function schoolCard(){
+ const l=S.lesson,line=schoolText(l.key);
+ $('cT').textContent=AC.name+' · '+schoolText(l.kind)+' · '+(AC.jet?'27R':'27L');
+ $('cG').textContent=l.readout||'';$('cS').textContent=line;$('cP').innerHTML='';
+ $('cNext').hidden=!S.done;$('cNext').textContent=l.kind==='depart'?schoolText('land'):UI[S.lang].menu;
+ if(lastSaid!==line){lastSaid=line;say(line)}
+}
+function checkSchool(dt){
+ if(S.done||st.crashed||S.showMenu||S.paused)return;
+ const l=S.lesson,v=vars(),ap=AC.jet?jetStrip:WT.airports[0],p=st.pos;
+ const height=(p.y+AC.gear[0][1]-FIELD)*FT;
+ let key=l.key,info=Math.round(st.onGround&&l.kind==='land'?v.gs_kt:v.ias_kt)+' kt · '+Math.round(height)+' ft · '+Math.round(v.hdg_deg)+'°';
+ if(l.kind==='depart'){
+  if(height>=1000&&!st.flaps&&(!AC.retract||!st.gearHandle))l.turn=true;
+  if(l.turn){
+   const delta=Math.abs(v.hdg_deg-90);
+   key=delta<16?'level':AC.jet?'wide':'turn';
+   if(v.bank_deg>10&&(v.hdg_deg>290||v.hdg_deg<65))l.rightTurn=true;
+   l.hold=l.rightTurn&&delta<7&&Math.abs(v.bank_deg)<6&&height>800?l.hold+dt:0;
+   S.done=l.hold>=3;
+  }else key=height<3?'roll':height>150&&AC.retract&&st.gearHandle?'gear':height>400&&st.flaps?'clean':'climb';
+ }else if(st.onGround||l.landed){
+  l.landed=true;
+  if(!onRunway(ap,p.x,p.z,0))l.missed=true;
+  key=l.missed?'retry':'brake';
+  S.done=!l.missed&&st.onGround&&v.gs_kt<3&&st.thr<.05;
+ }else if(height<(AC.jet?60:25))key='flare';
+ else{
+  key=AC.jet?'jet':'final';
+  const error=height-(15+(p.x-l.threshold)*Math.tan(3*D2R))*FT;
+  info+=' · '+schoolText(error>25?'high':error< -25?'low':'path');
+  if(Math.abs(p.z-ap.z)>ap.wid*.25)info+=' · '+schoolText(p.z<ap.z?'left':'right');
+  if(Math.abs(v.ias_kt-schoolSpeed())>5)info+=' · '+schoolText(v.ias_kt<schoolSpeed()?'slow':'fast');
+ }
+ if(S.done){key='complete';A.success()}
+ l.time+=dt;
+ if(l.time>.2||key!==l.key){l.time=0;l.key=key;l.readout=info;schoolCard()}
 }
 
 /* ---------- weather: harder weather unlocks with the pilot's level; can be switched off in the menu ----------
@@ -8436,7 +8768,7 @@ function payFlight(f,stars){
 function rcptHTML(r){const u=UI[S.lang],row=(a,b,c)=>'<div'+(c?' class="'+c+'"':'')+'><span>'+a+'</span><b>'+b+'</b></div>';
  return row(u.rcPax(r.pax,fmtT(r.t)),'+'+fmtT(r.rev))+(r.tips?row(r.tips>0?u.rcTips:u.rcRefund,(r.tips>0?'+':'−')+fmtT(Math.abs(r.tips)),r.tips>0?'':'neg'):'')
   +(r.bonus?row(u.rcWx,'+'+fmtT(r.bonus)):'')+row(u.rcFuel,'−'+fmtT(r.fuel),'neg')+row(u.rcTotal,fmtT(r.total),'tot')}
-function crashFee(){if(S.mission===-2||S.mission===-1||S.mission===-4)return 0;   // free practice: no repair bill
+function crashFee(){if(S.mission===-5||S.mission===-2||S.mission===-1||S.mission===-4)return 0;   // free practice: no repair bill
  const r=Math.min(PROG.money||0,Math.round((ECON.ac[AC.id]||ECON.ac.trainer).value*ECON.repair));if(r>0){PROG.money-=r;progSave()}return r}
 
 /* the player's own airline: a made-up name and two colours (PROG.air), flown as the paint 'air'.
@@ -8649,6 +8981,7 @@ function rho(y){return 1.225*Math.exp(-y/8500)}
 function step(dt){
  const s=st,q=s.q;
  fwd.set(0,0,-1).applyQuaternion(q);up.set(0,1,0).applyQuaternion(q);right.set(1,0,0).applyQuaternion(q);
+ if(structureHit(s,dt)){crash('hard');return}
  // gusts in the mountains and low over the steppe
  turbT+=dt;const sH=surfH(s.pos.x,s.pos.z),agl=s.pos.y-sH,rough=(W.id==='kz'?(sH>1200?1.5:.7):s.pos.z>5000?1.6:.6)*sstep(5,60,agl)*(AC.m>5000?.6:1);
  const gust=T[11].set(Math.sin(turbT*.7)+Math.sin(turbT*2.3+1),Math.sin(turbT*1.1+2)*.8+Math.sin(turbT*3.1),Math.sin(turbT*.9+4)).multiplyScalar(rough*.6*WX.turb).addScaledVector(WXG,wxGust(turbT)*sstep(2,40,agl));
@@ -8739,7 +9072,7 @@ function vars(){
 }
 function reset(i){
  wxRoll('training',FIELD,i===-2);switchWorld('training');selectAC(i===-1?S.acSel:'trainer');AP.on=false;AP.at=false;S.warp=1;S.flight=null;
- const m=MIS[i],sp=m?m.start:i===-2?MIS[0].start:FREE,s=st;s.gearPos=s.gearHandle=1;s.gHold=null;
+ const m=MIS[i],sp=m?m.start:i===-2?MIS[0].start:AC.jet?{...FREE,pos:[jetStrip.x+jetStrip.len/2-80,jetStrip.z],flaps:AC.flapsTO}:FREE,s=st;s.gearPos=s.gearHandle=1;s.gHold=null;
  controlTick=acc=0;S.mission=i;S.stepI=0;S.hold=0;S.done=false;s.crashed=0;s.w.set(0,0,0);s.flaps=s.flapPos=sp.flaps;s.trim=0;s.brake=0;s.airTime=sp.ground?0:5;
  const gh=surfH(sp.pos[0],sp.pos[1]);s.pos.set(sp.pos[0],sp.ground?FIELD-AC.gear[0][1]+.02:(sp.abs?sp.alt:Math.max(sp.alt,gh+120)),sp.pos[1]);
  s.q.setFromEuler(new THREE.Euler(sp.ground?0:.03,-sp.hdg*D2R,0,'YXZ'));
@@ -8750,13 +9083,14 @@ function reset(i){
  firstCam=true;updateTiles(s.pos.x,s.pos.z,1e9);
  $('menu').hidden=true;S.showMenu=false;hideWarn();renderCard(true);view.focus();try{$('mis').value=String(i)}catch(e){}
 }
-function restart(){S.wxKeep=1;if(S.mission===-3&&S.flight)startFlight(S.flight.r);else if(S.mission===-4)startFreeKZ(S.freeAp);else reset(S.mission)}
+function restart(){S.wxKeep=1;if(S.mission===-5)startSchool(S.lesson.id,S.lesson.kind);else if(S.mission===-3&&S.flight)startFlight(S.flight.r);else if(S.mission===-4)startFreeKZ(S.freeAp);else reset(S.mission)}
 function crash(kind){if(st.crashed)return;st.crashed=1;st.crashKind=kind;st.vel.set(0,0,0);st.w.set(0,0,0);A.crash();const fee=crashFee();toast(UI[S.lang][kind==='water'?'water':'crash']+(fee?'  '+UI[S.lang].repair(fmtT(fee)):''),1e9)}
 function L(o,b){return o?(S.lang==='kk'?o[b+'_kk']||o.kk||o[b+'_en']||o.en:o[b+'_en']||o.en)||'':''}
 let lastSaid='';
 function renderCard(force){
  const c=$('card'),m=MIS[S.mission];c.hidden=S.showMenu;if(S.showMenu)return;$('cR').hidden=true;
  $('cNext').hidden=true;
+ if(S.mission===-5)return schoolCard();
  if(S.mission===-2&&S.tut){const u=UI[S.lang],i=S.tut.i,t=TUT[i],d=TSTEP[t.id];$('cT').textContent=u.tut;$('cG').textContent=u.stepOf(i+1,TUT.length);const line=S.lang==='kk'?t.kk:t.en;$('cS').textContent=line;
   $('cP').innerHTML=TUT.map((_,k)=>'<i class="'+(k<i?'done':k===i?'now':'')+'"></i>').join('');$('cNext').hidden=!d.info;$('cNext').textContent=u.next;if(line!==lastSaid||force){lastSaid=line;say(line)}return}
  if(S.mission===-3&&S.flight){const u=UI[S.lang],f=S.flight;$('cT').textContent=AC.name;$('cG').textContent=u.flightGoal(f.depCity,f.city,f.r.km);
@@ -8770,6 +9104,7 @@ function renderCard(force){
 }
 function say(t){if(!S.voice||!t||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=S.lang==='kk'?'kk-KZ':'en-GB';const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(S.lang==='kk'?'kk':'en'));if(v)u.voice=v;else if(S.lang==='kk')return;u.rate=1;speechSynthesis.speak(u)}catch(e){}}
 function checkMission(dt){
+ if(S.mission===-5)return checkSchool(dt);
  const m=MIS[S.mission];if(!m||S.done||st.crashed)return;
  if(m.rings&&ringIdx<rings.length){const r=rings[ringIdx],d=T[0].copy(st.pos).sub(r.p),a=d.dot(r.ax);const lat=T[1].copy(d).addScaledVector(r.ax,-a).length();
   if(r.side!==null&&r.side<0&&a>=0&&lat<46){ringIdx++;tintRings();A.chime()}else if(Math.abs(a)>120)r.side=null;r.side=Math.abs(a)<120?a:null}
@@ -8812,7 +9147,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.target.tagName=
   if(AP.on){const da=(k==='ArrowDown'||k==='s'||k==='S')?500:(k==='ArrowUp'||k==='w'||k==='W')?-500:0,dh=(k==='ArrowRight'||k==='d'||k==='D')?10:(k==='ArrowLeft'||k==='a'||k==='A')?-10:0;
    if(da){AP.alt=Math.max(1000,Math.round((AP.alt+da)/100)*100);if(AP.mode==='NAV')AP.mode='HDG',AP.hdg=Math.round(vars().hdg_deg);AP.userAlt=true}
    if(dh){if(AP.mode==='NAV')AP.hdg=Math.round(vars().hdg_deg/10)*10;AP.mode='HDG';AP.hdg=(AP.hdg+dh+360)%360}}
-  if((k==='g'||k==='G')&&AC.retract){if(st.onGround)toast(u.gearGround);else{st.gearHandle=st.gearHandle?0:1;A.chime()}}
+  if(k==='g'||k==='G')toggleGear()
   if(k==='t'||k==='T'){if(st.onGround||vars().agl_ft<500){S.warp=1;toast(u.warpLow)}else S.warp=S.warp>=8?1:S.warp*2}
   if(k==='m'||k==='M'){$('map').hidden=!$('map').hidden}
   if(!e.repeat&&['+','=','PageUp','-','_','PageDown'].includes(k))AP.at=false}
@@ -8830,6 +9165,12 @@ const stick={x:0,y:0,on:false};
  el.addEventListener('pointermove',e=>{if(e.pointerId===id)mv(e)});
  const up_=()=>{id=null;stick.on=false;stick.x=stick.y=0;kn.style.transform=''};el.addEventListener('pointerup',up_);el.addEventListener('pointercancel',up_);}
 $('thr').addEventListener('input',e=>{AP.at=false;st.thr=e.target.value/100});
+function toggleGear(){
+ if(!AC.retract)return;
+ if(st.onGround)toast(UI[S.lang].gearGround);
+ else{st.gearHandle=st.gearHandle?0:1;A.chime()}
+}
+$('tGear').onclick=toggleGear;
 for(const [id,delta] of [['trimUp',.02],['trimDown',-.02]]){
  $(id).onclick=()=>{st.trim=clamp(st.trim+delta,-.5,.5);toast('TRIM '+Math.round(st.trim*100)+'%',1000)};
 }
@@ -8856,7 +9197,11 @@ function readInput(dt){
 function cycleCam(){S.cam=(S.cam+1)%3;labels()}
 function togglePause(){S.paused=!S.paused;labels();if(S.paused)toast(UI[S.lang].paused,1e9);else $('toast').style.display='none'}
 function showHelp(){const u=UI[S.lang];$('hT').textContent=u.controls;$('hK').innerHTML=u.keys.map(([k,d])=>'<kbd>'+k+'</kbd><span>'+d+'</span>').join('');$('hNote').textContent=u.note;$('help').hidden=false}
-$('cNext').onclick=()=>{tutNext();view.focus()};
+$('cNext').onclick=()=>{
+ if(S.mission===-5){if(S.lesson.kind==='depart')startSchool(S.lesson.id,'land');else showMenu()}
+ else tutNext();
+ view.focus();
+};
 $('hClose').onclick=()=>{$('help').hidden=true;view.focus()};
 const airDraft={name:'',body:'#f4f6f8',acc:'#1d3f8f'};
 function showMenu(){S.showMenu=true;$('menu').hidden=false;$('card').hidden=true;renderMenu()}
@@ -8868,6 +9213,7 @@ function renderMenu(){
  let h='<div class="pilot"><span>'+esc(u.level)+' '+lv+' · '+esc(L(WTXT.levels[lv-1],''))+'</span><span>'+PROG.xp+' '+u.xp+'</span><div class="xpbar"><i style="width:'+(nx?Math.round(100*(PROG.xp-LEVELS[lv-1])/(nx-LEVELS[lv-1])):100)+'%"></i></div><span style="color:var(--mute);font-weight:400">'+esc(nx?u.nextAt(nx):u.maxLvl)+'</span><span class="money">💰 '+fmtT(PROG.money||0)+'</span></div>';
  econInit();const money=PROG.money||0;
  const buyBtn=(kind,id,inner,p)=>{const ok=money>=p;return '<button class="buyb" data-buy="'+kind+':'+id+'"'+(ok?'':' disabled')+'>'+inner+'<span class="price">'+esc(ok?u.buy+' · '+fmtT(p):u.need(fmtT(p-money)))+'</span></button>'};
+ h+=schoolMenu(esc);
  h+='<h3>'+esc(u.sPlane)+'</h3><div class="acs">'+ACORDER.map(id=>'<div class="acw">'+acCard(id)+'<button class="vwi" data-info="'+id+'" title="'+esc(u.vwInfo)+'" aria-label="'+esc(u.vwInfo)+'">ℹ</button></div>').join('')+'</div>';
  function acCard(id){const a=ACS[id],lk=lv<a.lvl,p=ECON.ac[id].price,desc=esc(L(WTXT.aircraft[id],'').split('. ')[0]),pax='<span class="pax">👤 '+ECON.ac[id].pax+'</span>';
   if(owns('ac',id))return '<button data-ac="'+id+'" aria-pressed="'+(S.acSel===id)+'"><b>'+esc(a.name)+'</b><span>'+desc+'</span>'+pax+'</button>';
@@ -8892,6 +9238,7 @@ function renderMenu(){
   +'<div class="setrow"><input id="codeIn" class="code" placeholder="'+esc(u.codePh)+'" autocomplete="off" spellcheck="false"><button data-code="load">'+esc(u.codeLoad)+'</button></div><p class="setnote">'+esc(u.codeNote)+'</p>';
  $('mGrid').className='';$('mGrid').innerHTML=h;
  const tips=QWEN.tips||[];$('mFact').textContent=tips.length?'✈ '+L(tips[Math.floor(Date.now()/9000)%tips.length],''):'';
+ for(const b of $('mGrid').querySelectorAll('button[data-school]'))b.onclick=()=>{A.unlock();startSchool(...b.dataset.school.split(':'))};
  for(const b of $('mGrid').querySelectorAll('button[data-i]'))b.onclick=()=>{A.unlock();const i=+b.dataset.i;if(i===-2)S.tutCk=0;if(i===-4)startFreeKZ('almaty');else reset(i);labels()};
  for(const b of $('mGrid').querySelectorAll('button[data-r]'))b.onclick=()=>{A.unlock();startFlight(ROUTES.find(r=>r.id===b.dataset.r));labels()};
  for(const b of $('mGrid').querySelectorAll('button[data-buy]'))b.onclick=()=>{const [k,id]=b.dataset.buy.split(':'),p=priceOf(k,id);
@@ -8922,16 +9269,18 @@ function renderMenu(){
  for(const b of $('mGrid').querySelectorAll('button[data-ac]'))b.onclick=()=>{S.acSel=PROG.ac=b.dataset.ac;progSave();renderMenu()};
 }
 function labels(){
+ $('tGear').hidden=!AC.retract;
  const u=UI[S.lang];$('sub').textContent=u.sub;$('bCam').textContent=u.cam[S.cam];$('bLang').textContent=S.lang==='en'?'ҚАЗ':'EN';
  $('bFs').title=u.fs;$('bHelper').textContent=u.helper;$('bSnd').textContent=u.snd;$('bVoice').textContent=u.voice;$('bTouch').textContent=u.touch;$('bPause').textContent=S.paused?u.resume:u.pause;
  $('bHelper').setAttribute('aria-pressed',S.helper);$('bSnd').setAttribute('aria-pressed',S.sound);$('bVoice').setAttribute('aria-pressed',S.voice);$('bTouch').setAttribute('aria-pressed',S.touch);
  $('stage').classList.toggle('touch',S.touch);
  const sel=$('mis');sel.innerHTML='<option value="menu">'+u.menu+'…</option><option value="-2">'+u.tut+'</option>'+MIS.map((m,i)=>'<option value="'+i+'">'+(i+1)+'. '+L(m,'title').replace(/</g,'&lt;')+'</option>').join('')+'<option value="-1">'+u.free+'</option><option value="-4">'+u.freeKZ+'</option>'+(S.mission===-3&&S.flight?'<option value="-3">'+S.flight.depCity+' → '+S.flight.city+'</option>':'');
+ if(S.mission===-5)sel.innerHTML+='<option value="-5">'+AC.name+' · '+schoolText(S.lesson.kind)+'</option>';
  sel.value=S.showMenu?'menu':String(S.mission);
  document.documentElement.lang=S.lang==='kk'?'kk':'en';
  if(S.showMenu)renderMenu();renderCard(true);
 }
-$('mis').onchange=e=>{const v=e.target.value;if(v==='menu')showMenu();else if(v==='-4')startFreeKZ('almaty');else if(v==='-3')restart();else{if(+v===-2)S.tutCk=0;reset(+v)}labels()};
+$('mis').onchange=e=>{const v=e.target.value;if(v==='menu')showMenu();else if(v==='-4')startFreeKZ('almaty');else if(v==='-3'||v==='-5')restart();else{if(+v===-2)S.tutCk=0;reset(+v)}labels()};
 $('bCam').onclick=cycleCam;$('bHelp').onclick=showHelp;$('bPause').onclick=togglePause;
 $('bLang').onclick=()=>{S.lang=S.lang==='en'?'kk':'en';labels()};
 $('bHelper').onclick=()=>{S.helper=!S.helper;labels()};
@@ -8990,7 +9339,7 @@ function frame(now){
  const tt=now/1000;if(parts.beacon)parts.beacon.visible=(tt%1.3)<.15;if(parts.strobeL)parts.strobeL.visible=parts.strobeR.visible=(tt%1.7)<.06||((tt-.12)%1.7+1.7)%1.7<.05;
  for(const p of FEAT.papi){const d=Math.hypot(s.pos.x-p.x,s.pos.z-p.z);if(d>16000)continue;const a=Math.atan2(s.pos.y-p.elev,Math.max(d,1))*R2D;p.sp.material.color.set(a>p.ang?'#ffffff':'#ff2a1a')}
  updateTiles(S.showMenu?cam.position.x:s.pos.x,S.showMenu?cam.position.z:s.pos.z,4);if(frameN%15===0)updateBags(cam.position.x,cam.position.z);if((frameN++)%6===0)drawMap();wxFrame();lifeFrame(S.paused||S.showMenu?0:dt);econFrame();drawHud();
- updateCam(dt);sky.position.copy(cam.position);
+ updateCam(dt);cullTreeBatches();sky.position.copy(cam.position);
  A.update({rain01:flakes.visible||rain.visible?WX.rain*(WX.ptype==='snow'?.15:1):0,hail01:WX.ptype==="hail"&&rain.visible?WX.rain:0,rpm01:AC.jet||AC.id==='twin'?clamp(s.eng*.9+.1,0,1):clamp((s.rpm-600)/2200,0,1),airspeed01:clamp(s.ias/(AC.vcruise*1.4),0,1),stallWarn:s.stallWarn&&!S.paused&&!S.showMenu,onGround:s.onGround,gearRumble01:s.onGround?clamp(Math.hypot(s.vel.x,s.vel.z)/30,0,1):0,gForce:s.gload});
  R.render(scene,cam);drawPanel(dt);
  requestAnimationFrame(frame);
@@ -9004,7 +9353,7 @@ function start(saved){
  labels();ro.observe($('stage'));resize();$('load').remove();A.setMuted(!S.sound);
  requestAnimationFrame(t=>{last=t;frame(t)});
 }
-window.__sim={groundH,rwyClear,rwyEnd,activeRwy,st,S,ctl,reset,vars,MIS,keys,AP,PROG,startFlight,startFreeKZ,selectAC,switchWorld,ROUTES,get AC(){return AC},get W(){return W},updateTiles,TILES,award,step,apStep,apEngage,checkFlight,selftest:()=>selftest(),get FEAT(){return FEAT},flightVars};
+window.__sim={startSchool,checkSchool,restart,groundH,rwyClear,rwyEnd,activeRwy,st,S,ctl,reset,vars,MIS,keys,AP,PROG,startFlight,startFreeKZ,selectAC,switchWorld,ROUTES,get AC(){return AC},get W(){return W},updateTiles,TILES,award,step,apStep,apEngage,checkFlight,selftest:()=>selftest(),get FEAT(){return FEAT},flightVars};
 function selftest(){
  const out=[],dt=1/200,V=()=>vars();let pT=0,pI=0;
  const run=(sec,fn)=>{for(let t=0;t<sec&&!st.crashed;t+=dt){fn&&fn(t);step(dt)}};
