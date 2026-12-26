@@ -4,7 +4,7 @@ import hashlib, os, sys, html
 
 SITE = sys.argv[1]
 URL = "https://bekdaulet.github.io"
-QYRAN = "https://claude.ai/artifact/GVBcKt46kt7LwfP2WC3BnC"
+QYRAN = "/apps/qyran/play/"
 GH = "https://github.com/bekdaulet/"
 
 def apk(path):
