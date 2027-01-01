@@ -1,0 +1,45 @@
+// A small moving swimmer, drawn from joints: side view, from above, from the front. Each picture exists right and wrong.
+const Figure = (() => {
+  const W = 300, H = 128, SEA = 46, rad = d => d * Math.PI / 180, lerp = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
+  const path = (keys, t) => { t = ((t % 1) + 1) % 1; for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) { const [a, ax, ay] = keys[i - 1], [b, bx, by] = keys[i], k = ease((t - a) / (b - a)); return [lerp(ax, bx, k), lerp(ay, by, k)]; } return keys[0].slice(1); };
+  const HIGH = [[0, 59, 3], [.12, 60, 8], [.26, 46, 36], [.38, 14, 53], [.5, -22, 48], [.6, -52, 22], [.68, -52, 0], [.79, -18, -24], [.9, 28, -20], [1, 59, 3]], STRAIGHT = [[0, 59, 3], [.12, 58, 14], [.26, 40, 45], [.38, 2, 60], [.5, -34, 49], [.6, -56, 20], [.68, -58, -8], [.79, -22, -56], [.9, 38, -46], [1, 59, 3]];
+  function joint(sx, sy, hx, hy, a, b, score) { let dx = hx - sx, dy = hy - sy, d = Math.hypot(dx, dy); const m = a + b - .5; if (d > m) { dx *= m / d; dy *= m / d; d = m; } const k = (a * a - b * b + d * d) / (2 * d), h = Math.sqrt(Math.max(0, a * a - k * k)), ux = dx / d, uy = dy / d, one = [sx + ux * k - uy * h, sy + uy * k + ux * h], two = [sx + ux * k + uy * h, sy + uy * k - ux * h]; return { e: score(one) >= score(two) ? one : two, h: [sx + dx, sy + dy] }; }
+  const line = (c, pts, w, col) => { c.strokeStyle = col; c.lineWidth = w; c.lineCap = c.lineJoin = 'round'; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.stroke(); }, dot = (c, x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
+  const guide = (c, a, b, col) => { c.save(); c.setLineDash([5, 5]); line(c, [a, b], 2, col); c.restore(); };
+  function sea(c, t, C, y = SEA) { c.fillStyle = C.water; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W; x += 6) c.lineTo(x, y + Math.sin(x / 22 + t * 1.6) * 1.6); c.lineTo(W, H); c.fill(); }
+
+  function side(c, fig, bad, t, C) {
+    sea(c, t, C); const sp = .42, ph = (t * sp) % 1, S = [176, SEA + 13]; let tilt = 2, lift = 0, turn = 0, keys = HIGH, drop = false, p1 = ph, p2 = ph + .5, kickA = 8, knee = 14, arms = 2;
+    const win = (x, a, b) => x > a && x < b ? Math.sin((x - a) / (b - a) * Math.PI) : 0;
+    if (fig === 'legs' && bad) tilt = 21; if (fig === 'head' && bad) { lift = 15; tilt = 14; }
+    if (fig === 'breath') { const k = win(ph, .5, .92); if (bad) { lift = 19 * k; tilt = 3 + 15 * k; } turn = k; }
+    if (fig === 'catch' && bad) drop = true; if (fig === 'elbow' && bad) keys = STRAIGHT;
+    if (fig === 'catchup') { if (!bad) { p1 = ph < .5 ? ph * 2 : 0; p2 = ph < .5 ? 0 : ph * 2 - 1; } }
+    if (fig === 'kick') { arms = 1; if (bad) { kickA = 26; knee = 75; tilt = 9; } }
+    if (fig === 'sight') { const k = win(ph, 0, .3); lift = (bad ? 24 : 9) * k; tilt = bad ? 2 + 19 * k : 2 + k; turn = 0; }
+    const a = rad(tilt), hip = [S[0] - Math.cos(a) * 62, S[1] + Math.sin(a) * 62], arm = (p, col) => { p = ((p % 1) + 1) % 1; const q = path(keys, p), under = p < .62, r = joint(S[0], S[1], S[0] + q[0], S[1] + q[1], 30, 32, e => under ? (drop ? 1 : -1) * (e[1] - .9 * e[0]) : -e[1]); line(c, [S, r.e], 9.5, col); line(c, [r.e, r.h], 8, col); dot(c, r.h[0], r.h[1], 5.2, col); return r; };
+    const leg = (s, col) => { const w = Math.sin(t * 9 + (s ? Math.PI : 0)), th = a + rad(w * kickA), kn = [hip[0] - Math.cos(th) * 38, hip[1] + Math.sin(th) * 38], sh = th - rad(knee * (.5 - .5 * Math.cos(t * 9 + (s ? Math.PI : 0) + .8))), an = [kn[0] - Math.cos(sh) * 36, kn[1] + Math.sin(sh) * 36]; line(c, [hip, kn], 11, col); line(c, [kn, an], 8.5, col); line(c, [an, [an[0] - 11, an[1] + (bad && fig === 'kick' ? 9 : 2)]], 6, col); return { kn, an }; };
+    leg(1, C.far); let far; if (arms === 2) far = arm(p2, C.far); line(c, [S, hip], 20, C.skin); const L = leg(0, C.skin); line(c, [[hip[0] + 9, hip[1] - 1], [hip[0] - 10, hip[1] + 1]], 20, C.suit);
+    const hx = S[0] + 25, hy = S[1] - 6 - lift; line(c, [S, [hx - 6, hy + 3]], 9, C.skin); dot(c, hx, hy, 12.5, C.skin); c.fillStyle = C.cap; c.beginPath(); const back = turn > .25 ? -2.9 : -2.75 + (lift > 6 ? -.45 : 0); c.arc(hx, hy, 13, back, back + Math.PI * .98); c.fill();
+    const gaze = turn > .25 && !lift ? [-1, 4] : lift > 6 ? [9, 1] : [6, 8]; dot(c, hx + gaze[0], hy + gaze[1], 3.3, C.ink); if (turn > .25) { c.strokeStyle = C.ink; c.lineWidth = 2; c.beginPath(); c.arc(hx + (lift ? 9 : 5), hy + 8 - (lift ? 2 : 0), 2.6, 0, 7); c.stroke(); }
+    else if (lift < 6 && !(bad && fig === 'breath')) for (let i = 0; i < 4; i++) { const k = (t * .9 + i / 4) % 1; c.globalAlpha = (1 - k) * .9; c.strokeStyle = C.foam; c.lineWidth = 1.6; c.beginPath(); c.arc(hx + 10 - k * 26, hy + 13 + Math.sin(i * 9 + t * 3) * 2 - k * 6, 1.5 + i % 3 + k * 1.5, 0, 7); c.stroke(); c.globalAlpha = 1; }
+    let R; if (arms === 2) R = arm(p1, C.skin2); else { const r = joint(S[0], S[1], S[0] + 60, S[1] + 2, 30, 32, e => -e[1]); line(c, [S, r.e, r.h], 8.5, C.skin2); }
+    const G = bad ? C.bad : C.good; if (fig === 'legs' || fig === 'head' || fig === 'sight') guide(c, [S[0], S[1]], [S[0] - Math.cos(a) * 140, S[1] + Math.sin(a) * 140], G); if (fig === 'catch' && R) { const p = ph; if (p > .1 && p < .5) { guide(c, R.e, R.h, G); dot(c, R.e[0], R.e[1], 4.5, G); } } if (fig === 'elbow' && ph > .62) dot(c, R.e[0], R.e[1], 5, G); if (fig === 'kick') guide(c, hip, L.kn, G);
+  }
+  function top(c, fig, bad, t, C) {
+    c.fillStyle = C.water; c.fillRect(0, 0, W, H); const y = 64, G = bad ? C.bad : C.good, ph = (t * .42) % 1, sway = bad ? Math.sin(ph * Math.PI * 2) * 5 : 0;
+    guide(c, [10, y], [292, y], C.foam); for (const s of [-1, 1]) line(c, [[96, y + s * 7 - sway * .6], [46, y + s * (8 + Math.sin(t * 9 + s) * 2) - sway * 1.5]], 11, C.skin);
+    for (const s of [-1, 1]) { const p = (ph + (s > 0 ? .5 : 0)) % 1, rail = bad ? -7 * s : 21 * s, a = [168, y + s * 17 + sway * .4], x = p < .6 ? lerp(232, 108, ease(p / .6)) : lerp(108, 232, ease((p - .6) / .4)), out = p < .6 ? lerp(rail, s * 24, Math.min(1, p / .3)) : lerp(s * 30, rail, (p - .6) / .4), r = joint(a[0], a[1], x, y + out, 32, 34, e => s * e[1]); c.globalAlpha = p < .6 ? .62 : 1; line(c, [a, r.e, r.h], 9, C.skin2); dot(c, ...r.h, 5.5, C.skin2); c.globalAlpha = 1; if (p > .9 || p < .16) { c.strokeStyle = G; c.lineWidth = 2.5; c.beginPath(); c.arc(...r.h, 11, 0, 7); c.stroke(); } }
+    c.fillStyle = C.skin; c.beginPath(); c.ellipse(134, y, 46, 20, rad(sway * .5), 0, 7); c.fill(); c.fillStyle = C.suit; c.beginPath(); c.ellipse(98, y - sway * .4, 17, 15, 0, 0, 7); c.fill(); dot(c, 192, y + sway * .3, 14, C.cap);
+  }
+  function front(c, fig, bad, t, C) {
+    sea(c, t, C, 52); const ph = (t * .42) % 1, r = Math.sin(ph * Math.PI * 2) * (bad ? 6 : 40), a = rad(r), x = 150, y = 64, G = bad ? C.bad : C.good, sh = s => [x + Math.cos(a) * 36 * s, y + Math.sin(a) * 36 * s];
+    const pull = r > 0 ? 1 : -1, k = Math.abs(Math.sin(ph * Math.PI * 2)), low = sh(pull), high = sh(-pull); line(c, [low, [low[0] + pull * 8, low[1] + 20 + 6 * k], [low[0] - pull * 8, low[1] + 38 * k + 14]], 9, C.far); c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = C.skin; c.beginPath(); c.ellipse(0, 0, 38, 17, 0, 0, 7); c.fill(); c.restore();
+    const up = bad ? [[high[0] - pull * 30, high[1] - 8 * k - 6], [high[0] - pull * 58, high[1] - 12 * k]] : [[high[0] - pull * 14, high[1] - 26 * k], [high[0] - pull * 26, high[1] - 4 * k + 4]]; line(c, [high, ...up], 9, C.skin2); dot(c, x, y - 7, 14, C.cap); dot(c, x - 5, y + 1, 3, C.ink); dot(c, x + 5, y + 1, 3, C.ink); guide(c, [x - Math.cos(a) * 74, y - Math.sin(a) * 74], [x + Math.cos(a) * 74, y + Math.sin(a) * 74], G);
+  }
+  const live = new Set(); let run = 0; const still = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function paint(f, t) { const c = f.el.getContext('2d'), k = Math.min(3, window.devicePixelRatio || 1), w = f.el.clientWidth || W; if (f.w !== w) { f.w = w; f.el.width = w * k; f.el.height = w * H / W * k; } c.setTransform(f.el.width / W, 0, 0, f.el.width / W, 0, 0); c.clearRect(0, 0, W, H); (f.fig === 'line' ? top : f.fig === 'roll' ? front : side)(c, f.fig, f.bad, t, f.C); }
+  function loop(now) { run = 0; for (const f of live) { if (!f.el.isConnected) { live.delete(f); continue; } const b = f.el.getBoundingClientRect(); if (b.bottom > 0 && b.top < innerHeight) paint(f, now / 1000 * .8); } if (live.size) run = requestAnimationFrame(loop); }
+  function mount(root) { const s = getComputedStyle(document.documentElement), v = n => s.getPropertyValue('--' + n).trim(), C = { water: v('fig-water'), foam: v('fig-foam'), skin: v('fig-skin'), skin2: v('fig-skin2'), far: v('fig-far'), suit: v('fig-suit'), cap: v('buoy'), ink: v('fig-ink'), good: v('good'), bad: v('bad') }; root.querySelectorAll('canvas[data-fig]').forEach(el => { const f = { el, fig: el.dataset.fig, bad: el.dataset.bad === '1', C }; if (still) paint(f, 1.35); else live.add(f); }); if (live.size && !run) run = requestAnimationFrame(loop); }
+  return { mount, paint };
+})();

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Oceancoach</title>
+<meta name="theme-color" content="#eff6f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08222e" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Oceancoach">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app"></main>
+<nav id="tabs" hidden>
+  <button data-tab="today"><svg viewBox="0 0 24 24"><path d="M2 16c2 0 2-1.5 5-1.5S10 16 12 16s2-1.5 5-1.5S20 16 22 16M2 20c2 0 2-1.5 5-1.5S10 20 12 20s2-1.5 5-1.5S20 20 22 20M7 11l5-4 3 4M17.5 8a1.7 1.7 0 1 0 0-.1"/></svg>Today</button>
+  <button data-tab="plan"><svg viewBox="0 0 24 24"><path d="M4 20V14M9.3 20V10M14.6 20V6M20 20V12"/></svg>Plan</button>
+  <button data-tab="learn"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM10 8v5l4-2.5zM8 20h8"/></svg>Learn</button>
+  <button data-tab="race"><svg viewBox="0 0 24 24"><path d="M12 3l6 13H6zM3 20c2 0 2-1.5 4.5-1.5S10 20 12 20s2-1.5 4.5-1.5S19 20 21 20"/></svg>Race</button>
+</nav>
+<div id="pool" hidden></div>
+<div id="sheet" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="figure.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
