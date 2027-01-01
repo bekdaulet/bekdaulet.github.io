@@ -44,9 +44,9 @@ const Core = (() => {
   }
 
   // ---------- what the log says about the swimmer now ----------
-  const week = (S, m) => S.logs.filter(l => l.type !== 'strength' && l.date >= m && l.date < add(m, 7));
+  const week = (S, m) => S.logs.filter(l => l.type !== 'strength' && l.result !== 'dns' && l.date >= m && l.date < add(m, 7));
   function assess(S, at) {      // at: a Monday; only what happened before it counts, with one exception: longer swims and pain count at once
-    const p = S.profile, swims = S.logs.filter(l => l.type !== 'strength'), recent = swims.filter(l => days(l.date, at) <= 42), fresh = days(p.start, at) <= 42, last = swims.filter(l => l.date < at).map(l => l.date).sort().at(-1);
+    const p = S.profile, swims = S.logs.filter(l => l.type !== 'strength' && l.result !== 'dns'), recent = swims.filter(l => days(l.date, at) <= 42 && (!p.reset || l.date >= p.start)), fresh = days(p.start, at) <= 42, last = swims.filter(l => l.date < at).map(l => l.date).sort().at(-1);
     const best = Math.max(0, ...recent.map(l => l.longest || 0)), ever = Math.max(p.longest, 0, ...swims.map(l => l.longest || 0));
     let L = Math.max(best, fresh ? p.longest : 0) || ever * .5; if (S.gates && S.gates.len25) L = Math.max(L, 25);
     const first = firstV(L, p.days.length), past = [1, 2, 3, 4].map(k => add(at, -7 * k)).filter(m => m >= monday(p.start)).map(m => ({ m, done: sum(week(S, m).map(l => l.metres || 0)), plan: S.weeks[m] && S.weeks[m].V, vol: S.weeks[m] && S.weeks[m].vol, kind: S.weeks[m] && S.weeks[m].kind }));
@@ -129,12 +129,37 @@ const Core = (() => {
     const w = fillWeek(S, m, P.weeks[0], 0, P.a, P.weeks[0].left), done = new Set(S.logs.map(l => l.plan).filter(Boolean));
     if (!old && m === monday(S.profile.start)) { const late = w.sessions.filter(s => s.date < S.profile.start && s.type !== 'race'); w.sessions = w.sessions.filter(s => !late.includes(s)); w.V = sum(w.sessions.filter(s => s.type !== 'race').map(s => s.metres)); if (!w.sessions.length && late.length) { const s = late.at(-1); s.date = S.profile.start; w.sessions = [s]; w.V = s.metres; } }
     if (old) w.sessions = w.sessions.map(s => old.sessions.find(o => o.id === s.id && done.has(o.id)) || s).concat(old.sessions.filter(o => done.has(o.id) && !w.sessions.some(s => s.id === o.id)));
+    if (old) { for (const s of w.sessions) { const o = old.sessions.find(o => o.id === s.id); if (o && o.moved) s.date = s.moved = o.moved; } w.sessions.sort((x, y) => x.date < y.date ? -1 : 1); }      // a day the swimmer chose stays
     w.why = P.a.why; S.weeks[m] = w; for (const k of Object.keys(S.weeks)) if (k > m) delete S.weeks[k]; return P;
   }
   const preview = (S, P, i) => fillWeek(S, P.weeks[i].m, P.weeks[i], i, P.a, P.weeks[i].left);
 
   // ---------- shoulder and lighter days ----------
   function lighten(s, pool) { const items = s.items.map(i => ({ ...i })).filter(i => i.zone !== 'all' && i.zone !== 'fast'); for (const i of items) { if (i.zone !== 'drill') i.zone = 'easy'; if (i.n > 2) i.n = Math.ceil(i.n * .65); else if (i.m > 200) i.m = Math.max(pool, Math.round(i.m * .65 / pool) * pool); delete i.test; } return { ...s, items, metres: sum(items.map(x => x.n * (x.m || 0))), light: true }; }
+
+  // ---------- how the swimmer feels ----------
+  // A serious state is never replaced by a milder one. Only recovered() lifts it, and only the swimmer's own button calls that.
+  const worse = (a, b) => !a ? b : { level: Math.max(a.level, b.level), since: a.since < b.since ? a.since : b.since }, painOf = st => st.kind === 'pain' ? { level: st.level, since: st.since } : st.under;
+  function feels(st, f, today, level = 2) {
+    if (f === 'tired') return { ...st, calm: add(today, 3) };
+    if (f === 'pain') { const p = worse(painOf(st), { level, since: today }); return st.kind === 'red' || st.kind === 'ill' ? { ...st, under: p } : { kind: 'pain', ...p, ...(st.calm ? { calm: st.calm } : {}) }; }
+    if (st.kind === 'red' || st.kind === f) return st;
+    const under = painOf(st); return { kind: f, since: today, ...(under ? { under } : {}) };
+  }
+  function recovered(st, today) { const calm = st.kind === 'pain' && st.level < 4 ? {} : { calm: add(today, 6) }; return st.under ? { kind: 'pain', ...st.under, ...calm } : { kind: 'ok', ...calm }; }
+  // Pain written in the log. An old swim says nothing about today, and a swim without pain does not lift a strong one.
+  function logged(st, pain, day, today) {
+    if (pain === null || days(day, today) > 7) return st; if (pain >= 1) return feels(st, 'pain', day, pain);
+    return st.kind === 'pain' && st.level < 4 && day >= st.since ? { kind: 'ok', ...(st.calm ? { calm: st.calm } : {}) } : st;
+  }
+  // Is the swimmer trained for the race? 80 % of it without stopping within six weeks (own; the same rule as in the first verdict).
+  function ready(S, today) { const need = S.profile.goal * .8, best = Math.max(0, ...S.logs.filter(l => l.type !== 'strength' && l.type !== 'race' && days(l.date, today) <= 42 && l.date <= today).map(l => l.longest || 0), days(S.profile.start, today) <= 42 ? S.profile.longest : 0); return { ok: best >= need * .97, best, need }; }
+  // The same session in a lake. The first three times: half of it, easy, where one can stand.
+  function lake(s, swims, skills = []) {
+    const first = swims < 3, items = s.items.filter(i => i.zone !== 'drill' && i.zone !== 'all').map(i => { const x = { ...i }, k = i.skill && skills.find(k => k.id === i.skill); if (first) { if (x.n > 1) x.n = Math.ceil(x.n / 2); else x.m = Math.max(50, Math.round(x.m / 2 / 25) * 25); x.zone = 'easy'; }
+      x.text = k ? k.lake : first ? 'Along the shore, where you can stand. Stand up whenever you want to.' : i.long ? 'The long swim. Start slower than you want to; finish as you began.' : x.text.replace('Look up twice on each length, as if for a buoy.', 'Look up every six to eight strokes.'); return x; });
+    return { ...s, open: true, items, metres: sum(items.map(i => i.n * (i.m || 0))) };
+  }
 
   // ---------- speed ----------
   function css(t400, t200) { if (!t400 || !t200) return { bad: 'Please type both times, like 9:30.' }; const pace = (t400 - t200) / 2; if (t200 / 2 >= t400 / 4) return { bad: 'Your 200 m was not faster than your 400 m, so this test does not count. Rest more before the second one and try again on another day.' }; if (t200 < 90 || t400 > 1500 || pace > 300) return { bad: 'These times do not look right. Please check them.' }; return { pace: Math.round(pace * 10) / 10 }; }
@@ -151,6 +176,6 @@ const Core = (() => {
     return { go: no.length ? 'no' : care.length ? 'care' : 'yes', no, care };
   }
   function fuel(m, pace) { const h = pace * m / 100 / 3600; return { hours: h, carbs: h < 1 ? [0, 0] : h < 2.5 ? [30, 60] : [60, 90], every: h < 1 ? 0 : 25 }; }
-  return { clamp, sum, num, iso, add, days, dow, monday, local, time, seconds, target, simulate, enough, assess, session, plan, open, preview, lighten, css, predict, water, fuel, stage, week, paceOf, raceAdd, ZONES, NAMES, WANT, FOCUS, firstV, between };
+  return { feels, recovered, logged, ready, lake, clamp, sum, num, iso, add, days, dow, monday, local, time, seconds, target, simulate, enough, assess, session, plan, open, preview, lighten, css, predict, water, fuel, stage, week, paceOf, raceAdd, ZONES, NAMES, WANT, FOCUS, firstV, between };
 })();
 if (typeof module !== 'undefined') module.exports = Core;
