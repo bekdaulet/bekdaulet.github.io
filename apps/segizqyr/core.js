@@ -6,11 +6,11 @@ const A=.9, TEMPER=.8; // TEMPER < 1: answers also have their own pull that we d
 function parse(txt,n,keys){const out={};let k;for(const l of txt.trim().split('\n')){if(l[0]==='#'){k=l.split(' ').slice(1);continue}const p=l.split('|'),num=parseInt(p[0]);
   const t=k||keys[num];(out[num]??=[]).push({id:p[0],num,place:p[1],tags:p[2]?p[2].split(','):[],title:p[3],q:p[4],o:p.slice(5,5+n),end:p[5+n],t})}return out}
 const inverse=H=>{const n=H.length,M=H.map((r,i)=>[...r,...Array.from({length:n},(_,j)=>+(i===j))]);for(let i=0;i<n;i++){const p=M[i][i];for(let c=i;c<2*n;c++)M[i][c]/=p;for(let r=0;r<n;r++)if(r!==i){const f=M[r][i];if(f)for(let c=i;c<2*n;c++)M[r][c]-=f*M[i][c]}}return M.map(r=>r.slice(n))};
-// data: [{t:[indexes], b:index, w:index|null, o:[own pull of each answer]}]. The own pull comes from pull.js: answers that sound nobler than
+// data: [{t:[indexes], b:index, w:index|null, m:index|null (the closer one of the two left over, third tap), o:[own pull of each answer]}]. The own pull comes from pull.js: answers that sound nobler than
 // their neighbours get chosen a little more often for that reason alone, so choosing them counts a little less.
 function fit(n,data){let x=Array(n).fill(0),C;for(let it=0;it<15;it++){const g=x.map(v=>-v),H=x.map((_,i)=>x.map((_,j)=>+(i===j)));
   const part=(set,ch,sg,o)=>{const e=set.map((i,k)=>Math.exp(sg*(A*x[i]+(o?o[k]:0)))),s=e.reduce((a,b)=>a+b),p=e.map(v=>v/s);set.forEach((i,a)=>{g[i]+=TEMPER*sg*A*((i===ch)-p[a]);set.forEach((j,b)=>H[i][j]+=TEMPER*A*A*p[a]*((a===b)-p[b]))})};
-  for(const d of data){part(d.t,d.b,1,d.o);if(d.w!=null)part(d.t.filter(i=>i!==d.b),d.w,-1,d.o&&d.o.filter((_,k)=>d.t[k]!==d.b))}
+  for(const d of data){part(d.t,d.b,1,d.o);if(d.w!=null)part(d.t.filter(i=>i!==d.b),d.w,-1,d.o&&d.o.filter((_,k)=>d.t[k]!==d.b));if(d.m!=null){const r=i=>i!==d.b&&i!==d.w;part(d.t.filter(r),d.m,1,d.o&&d.o.filter((_,k)=>r(d.t[k])))}}
   C=inverse(H);let m=0;x=x.map((v,i)=>{let s=0;for(let j=0;j<n;j++)s+=C[i][j]*g[j];m=Math.max(m,Math.abs(s));return v+Math.max(-1,Math.min(1,s))});if(m<1e-4)break}
   return {x,C}}
 function chol(C){const n=C.length,L=C.map(()=>Array(n).fill(0));for(let i=0;i<n;i++)for(let j=0;j<=i;j++){let s=C[i][j];for(let k=0;k<j;k++)s-=L[i][k]*L[j][k];L[i][j]=i===j?Math.sqrt(Math.max(s,1e-9)):s/L[j][j]}return L}
