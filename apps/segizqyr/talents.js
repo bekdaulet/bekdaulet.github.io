@@ -1,14 +1,14 @@
 // The 34 talents and the eight sides. Names, texts and the grouping are our own work.
 // id | side | name | in one line | what it looks like | where it helps | what it needs beside it | six moments for the campfire
 window.SIDES=[
- ['drive','Drive','You get things moving and want to get somewhere.','You like to do, win and finish.','#d9480f'],
- ['order','Order','You make things run: plans, people, parts.','You like things to work well.','#1971c2'],
- ['roots','Roots','You are someone others can count on.','You keep your word and what is right matters to you.','#7a4a1e'],
- ['lead','Lead','You step forward and raise the bar.','You like to go first and be brave.','#a61e4d'],
- ['circle','Circle','You bring people together and warm the room.','You like to talk, laugh and make friends.','#b35c00'],
- ['heart','Heart','You see the single person and care.','You notice how others feel and help them.','#c2255c'],
- ['mind','Mind','You want to know, understand and remember.','You like to ask, look closely and learn.','#5f3dc4'],
- ['vision','Vision','You see ways and ideas that are not there yet.','You like to imagine and find new ways.','#0b7285']];
+ ['drive','Drive','You get things moving and want to get somewhere.','You like to do, win and finish.','#d9480f','Gets things moving and wants to get somewhere.'],
+ ['order','Order','You make things run: plans, people, parts.','You like things to work well.','#1971c2','Makes things run: plans, people, parts.'],
+ ['roots','Roots','You are someone others can count on.','You keep your word and what is right matters to you.','#7a4a1e','Someone others can count on.'],
+ ['lead','Lead','You step forward and raise the bar.','You like to go first and be brave.','#a61e4d','Steps forward and raises the bar.'],
+ ['circle','Circle','You bring people together and warm the room.','You like to talk, laugh and make friends.','#b35c00','Brings people together and warms the room.'],
+ ['heart','Heart','You see the single person and care.','You notice how others feel and help them.','#c2255c','Sees the single person and cares.'],
+ ['mind','Mind','You want to know, understand and remember.','You like to ask, look closely and learn.','#5f3dc4','Wants to know, understand and remember.'],
+ ['vision','Vision','You see ways and ideas that are not there yet.','You like to imagine and find new ways.','#0b7285','Sees ways and ideas that are not there yet.']];
 window.TALENTS=`
 doer|drive|Doer|A day feels good when a lot got done.|You start early, keep going and like to see the list shrink.|Long jobs, busy weeks, anything that needs stamina.|Someone who asks whether it all needs doing.|Crossing the last thing off a long list|Being tired in a good way from real work|Getting one more job done before supper|Looking back at how much got finished today|Keeping going when the others took a break|Having no empty hour all day
 starter|drive|Starter|Talking is fine, beginning is better.|You are the first to stand up, pick up the phone or the shovel.|New projects, stuck groups, moments when everyone waits.|Someone who looks ahead before the jump.|Making the very first move while others still talked|Turning an idea into action the same hour|Hearing "let us begin" and already being at it|Skipping the discussion and trying it out|Getting a slow group to its feet|Doing today what was planned for next week
