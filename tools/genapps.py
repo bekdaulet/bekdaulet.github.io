@@ -17,7 +17,7 @@ def apk(path):
 T = {
  "en": dict(
   lang="en", title="Apps and games", h1="Apps and games",
-  intro="Small apps and games I make for children, mostly to teach something. They are free, have no ads and collect no data. The one exception is online play in Apex, explained in its description.",
+  intro="Small apps and games I make for children, mostly to teach something. They are free and have no ads. Names, answers and progress stay on your device. Only visits and finished games are counted, without names and cookies. The one exception is online play in Apex, explained in its description.",
   main="← Main page", desc="Free apps and games for children by Bekdaulet Shukirgaliyev: a flight simulator over Kazakhstan, a racing game, a story game about talents, two coding games and two Android helpers.",
   dl="Download APK", play="Play in the browser", src="Source code", android="Android {v} or newer",
   howto="How to install an APK", steps=["Download the file on the phone or tablet.", "Open it. If Android asks, allow installing apps from this source.", "Tap <b>Install</b>. If Play Protect warns about an unknown app, tap <b>More details</b> → <b>Install anyway</b>."],
@@ -35,7 +35,7 @@ T = {
         alt="Apex screenshot: a red sports car drives down a city street lined with brick houses, trees and yellow taxis"),
    dict(id="segizqyr", name="Segiz Qyr", tag="Story game about your talents · from age 6 · browser, phone and tablet · Kazakh, Russian, English",
         p=["You live through one year in short scenes from everyday life and choose what is most and least like you. From your choices the game puts 34 talents in order, from age 15. Children from 6 to 14 see which of eight sides are strongest in them.",
-           "If a scene does not fit your life, tap “Doesn't suit me” and another one comes. There is no alcohol, gambling or dating in the scenes, and nobody asks about your religion. Everything stays on your device. The game has not been tested with a large group of people yet, so take the result as a reason to talk, not as an exam."],
+           "If a scene does not fit your life, tap “Doesn't suit me” and another one comes. There is no alcohol, gambling or dating in the scenes, and nobody asks about your religion. Your name and answers stay on your device. The game has not been tested with a large group of people yet, so take the result as a reason to talk, not as an exam."],
         alt="Segiz Qyr screenshot: friends by a mountain lake, next to them a question and four possible answers"),
    dict(id="jungle-coder", name="Jungle Coder", tag="Coding game for ages 8–12 · Android and browser · Kazakh, Russian, English",
         p=["A monkey collects bananas and walks to the exit door, and the child writes the program that moves it: steps, turns, loops, if / else, while and their own commands with def.",
@@ -56,7 +56,7 @@ T = {
   ]),
  "kk": dict(
   lang="kk", title="Қолданбалар мен ойындар", h1="Қолданбалар мен ойындар",
-  intro="Балаларға арнап жасаған шағын қолданбалар мен ойындарым. Көбі бір нәрсе үйретеді. Барлығы тегін, жарнамасы жоқ және ешқандай дерек жинамайды. Бір ғана ерекше жағдай — «Апекс» ойынындағы онлайн режим, ол туралы сипаттамасында жазылған.",
+  intro="Балаларға арнап жасаған шағын қолданбалар мен ойындарым. Көбі бір нәрсе үйретеді. Барлығы тегін, жарнамасы жоқ. Есімдер, жауаптар мен ойын барысы құрылғыңызда қалады. Тек кіру саны мен аяқталған ойындар есімсіз, cookie файлдарынсыз саналады. Бір ғана ерекше жағдай — «Апекс» ойынындағы онлайн режим, ол туралы сипаттамасында жазылған.",
   main="← Басты бет", desc="Бекдәулет Шүкірғалиевтің балаларға арналған тегін қолданбалары мен ойындары: Қазақстан үстіндегі ұшу симуляторы, автожарыс ойыны, дарын туралы оқиғалы ойын, бағдарламалауға үйрететін екі ойын және Android-ға арналған екі көмекші.",
   dl="APK жүктеу", play="Браузерде ойнау", src="Бастапқы код", android="Android {v} немесе одан жаңа нұсқасы",
   howto="APK қалай орнатылады", steps=["Файлды телефонға немесе планшетке жүктеңіз.", "Оны ашыңыз. Android сұраса, осы дереккөзден қолданба орнатуға рұқсат беріңіз.", "<b>Орнату</b> батырмасын басыңыз. Play Protect белгісіз қолданба туралы ескертсе, <b>Толығырақ</b> → <b>Бәрібір орнату</b> таңдаңыз."],
@@ -74,7 +74,7 @@ T = {
         alt="«Апекс» ойынының скриншоты: кірпіш үйлері, ағаштары және сары таксилері бар қала көшесімен қызыл спорт көлігі жүріп барады"),
    dict(id="segizqyr", name="Сегіз қыр", tag="Дарындарыңыз туралы оқиғалы ойын · 6 жастан бастап · браузер, телефон және планшет · қазақша, орысша, ағылшынша",
         p=["Бір жылды күнделікті өмірден алынған қысқа оқиғалар арқылы өткізесіз де, өзіңізге ең жақын және ең алыс жауапты таңдайсыз. Ойын 15 жастан бастап осы таңдауларға қарап 34 дарынды ретімен тізеді. 6–14 жастағы балалар сегіз қырының қайсысы мықты екенін көреді.",
-           "Оқиға өміріңізге сай келмесе, оны басқасына ауыстыра аласыз. Оқиғаларда арақ-шарап, құмар ойын, кездесуге шығу жоқ, дініңізді ешкім сұрамайды. Барлық дерек құрылғыңызда қалады. Ойын әлі көп адаммен тексерілген жоқ, сондықтан нәтижесін емтихан емес, әңгімеге себеп деп қабылдаңыз."],
+           "Оқиға өміріңізге сай келмесе, оны басқасына ауыстыра аласыз. Оқиғаларда арақ-шарап, құмар ойын, кездесуге шығу жоқ, дініңізді ешкім сұрамайды. Атыңыз бен жауаптарыңыз құрылғыңызда қалады. Ойын әлі көп адаммен тексерілген жоқ, сондықтан нәтижесін емтихан емес, әңгімеге себеп деп қабылдаңыз."],
         alt="«Сегіз қыр» ойынының скриншоты: таудағы көл жағасында тұрған достар, қасында сұрақ пен төрт жауап"),
    dict(id="jungle-coder", name="Jungle Coder", tag="8–12 жастағы балаларға арналған бағдарламалау ойыны · Android және браузер · қазақша, орысша, ағылшынша",
         p=["Маймыл банан жинап, шығу есігіне барады, ал бала оны басқаратын бағдарлама жазады: қадам, бұрылу, циклдер, if / else, while және def арқылы өз командаларын жасау.",
@@ -95,7 +95,7 @@ T = {
   ]),
  "ru": dict(
   lang="ru", title="Приложения и игры", h1="Приложения и игры",
-  intro="Небольшие приложения и игры, которые я делаю для детей, в основном чтобы чему-то научить. Все бесплатные, без рекламы и не собирают никаких данных. Единственное исключение: онлайн в «Апексе», о нём сказано в описании.",
+  intro="Небольшие приложения и игры, которые я делаю для детей, в основном чтобы чему-то научить. Все бесплатные и без рекламы. Имена, ответы и прогресс остаются на вашем устройстве. Считаются только посещения и законченные игры, без имён и файлов cookie. Единственное исключение: онлайн в «Апексе», о нём сказано в описании.",
   main="← Главная", desc="Бесплатные приложения и игры для детей от Бекдаулета Шукиргалиева: авиасимулятор над Казахстаном, гоночная игра, игра-история о талантах, две игры по программированию и два помощника для Android.",
   dl="Скачать APK", play="Играть в браузере", src="Исходный код", android="Android {v} или новее",
   howto="Как установить APK", steps=["Скачайте файл на телефон или планшет.", "Откройте его. Если Android спросит, разрешите установку приложений из этого источника.", "Нажмите <b>Установить</b>. Если Play Protect предупредит о неизвестном приложении, нажмите <b>Подробнее</b> → <b>Всё равно установить</b>."],
@@ -113,7 +113,7 @@ T = {
         alt="Скриншот «Апекса»: красная спортивная машина едет по городской улице с кирпичными домами, деревьями и жёлтыми такси"),
    dict(id="segizqyr", name="Segiz Qyr", tag="Игра-история о ваших талантах · с 6 лет · браузер, телефон и планшет · казахский, русский, английский",
         p=["Вы проживаете год в коротких сценах из обычной жизни и выбираете, что на вас больше всего похоже, а что меньше всего. По этим решениям игра с 15 лет расставляет по порядку 34 таланта. Дети от 6 до 14 лет видят, какие из восьми граней у них самые сильные.",
-           "Если сцена не подходит к вашей жизни, её можно заменить другой. В сценах нет алкоголя, азартных игр и свиданий, о религии никто не спрашивает. Всё остаётся на вашем устройстве. На большой группе людей игра ещё не проверена, поэтому относитесь к результату как к поводу поговорить, а не как к экзамену."],
+           "Если сцена не подходит к вашей жизни, её можно заменить другой. В сценах нет алкоголя, азартных игр и свиданий, о религии никто не спрашивает. Имя и ответы остаются на вашем устройстве. На большой группе людей игра ещё не проверена, поэтому относитесь к результату как к поводу поговорить, а не как к экзамену."],
         alt="Скриншот Segiz Qyr: друзья у горного озера, рядом вопрос и четыре варианта ответа"),
    dict(id="jungle-coder", name="Jungle Coder", tag="Игра по программированию для детей 8–12 лет · Android и браузер · казахский, русский, английский",
         p=["Обезьянка собирает бананы и идёт к двери, а ребёнок пишет программу, которая её ведёт: шаги, повороты, циклы, if / else, while и свои команды через def.",
@@ -164,6 +164,13 @@ CSS = """
     .page-head { padding: 56px 0 36px; }
     @media (max-width: 760px) { .app-card { grid-template-columns: 1fr; gap: 20px; } .app-head h2 { font-size: 1.9rem; } }
 """
+
+# the counter: title, text, button while counting, button while not counting
+COUNT = {
+ 'en': ('Visitor statistics', 'The pages with apps and the browser games count visits, how long a game is played (1 or 10 minutes) and finished levels. Also counted: country or region, browser, screen size and the site you came from, and in Segiz Qyr the age group and language. No names, no answers, no cookies. The IP address is not stored. The counting is done by', 'Do not count this device', 'This device is not counted. Count it again'),
+ 'kk': ('Кіру статистикасы', 'Қолданбалар беті мен браузердегі ойындар кіру санын, ойын ұзақтығын (1 немесе 10 минут) және аяқталған деңгейлерді санайды. Бұған қоса ел немесе аймақ, браузер, экран өлшемі, қай сайттан келгеніңіз, ал «Сегіз қыр» ойынында жас тобы мен тіл саналады. Есім де, жауап та, cookie де жоқ. IP-мекенжай сақталмайды. Санайтын қызмет:', 'Бұл құрылғыны санамау', 'Бұл құрылғы саналмайды. Қайта санау'),
+ 'ru': ('Статистика посещений', 'Страницы с приложениями и браузерные игры считают посещения, длительность игры (1 или 10 минут) и законченные уровни. Ещё учитываются страна или регион, браузер, размер экрана и сайт, с которого вы пришли, а в Segiz Qyr возрастная группа и язык. Без имён, без ответов, без cookie. IP-адрес не сохраняется. Считает сервис', 'Не считать это устройство', 'Это устройство не считается. Считать снова'),
+}
 
 def page(L):
     t = T[L]
@@ -222,6 +229,7 @@ def page(L):
   <link rel="icon" href="/assets/monogram.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <style>{CSS}  </style>
+  <script defer src="/count.js"></script>
 </head>
 <body>
 <header class="site-header">
@@ -244,6 +252,11 @@ def page(L):
         <h3>{t["howto"]}</h3>
         <ol>{steps}</ol>
         <p class="app-small">{t["howto_note"]}</p>
+      </div>
+      <div class="howto" id="statistics">
+        <h3>{COUNT[L][0]}</h3>
+        <p>{COUNT[L][1]} <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>.</p>
+        <p><button class="btn" id="count-switch" type="button" data-off="{COUNT[L][2]}" data-on="{COUNT[L][3]}" hidden></button></p>
       </div>
     </div>
   </section>

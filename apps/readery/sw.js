@@ -1,5 +1,5 @@
 // Offline support for the iPhone / browser version. Books are stored the first time they are opened.
-const V = 'readery-1';
+const V = 'readery-1b';
 const SHELL = ['./', 'index.html', 'style.css', 'fonts.css', 'core.js', 'app.js', 'family.js', 'manifest.webmanifest', 'icon-180.png',
   'books/library.json', 'fonts/andika-400-latin.woff2', 'fonts/andika-700-latin.woff2', 'fonts/literata-400-latin.woff2', 'fonts/literata-400i-latin.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));

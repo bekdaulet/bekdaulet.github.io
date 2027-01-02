@@ -100,3 +100,11 @@ python3 -m http.server 8765
 ```
 
 Then open http://localhost:8765 in a browser.
+
+## Statistics
+
+- Home pages: Google Analytics (tag in each page).
+- Apps pages and browser games: `count.js`, which sends visits and a few events to GoatCounter. Dashboard: https://bekdaulet.goatcounter.com (private). No cookies, no names, no outside script.
+- Events: `<game>: played 1 minute`, `played 10 minutes`, one "finished" event for each game, `download: <file>.apk`; Segiz Qyr also sends year started, year finished and report opened with age group and language.
+- Games are copied here from other projects, so run `python3 tools/addcount.py` after each new copy. It is safe to run again.
+- Not counted: devices switched off with the button on the Apps page, robots, Android apps.

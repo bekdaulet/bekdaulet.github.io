@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jungle-coder-v2';
+const CACHE_NAME = 'jungle-coder-v3';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
